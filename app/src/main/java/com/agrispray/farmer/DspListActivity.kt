@@ -5,7 +5,7 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import com.agrispray.farmer.databinding.ActivityDspListBinding
 
-class DspListActivity : AppCompatActivity() {
+class DspListActivity : BaseActivity() {
 
     private lateinit var binding: ActivityDspListBinding
 

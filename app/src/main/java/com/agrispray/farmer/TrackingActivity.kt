@@ -2,24 +2,16 @@ package com.agrispray.farmer
 
 import android.content.Intent
 import android.os.Bundle
-import android.os.Handler
-import android.os.Looper
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.agrispray.farmer.databinding.ActivityTrackingBinding
 
-class TrackingActivity : AppCompatActivity() {
+class TrackingActivity : BaseActivity() {
 
     private lateinit var binding: ActivityTrackingBinding
 
-    // Status steps in order
-    private val statusSteps = listOf(
-        "REQUESTED",
-        "CONFIRMED",
-        "ON THE WAY",
-        "IN PROGRESS",
-        "COMPLETED"
-    )
+    // Status steps — initialized in onCreate after context is ready
+    private lateinit var statusSteps: List<String>
     private var currentStep = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,34 +19,47 @@ class TrackingActivity : AppCompatActivity() {
         binding = ActivityTrackingBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Get booking details passed from BookingConfirmActivity
-        val dspName  = intent.getStringExtra("dspName")  ?: "Raju Drone Services"
+        // Initialize status steps with localized strings
+        statusSteps = listOf(
+            getString(R.string.status_requested),
+            getString(R.string.status_confirmed),
+            getString(R.string.status_on_way),
+            getString(R.string.status_in_progress),
+            getString(R.string.status_completed)
+        )
+
+        // Get booking details
+        val dspName  = intent.getStringExtra("dspName")  ?: "Drone Services"
         val crop     = intent.getStringExtra("crop")     ?: "Rice"
-        val acres    = intent.getStringExtra("acres")    ?: "2.5"
-        val date     = intent.getStringExtra("date")     ?: "2024-06-15"
+        val acres    = intent.getStringExtra("acres")    ?: "2"
+        val date     = intent.getStringExtra("date")     ?: ""
         val estimate = intent.getDoubleExtra("estimate", 0.0)
 
-        binding.tvDspName.text  = "Operator: $dspName"
-        binding.tvCrop.text     = "Crop: $crop"
-        binding.tvAcres.text    = "Acres: $acres"
-        binding.tvDate.text     = "Date: $date"
-        binding.tvEstimate.text = "Est. Cost: ₹${"%.0f".format(estimate)}"
+        // Show booking info with localized labels
+        binding.tvDspName.text  = "${getString(R.string.operator_label)}$dspName"
+        binding.tvCrop.text     = "${getString(R.string.crop_label)}$crop"
+        binding.tvAcres.text    = "${getString(R.string.acres_label)}$acres"
+        binding.tvDate.text     = "${getString(R.string.date_label)}$date"
+        binding.tvEstimate.text = "${getString(R.string.est_cost_label)}${"%.0f".format(estimate)}"
 
         // Show first status
         updateStatus(0)
 
-        // Simulate status changes every 3 seconds (for demo)
-        // Real status comes from Firebase in Step 9
+        // Simulate next status button
         binding.btnSimulateNext.setOnClickListener {
             if (currentStep < statusSteps.size - 1) {
                 currentStep++
                 updateStatus(currentStep)
             } else {
                 Toast.makeText(this,
-                    "Job Completed! Go to payment.", Toast.LENGTH_SHORT).show()
+                    getString(R.string.msg_completed),
+                    Toast.LENGTH_SHORT).show()
                 binding.btnPay.isEnabled    = true
+                binding.btnPay.alpha        = 1.0f
                 binding.btnReport.isEnabled = true
+                binding.btnReport.alpha     = 1.0f
                 binding.btnRate.isEnabled   = true
+                binding.btnRate.alpha       = 1.0f
             }
         }
 
@@ -68,23 +73,22 @@ class TrackingActivity : AppCompatActivity() {
             startActivity(intent)
         }
 
-        // Report button — Step 8
+        // Report button
         binding.btnReport.setOnClickListener {
-            Toast.makeText(this,
-                "Spray Report coming in Step 8!", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, SprayReportActivity::class.java))
         }
 
-        // Rate button — Step 8
+        // Rate button
         binding.btnRate.setOnClickListener {
-            Toast.makeText(this,
-                "Rating coming in Step 8!", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(this, RatingActivity::class.java))
         }
     }
 
     private fun updateStatus(step: Int) {
-        binding.tvCurrentStatus.text = "Status: ${statusSteps[step]}"
+        binding.tvCurrentStatus.text =
+            "${getString(R.string.status_label)}${statusSteps[step]}"
 
-        // Update step indicators
+        // Update step colors
         val stepViews = listOf(
             binding.step1,
             binding.step2,
@@ -105,14 +109,14 @@ class TrackingActivity : AppCompatActivity() {
             }
         }
 
-        // Update status message
-        binding.tvStatusMessage.text = when (statusSteps[step]) {
-            "REQUESTED"   -> "⏳ Waiting for operator to confirm..."
-            "CONFIRMED"   -> "✅ Operator confirmed your booking!"
-            "ON THE WAY"  -> "🚗 Operator is on the way to your field"
-            "IN PROGRESS" -> "🚁 Spraying is in progress..."
-            "COMPLETED"   -> "🎉 Spraying completed successfully!"
-            else          -> ""
+        // Status message
+        binding.tvStatusMessage.text = when (step) {
+            0 -> "⏳ ${getString(R.string.msg_waiting)}"
+            1 -> "✅ ${getString(R.string.msg_confirmed)}"
+            2 -> "🚗 ${getString(R.string.msg_on_way)}"
+            3 -> "🚁 ${getString(R.string.msg_in_progress)}"
+            4 -> "🎉 ${getString(R.string.msg_completed)}"
+            else -> ""
         }
     }
 }

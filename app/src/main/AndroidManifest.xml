@@ -27,6 +27,10 @@
         <activity android:name=".BookingConfirmActivity"/>
         <activity android:name=".TrackingActivity"/>
         <activity android:name=".PaymentActivity"/>
+        <activity android:name=".PaymentSuccessActivity"/>
+        <activity android:name=".SprayReportActivity"/>
+        <activity android:name=".RatingActivity"/>
+        <activity android:name=".LanguageActivity"/>
     </application>
 
 </manifest>

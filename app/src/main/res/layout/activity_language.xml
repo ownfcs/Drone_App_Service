@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F5F5F5">
+
+    <!-- Header -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/green_primary"
+        android:padding="16dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/btn_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← Back"
+            android:textColor="@android:color/white"
+            android:background="@android:color/transparent"/>
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Select Language"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center"/>
+
+    </LinearLayout>
+
+    <!-- Language options -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@android:color/white"
+        android:layout_margin="16dp"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Choose your preferred language"
+            android:textColor="#757575"
+            android:textSize="14sp"
+            android:layout_marginBottom="16dp"/>
+
+        <Button
+            android:id="@+id/btn_english"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="🇬🇧  English"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_card_white"
+            android:textColor="#212121"/>
+
+        <Button
+            android:id="@+id/btn_hindi"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="🇮🇳  हिंदी (Hindi)"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_card_white"
+            android:textColor="#212121"/>
+
+        <Button
+            android:id="@+id/btn_telugu"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="🌿  తెలుగు (Telugu)"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_card_white"
+            android:textColor="#212121"/>
+
+        <Button
+            android:id="@+id/btn_tamil"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="🌺  தமிழ் (Tamil)"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"
+            android:background="@drawable/bg_card_white"
+            android:textColor="#212121"/>
+
+        <Button
+            android:id="@+id/btn_odia"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="🌾  ଓଡ଼ିଆ (Odia)"
+            android:textSize="16sp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/bg_card_white"
+            android:textColor="#212121"/>
+
+        <Button
+            android:id="@+id/btn_apply_language"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="✅ Apply Language"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:background="@drawable/bg_button_green"/>
+
+    </LinearLayout>
+
+</LinearLayout>

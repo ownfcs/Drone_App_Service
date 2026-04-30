@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "797184567494",
+    "project_id": "agrispray-f635c",
+    "storage_bucket": "agrispray-f635c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:797184567494:android:b533f54407f2c82045cfc7",
+        "android_client_info": {
+          "package_name": "com.agrispray.farmer"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBSnoRI6XD0ih1N0Y988IOgl5NktCXJinQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

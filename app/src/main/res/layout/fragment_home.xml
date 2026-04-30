@@ -1,126 +1,141 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:background="#F5F5F5">
 
-    <!-- Green Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/green_primary"
-        android:padding="20dp"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/tv_greeting"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Hello, Farmer 👋"
-            android:textColor="@android:color/white"
-            android:textSize="22sp"
-            android:textStyle="bold"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="What would you like to do today?"
-            android:textColor="#CCFFFFFF"
-            android:textSize="13sp"
-            android:layout_marginTop="4dp"/>
-
-    </LinearLayout>
-
-    <!-- Quick action cards -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:padding="16dp">
-
-        <!-- Book a Spray card -->
+        <!-- Green Header -->
         <LinearLayout
-            android:id="@+id/card_book_spray"
-            android:layout_width="0dp"
-            android:layout_height="120dp"
-            android:layout_weight="1"
-            android:layout_marginEnd="8dp"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:background="@drawable/bg_card_green"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:src="@android:drawable/ic_menu_send"
-                android:tint="@android:color/white"/>
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/green_primary"
+            android:padding="20dp"
+            android:orientation="vertical">
 
             <TextView
+                android:id="@+id/tv_greeting"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Book a Spray"
+                android:text="@string/hello_farmer"
                 android:textColor="@android:color/white"
-                android:textStyle="bold"
-                android:textSize="14sp"
-                android:layout_marginTop="8dp"/>
-
-        </LinearLayout>
-
-        <!-- My Farms card -->
-        <LinearLayout
-            android:id="@+id/card_my_farms"
-            android:layout_width="0dp"
-            android:layout_height="120dp"
-            android:layout_weight="1"
-            android:layout_marginStart="8dp"
-            android:orientation="vertical"
-            android:gravity="center"
-            android:background="@drawable/bg_card_white"
-            android:clickable="true"
-            android:focusable="true">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:src="@android:drawable/ic_menu_mapmode"
-                android:tint="@color/green_primary"/>
+                android:textSize="22sp"
+                android:textStyle="bold"/>
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="My Farms"
-                android:textColor="@color/green_primary"
-                android:textStyle="bold"
-                android:textSize="14sp"
-                android:layout_marginTop="8dp"/>
+                android:text="@string/what_today"
+                android:textColor="#CCFFFFFF"
+                android:textSize="13sp"
+                android:layout_marginTop="4dp"/>
 
         </LinearLayout>
 
+        <!-- Quick action cards -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:id="@+id/card_book_spray"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@drawable/bg_card_green"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@android:drawable/ic_menu_send"
+                    android:tint="@android:color/white"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/book_spray"
+                    android:textColor="@android:color/white"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:layout_marginTop="8dp"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/card_my_farms"
+                android:layout_width="0dp"
+                android:layout_height="120dp"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:background="@drawable/bg_card_white"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:src="@android:drawable/ic_menu_mapmode"
+                    android:tint="@color/green_primary"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/my_farms"
+                    android:textColor="@color/green_primary"
+                    android:textStyle="bold"
+                    android:textSize="14sp"
+                    android:layout_marginTop="8dp"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Recent Bookings label -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/recent_bookings"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:textColor="#212121"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="8dp"/>
+
+        <!-- No bookings message -->
+        <TextView
+            android:id="@+id/tv_no_bookings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/no_bookings"
+            android:textColor="#9E9E9E"
+            android:gravity="center"
+            android:padding="32dp"
+            android:textSize="14sp"
+            android:visibility="visible"/>
+
+        <!-- Bookings RecyclerView -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rv_recent_bookings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="8dp"
+            android:nestedScrollingEnabled="false"
+            android:visibility="gone"/>
+
     </LinearLayout>
-
-    <!-- Recent bookings label -->
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Recent Bookings"
-        android:textSize="17sp"
-        android:textStyle="bold"
-        android:textColor="#212121"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="4dp"/>
-
-    <TextView
-        android:id="@+id/tv_no_bookings"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="No bookings yet.\nTap 'Book a Spray' to get started!"
-        android:textColor="#9E9E9E"
-        android:gravity="center"
-        android:padding="32dp"
-        android:textSize="14sp"/>
-
-</LinearLayout>
+</androidx.core.widget.NestedScrollView>

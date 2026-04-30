@@ -6,6 +6,7 @@
     android:orientation="vertical"
     android:background="#F5F5F5">
 
+    <!-- Green header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -24,7 +25,7 @@
             android:id="@+id/tv_name"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Farmer Name"
+            android:text="Farmer"
             android:textColor="@android:color/white"
             android:textSize="20sp"
             android:textStyle="bold"
@@ -40,13 +41,48 @@
 
     </LinearLayout>
 
-    <Button
-        android:id="@+id/btn_logout"
+    <!-- Options card -->
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_margin="24dp"
-        android:text="Logout"
-        android:textColor="@android:color/white"
-        android:background="@drawable/bg_button_green"/>
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@android:color/white"
+        android:layout_margin="16dp"
+        android:padding="8dp">
+
+        <!-- Language option -->
+        <Button
+            android:id="@+id/btn_language"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="@string/select_language"
+            android:textSize="15sp"
+            android:textColor="#212121"
+            android:background="@drawable/bg_card_white"
+            android:gravity="start|center_vertical"
+            android:paddingStart="16dp"
+            android:drawableStart="@android:drawable/ic_menu_compass"/>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#E0E0E0"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="4dp"/>
+
+        <!-- Logout -->
+        <Button
+            android:id="@+id/btn_logout"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:text="@string/logout"
+            android:textSize="15sp"
+            android:textColor="#D32F2F"
+            android:background="@drawable/bg_card_white"
+            android:gravity="start|center_vertical"
+            android:paddingStart="16dp"
+            android:drawableStart="@android:drawable/ic_menu_close_clear_cancel"/>
+
+    </LinearLayout>
 
 </LinearLayout>

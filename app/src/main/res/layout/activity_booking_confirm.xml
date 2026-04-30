@@ -17,7 +17,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Booking Sent!"
+        android:text="@string/booking_sent"
         android:textSize="26sp"
         android:textStyle="bold"
         android:textColor="#2E7D32"
@@ -26,7 +26,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Your request has been sent to the operator"
+        android:text="@string/request_sent"
         android:textColor="#757575"
         android:textSize="14sp"
         android:layout_marginTop="8dp"/>
@@ -50,25 +50,23 @@
 
     </LinearLayout>
 
-    <!-- Track booking button -->
     <Button
         android:id="@+id/btn_track_booking"
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:layout_marginTop="24dp"
-        android:text="📍 Track Booking"
+        android:text="@string/track_booking_btn"
         android:textSize="16sp"
         android:textStyle="bold"
         android:textColor="@android:color/white"
         android:background="@drawable/bg_button_green"/>
 
-    <!-- Go home button -->
     <Button
         android:id="@+id/btn_go_home"
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:layout_marginTop="8dp"
-        android:text="Go to Home"
+        android:text="@string/go_to_home"
         android:textSize="16sp"
         android:textColor="#2E7D32"
         android:background="@drawable/bg_card_white"/>

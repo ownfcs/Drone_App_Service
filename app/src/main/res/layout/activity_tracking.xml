@@ -23,7 +23,7 @@
                 android:id="@+id/btn_back"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="← Back"
+                android:text="@string/back"
                 android:textColor="@android:color/white"
                 android:background="@android:color/transparent"/>
 
@@ -31,7 +31,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Track Booking"
+                android:text="@string/track_booking"
                 android:textColor="@android:color/white"
                 android:textSize="20sp"
                 android:textStyle="bold"
@@ -104,12 +104,12 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Booking Status"
+                android:text="@string/booking_status"
                 android:textStyle="bold"
                 android:textSize="16sp"
                 android:textColor="#212121"/>
 
-            <!-- Progress bar steps -->
+            <!-- Progress steps -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -168,7 +168,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Requested"
+                    android:text="@string/step_requested"
                     android:textSize="9sp"
                     android:gravity="center"
                     android:textColor="#212121"/>
@@ -177,7 +177,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Confirmed"
+                    android:text="@string/step_confirmed"
                     android:textSize="9sp"
                     android:gravity="center"
                     android:textColor="#757575"/>
@@ -186,7 +186,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="On Way"
+                    android:text="@string/step_on_way"
                     android:textSize="9sp"
                     android:gravity="center"
                     android:textColor="#757575"/>
@@ -195,7 +195,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="In Progress"
+                    android:text="@string/step_in_progress"
                     android:textSize="9sp"
                     android:gravity="center"
                     android:textColor="#757575"/>
@@ -204,7 +204,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Done"
+                    android:text="@string/step_done"
                     android:textSize="9sp"
                     android:gravity="center"
                     android:textColor="#757575"/>
@@ -226,24 +226,23 @@
                 android:id="@+id/tv_status_message"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="⏳ Waiting for operator to confirm..."
                 android:textColor="#757575"
                 android:textSize="14sp"
                 android:layout_marginTop="4dp"/>
 
-            <!-- Simulate button for demo -->
+            <!-- Simulate button -->
             <Button
                 android:id="@+id/btn_simulate_next"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="16dp"
-                android:text="▶ Simulate Next Status (Demo)"
+                android:text="@string/simulate_next"
                 android:textColor="@android:color/white"
                 android:background="@drawable/bg_button_green"/>
 
         </LinearLayout>
 
-        <!-- Action buttons — enabled after completion -->
+        <!-- Action buttons -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -254,7 +253,7 @@
                 android:id="@+id/btn_pay"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:text="💳 Pay Now"
+                android:text="@string/pay_now"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 android:textColor="@android:color/white"
@@ -267,7 +266,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="8dp"
-                android:text="📄 View Spray Report"
+                android:text="@string/view_spray_report"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 android:textColor="#2E7D32"
@@ -280,7 +279,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="8dp"
-                android:text="⭐ Rate This Service"
+                android:text="@string/rate_this_service"
                 android:textSize="15sp"
                 android:textStyle="bold"
                 android:textColor="#2E7D32"
