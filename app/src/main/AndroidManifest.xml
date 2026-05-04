@@ -24,7 +24,7 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-dyj
+
         <activity android:name=".LoginActivity"/>
         <activity android:name=".OtpActivity"/>
         <activity android:name=".HomeActivity"/>
