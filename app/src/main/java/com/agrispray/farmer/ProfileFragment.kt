@@ -388,14 +388,13 @@ class ProfileFragment : Fragment() {
                 binding.btnSaveProfile.isEnabled = true
                 binding.btnSaveProfile.text      = "💾 Save Profile"
                 binding.tvName.text              = name
+
                 Toast.makeText(requireContext(),
                     "✅ Profile saved!", Toast.LENGTH_SHORT).show()
-            }
-            .addOnFailureListener { e ->
-                binding.btnSaveProfile.isEnabled = true
-                binding.btnSaveProfile.text      = "💾 Save Profile"
-                Toast.makeText(requireContext(),
-                    "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+
+                // ← ADD THIS: Unlock all tabs after profile complete
+                val homeActivity = activity as? HomeActivity
+                homeActivity?.onProfileCompleted()
             }
     }
 

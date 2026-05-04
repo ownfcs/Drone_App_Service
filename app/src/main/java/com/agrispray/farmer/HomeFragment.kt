@@ -70,7 +70,29 @@ class HomeFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        loadRecentBookings()
+        val uid = auth.currentUser?.uid ?: return
+
+        // Check profile every time home is shown
+        ProfileCheckUtil.isProfileComplete(uid) { isComplete ->
+            activity?.runOnUiThread {
+                if (!isComplete) {
+                    // Dim and disable action cards
+                    binding.cardBookSpray.isEnabled = false
+                    binding.cardBookSpray.alpha     = 0.4f
+                    binding.cardMyFarms.isEnabled   = false
+                    binding.cardMyFarms.alpha       = 0.4f
+                    binding.tvProfileWarning.visibility = View.VISIBLE
+                } else {
+                    // Enable cards
+                    binding.cardBookSpray.isEnabled = true
+                    binding.cardBookSpray.alpha     = 1.0f
+                    binding.cardMyFarms.isEnabled   = true
+                    binding.cardMyFarms.alpha       = 1.0f
+                    binding.tvProfileWarning.visibility = View.GONE
+                    loadRecentBookings()
+                }
+            }
+        }
     }
 
     private fun loadRecentBookings() {
