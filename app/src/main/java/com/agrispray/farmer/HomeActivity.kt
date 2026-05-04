@@ -61,10 +61,9 @@ class HomeActivity : BaseActivity() {
                     navController.navigate(R.id.profileFragment)
 
                     // Disable Home and Bookings tabs
-                    binding.bottomNav.menu.findItem(R.id.homeFragment)
-                        .isEnabled = false
-                    binding.bottomNav.menu.findItem(R.id.bookingsFragment)
-                        .isEnabled = false
+                    binding.bottomNav.menu.findItem(R.id.homeFragment).isEnabled = false
+                    binding.bottomNav.menu.findItem(R.id.weatherFragment).isEnabled = false
+                    binding.bottomNav.menu.findItem(R.id.bookingsFragment).isEnabled = false
 
                     // Show banner
                     binding.tvProfileBanner.visibility = View.VISIBLE

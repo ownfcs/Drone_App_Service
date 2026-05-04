@@ -11,6 +11,11 @@
         android:label="Home"/>
 
     <fragment
+        android:id="@+id/weatherFragment"
+        android:name="com.agrispray.farmer.WeatherFragment"
+        android:label="Weather"/>
+
+    <fragment
         android:id="@+id/bookingsFragment"
         android:name="com.agrispray.farmer.BookingsFragment"
         android:label="Bookings"/>
