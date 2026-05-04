@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">AgriSpray</string>
-    <string name="hello_farmer">Hello, Farmer</string>
+    <string name="hello_farmer">Hello, Farmer 👨‍🌾</string>
     <string name="what_today">What would you like to do today?</string>
-    <string name="book_spray">Book a Spray</string>
+    <string name="book_spray">Book a Spray </string>
     <string name="my_farms">My Farms</string>
     <string name="recent_bookings">Recent Bookings</string>
     <string name="no_bookings">No bookings yet. Tap Book a Spray to get started!</string>
     <string name="home">Home</string>
     <string name="bookings">Bookings</string>
     <string name="profile">Profile</string>
-    <string name="my_bookings">My Bookings</string>
+    <string name="my_bookings">My Bookings ✈️</string>
     <string name="tap_booking">Tap a booking to track its status</string>
     <string name="welcome">Welcome!</string>
     <string name="enter_mobile">Enter your mobile number to continue</string>
@@ -34,7 +34,7 @@
     <string name="logout">Logout</string>
     <string name="select_language">Select Language</string>
     <string name="language_changed">Language changed successfully!</string>
-    <string name="track_booking">Track Booking</string>
+    <string name="track_booking">Track Booking 📈</string>
     <string name="booking_status">Booking Status</string>
     <string name="step_requested">Requested</string>
     <string name="step_confirmed">Confirmed</string>
@@ -42,9 +42,9 @@
     <string name="step_in_progress">In Progress</string>
     <string name="step_done">Done</string>
     <string name="simulate_next">Simulate Next Status (Demo)</string>
-    <string name="pay_now">Pay Now</string>
-    <string name="view_spray_report">View Spray Report</string>
-    <string name="rate_this_service">Rate This Service</string>
+    <string name="pay_now">💸 Pay Now</string>
+    <string name="view_spray_report">📋 View Spray Report </string>
+    <string name="rate_this_service">⭐ Rate This Service</string>
     <string name="back">← Back</string>
     <string name="operator_label">Operator: </string>
     <string name="crop_label">Crop: </string>

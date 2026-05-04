@@ -1,10 +1,10 @@
 package com.agrispray.farmer
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.agrispray.farmer.databinding.ActivityFarmSetupBinding
 import com.google.firebase.auth.FirebaseAuth
@@ -17,7 +17,6 @@ class FarmSetupActivity : BaseActivity() {
     private lateinit var db: FirebaseFirestore
     private lateinit var auth: FirebaseAuth
     private lateinit var farmAdapter: FarmAdapter
-    private val farmList = mutableListOf<Farm>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -58,9 +57,32 @@ class FarmSetupActivity : BaseActivity() {
         binding.spinnerCrop.adapter = adapter
 
         // Setup RecyclerView
-        farmAdapter = FarmAdapter(mutableListOf()) { farm ->
-            deleteFarm(farm)
-        }
+        farmAdapter = FarmAdapter(
+            mutableListOf(),
+            onDeleteClick = { farm ->
+                deleteFarm(farm)
+            },
+            onFarmClick = { farm ->
+                val intent = Intent(this, FarmDetailActivity::class.java)
+                intent.putExtra("farmId",       farm.farmId)
+                intent.putExtra("farmName",     farm.farmName)
+                intent.putExtra("acres",        farm.acres)
+                intent.putExtra("village",      farm.village)
+                intent.putExtra("surveyNumber", farm.surveyNumber)
+                intent.putExtra("cropType",     farm.cropType)
+                startActivity(intent)
+            },
+            onBookSprayClick = { farm ->
+                val intent = Intent(this, DspListActivity::class.java)
+                intent.putExtra("farmId",    farm.farmId)
+                intent.putExtra("farmName",  farm.farmName)
+                intent.putExtra("acres",     farm.acres)
+                intent.putExtra("cropType",  farm.cropType)
+                intent.putExtra("village",   farm.village)
+                startActivity(intent)
+            }
+        )
+
         binding.rvFarms.layoutManager = LinearLayoutManager(this)
         binding.rvFarms.adapter       = farmAdapter
         binding.rvFarms.isNestedScrollingEnabled = false

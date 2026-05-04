@@ -5,7 +5,13 @@ data class Booking(
     val farmerId    : String = "",
     val dspId       : String = "",
     val dspName     : String = "",
+    val farmerName  : String = "",
+    val farmerPhone : String = "",
     val farmName    : String = "",
+    val village     : String = "",
+    val mandal      : String = "",
+    val district    : String = "",
+    val state       : String = "",
     val cropType    : String = "",
     val acres       : String = "",
     val chemical    : String = "",
@@ -13,5 +19,7 @@ data class Booking(
     val timeSlot    : String = "",
     val estimate    : Double = 0.0,
     val status      : String = "REQUESTED",
+    val latitude    : Double = 0.0,
+    val longitude   : Double = 0.0,
     val createdAt   : Long   = 0L
 )

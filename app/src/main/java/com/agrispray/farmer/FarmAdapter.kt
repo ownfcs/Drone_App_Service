@@ -7,7 +7,9 @@ import com.agrispray.farmer.databinding.ItemFarmBinding
 
 class FarmAdapter(
     private val farms: MutableList<Farm>,
-    private val onDeleteClick: (Farm) -> Unit
+    private val onDeleteClick: (Farm) -> Unit,
+    private val onFarmClick: (Farm) -> Unit,
+    private val onBookSprayClick: (Farm) -> Unit   // ← new
 ) : RecyclerView.Adapter<FarmAdapter.ViewHolder>() {
 
     inner class ViewHolder(private val binding: ItemFarmBinding) :
@@ -24,8 +26,19 @@ class FarmAdapter(
             binding.tvSurvey.text      = if (farm.surveyNumber.isNotEmpty())
                 "$surveyLabel ${farm.surveyNumber}" else ""
 
+            // Tap farm → view details
+            binding.root.setOnClickListener {
+                onFarmClick(farm)
+            }
+
+            // Delete
             binding.btnDelete.setOnClickListener {
                 onDeleteClick(farm)
+            }
+
+            // Book a Spray
+            binding.btnBookSpray.setOnClickListener {
+                onBookSprayClick(farm)
             }
         }
     }
@@ -43,13 +56,11 @@ class FarmAdapter(
 
     override fun getItemCount() = farms.size
 
-    // Add new farm to list
     fun addFarm(farm: Farm) {
         farms.add(0, farm)
         notifyItemInserted(0)
     }
 
-    // Remove farm from list
     fun removeFarm(farm: Farm) {
         val index = farms.indexOfFirst { it.farmId == farm.farmId }
         if (index != -1) {
@@ -58,11 +69,9 @@ class FarmAdapter(
         }
     }
 
-    // Replace full list
     fun setFarms(newFarms: List<Farm>) {
         farms.clear()
         farms.addAll(newFarms)
         notifyDataSetChanged()
-        println("Adapter updated with ${farms.size} farms")
     }
 }

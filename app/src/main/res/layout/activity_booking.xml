@@ -66,6 +66,21 @@
                 android:textStyle="bold"
                 android:textSize="15sp"
                 android:layout_marginTop="4dp"/>
+            <!-- Farm info label — shows when coming from My Farms -->
+            <TextView
+                android:id="@+id/tv_farm_info"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=""
+                android:textColor="#2E7D32"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:padding="12dp"
+                android:background="#E8F5E9"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="8dp"
+                android:visibility="gone"/>
 
         </LinearLayout>
 

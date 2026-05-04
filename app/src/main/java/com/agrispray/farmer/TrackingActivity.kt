@@ -5,67 +5,39 @@ import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.agrispray.farmer.databinding.ActivityTrackingBinding
+import com.google.firebase.firestore.FirebaseFirestore
 
 class TrackingActivity : BaseActivity() {
 
     private lateinit var binding: ActivityTrackingBinding
-
-    // Status steps — initialized in onCreate after context is ready
-    private lateinit var statusSteps: List<String>
-    private var currentStep = 0
+    private lateinit var db: FirebaseFirestore
+    private var bookingId = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityTrackingBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Initialize status steps with localized strings
-        statusSteps = listOf(
-            getString(R.string.status_requested),
-            getString(R.string.status_confirmed),
-            getString(R.string.status_on_way),
-            getString(R.string.status_in_progress),
-            getString(R.string.status_completed)
-        )
+        db        = FirebaseFirestore.getInstance()
+        bookingId = intent.getStringExtra("bookingId") ?: ""
 
-        // Get booking details
-        val dspName  = intent.getStringExtra("dspName")  ?: "Drone Services"
-        val crop     = intent.getStringExtra("crop")     ?: "Rice"
-        val acres    = intent.getStringExtra("acres")    ?: "2"
+        val dspName  = intent.getStringExtra("dspName")  ?: ""
+        val crop     = intent.getStringExtra("crop")     ?: ""
+        val acres    = intent.getStringExtra("acres")    ?: ""
         val date     = intent.getStringExtra("date")     ?: ""
         val estimate = intent.getDoubleExtra("estimate", 0.0)
 
-        // Show booking info with localized labels
         binding.tvDspName.text  = "${getString(R.string.operator_label)}$dspName"
         binding.tvCrop.text     = "${getString(R.string.crop_label)}$crop"
         binding.tvAcres.text    = "${getString(R.string.acres_label)}$acres"
         binding.tvDate.text     = "${getString(R.string.date_label)}$date"
         binding.tvEstimate.text = "${getString(R.string.est_cost_label)}${"%.0f".format(estimate)}"
 
-        // Show first status
-        updateStatus(0)
-
-        // Simulate next status button
-        binding.btnSimulateNext.setOnClickListener {
-            if (currentStep < statusSteps.size - 1) {
-                currentStep++
-                updateStatus(currentStep)
-            } else {
-                Toast.makeText(this,
-                    getString(R.string.msg_completed),
-                    Toast.LENGTH_SHORT).show()
-                binding.btnPay.isEnabled    = true
-                binding.btnPay.alpha        = 1.0f
-                binding.btnReport.isEnabled = true
-                binding.btnReport.alpha     = 1.0f
-                binding.btnRate.isEnabled   = true
-                binding.btnRate.alpha       = 1.0f
-            }
-        }
-
         binding.btnBack.setOnClickListener { finish() }
 
-        // Payment button
+        // ✅ Real-time listener — updates automatically when DSP changes status
+        listenToBookingStatus()
+
         binding.btnPay.setOnClickListener {
             val intent = Intent(this, PaymentActivity::class.java)
             intent.putExtra("dspName",  dspName)
@@ -73,22 +45,59 @@ class TrackingActivity : BaseActivity() {
             startActivity(intent)
         }
 
-        // Report button
         binding.btnReport.setOnClickListener {
             startActivity(Intent(this, SprayReportActivity::class.java))
         }
 
-        // Rate button
         binding.btnRate.setOnClickListener {
             startActivity(Intent(this, RatingActivity::class.java))
         }
+
+        // Hide simulate button — real status from Firestore now
+        binding.btnSimulateNext.visibility = android.view.View.GONE
     }
 
-    private fun updateStatus(step: Int) {
-        binding.tvCurrentStatus.text =
-            "${getString(R.string.status_label)}${statusSteps[step]}"
+    private fun listenToBookingStatus() {
+        if (bookingId.isEmpty()) {
+            Toast.makeText(this,
+                "No booking ID!", Toast.LENGTH_LONG).show()
+            return
+        }
 
-        // Update step colors
+        Toast.makeText(this,
+            "Tracking: $bookingId", Toast.LENGTH_SHORT).show()
+
+        FirebaseFirestore.getInstance()
+            .collection("bookings")
+            .document(bookingId)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) {
+                    Toast.makeText(this,
+                        "Listen error: ${error.message}",
+                        Toast.LENGTH_SHORT).show()
+                    return@addSnapshotListener
+                }
+
+                val status = snapshot?.getString("status") ?: "REQUESTED"
+                Toast.makeText(this,
+                    "Status from DB: $status",
+                    Toast.LENGTH_SHORT).show()
+                updateStatusUI(status)
+            }
+    }
+
+    private fun updateStatusUI(status: String) {
+        val statusSteps = listOf(
+            "REQUESTED",
+            "CONFIRMED",
+            "ON THE WAY",
+            "IN PROGRESS",
+            "COMPLETED"
+        )
+
+        val currentIndex = statusSteps.indexOf(status)
+
+        // Update progress bar colors
         val stepViews = listOf(
             binding.step1,
             binding.step2,
@@ -98,7 +107,7 @@ class TrackingActivity : BaseActivity() {
         )
 
         stepViews.forEachIndexed { index, view ->
-            if (index <= step) {
+            if (index <= currentIndex) {
                 view.setBackgroundColor(
                     resources.getColor(R.color.green_primary, null)
                 )
@@ -109,14 +118,39 @@ class TrackingActivity : BaseActivity() {
             }
         }
 
-        // Status message
-        binding.tvStatusMessage.text = when (step) {
-            0 -> "⏳ ${getString(R.string.msg_waiting)}"
-            1 -> "✅ ${getString(R.string.msg_confirmed)}"
-            2 -> "🚗 ${getString(R.string.msg_on_way)}"
-            3 -> "🚁 ${getString(R.string.msg_in_progress)}"
-            4 -> "🎉 ${getString(R.string.msg_completed)}"
-            else -> ""
+        // Update status text
+        val localizedStatus = when (status) {
+            "REQUESTED"   -> getString(R.string.status_requested)
+            "CONFIRMED"   -> getString(R.string.status_confirmed)
+            "ON THE WAY"  -> getString(R.string.status_on_way)
+            "IN PROGRESS" -> getString(R.string.status_in_progress)
+            "COMPLETED"   -> getString(R.string.status_completed)
+            "CANCELLED"   -> "CANCELLED"
+            else          -> status
+        }
+
+        binding.tvCurrentStatus.text =
+            "${getString(R.string.status_label)}$localizedStatus"
+
+        // Update message
+        binding.tvStatusMessage.text = when (status) {
+            "REQUESTED"   -> "⏳ ${getString(R.string.msg_waiting)}"
+            "CONFIRMED"   -> "✅ ${getString(R.string.msg_confirmed)}"
+            "ON THE WAY"  -> "🚗 ${getString(R.string.msg_on_way)}"
+            "IN PROGRESS" -> "🚁 ${getString(R.string.msg_in_progress)}"
+            "COMPLETED"   -> "🎉 ${getString(R.string.msg_completed)}"
+            "CANCELLED"   -> "❌ Booking was cancelled"
+            else          -> ""
+        }
+
+        // Show action buttons when completed
+        if (status == "COMPLETED") {
+            binding.btnPay.isEnabled    = true
+            binding.btnPay.alpha        = 1.0f
+            binding.btnReport.isEnabled = true
+            binding.btnReport.alpha     = 1.0f
+            binding.btnRate.isEnabled   = true
+            binding.btnRate.alpha       = 1.0f
         }
     }
 }
