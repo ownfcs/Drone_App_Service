@@ -106,8 +106,8 @@
                     android:paddingStart="12dp"
                     android:inputType="numberDecimal"
                     android:textSize="15sp"/>
-
-                <!-- Village -->
+<!--
+                # Village
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -128,7 +128,7 @@
                     android:inputType="textCapWords"
                     android:textSize="15sp"/>
 
-                <!-- Survey Number -->
+             # Survey Number
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -147,7 +147,7 @@
                     android:background="@drawable/bg_edittext"
                     android:paddingStart="12dp"
                     android:textSize="15sp"/>
-
+-->
                 <!-- Primary Crop -->
                 <TextView
                     android:layout_width="wrap_content"

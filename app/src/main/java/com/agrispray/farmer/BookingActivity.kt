@@ -8,45 +8,45 @@ import androidx.appcompat.app.AppCompatActivity
 import com.agrispray.farmer.databinding.ActivityBookingBinding
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-
+import android.view.View
 class BookingActivity : BaseActivity() {
 
     private lateinit var binding: ActivityBookingBinding
     private lateinit var db: FirebaseFirestore
     private lateinit var auth: FirebaseAuth
 
-    private var dspId        = ""
-    private var dspName      = ""
-    private var ratePerAcre  = 0.0
+    private var dspId = ""
+    private var dspName = ""
+    private var ratePerAcre = 0.0
 
     // Farm details passed from My Farms
-    private var prefillFarmId   = ""
+    private var prefillFarmId = ""
     private var prefillFarmName = ""
-    private var prefillAcres    = ""
-    private var prefillCrop     = ""
-    private var prefillVillage  = ""
+    private var prefillAcres = ""
+    private var prefillCrop = ""
+    private var prefillVillage = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityBookingBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        db   = FirebaseFirestore.getInstance()
+        db = FirebaseFirestore.getInstance()
         auth = FirebaseAuth.getInstance()
 
         // DSP info
-        dspId       = intent.getStringExtra("dspId")   ?: ""
-        dspName     = intent.getStringExtra("dspName") ?: ""
-        ratePerAcre = intent.getDoubleExtra("rate",     0.0)
+        dspId = intent.getStringExtra("dspId") ?: ""
+        dspName = intent.getStringExtra("dspName") ?: ""
+        ratePerAcre = intent.getDoubleExtra("rate", 0.0)
 
         // Pre-fill farm info (if coming from My Farms)
-        prefillFarmId   = intent.getStringExtra("farmId")   ?: ""
+        prefillFarmId = intent.getStringExtra("farmId") ?: ""
         prefillFarmName = intent.getStringExtra("farmName") ?: ""
-        prefillAcres    = intent.getStringExtra("acres")    ?: ""
-        prefillCrop     = intent.getStringExtra("cropType") ?: ""
-        prefillVillage  = intent.getStringExtra("village")  ?: ""
+        prefillAcres = intent.getStringExtra("acres") ?: ""
+        prefillCrop = intent.getStringExtra("cropType") ?: ""
+        prefillVillage = intent.getStringExtra("village") ?: ""
 
-        binding.tvDspName.text  = "Operator: $dspName"
+        binding.tvDspName.text = "Operator: $dspName"
         binding.tvRateInfo.text = "Rate: ₹$ratePerAcre per acre"
 
         binding.btnBack.setOnClickListener { finish() }
@@ -102,25 +102,47 @@ class BookingActivity : BaseActivity() {
     }
 
     private fun prefillForm() {
-        // Pre-fill acres if coming from farm
         if (prefillAcres.isNotEmpty()) {
+            // Pre-fill acres
             binding.etAcres.setText(prefillAcres)
+            // Lock acres field
+            binding.etAcres.isEnabled = false
+            binding.etAcres.alpha = 0.7f
             updateEstimate(prefillAcres)
         }
 
-        // Pre-fill farm name info label
-        if (prefillFarmName.isNotEmpty()) {
-            binding.tvFarmInfo.text =
-                "📍 Farm: $prefillFarmName • $prefillVillage"
-            binding.tvFarmInfo.visibility = android.view.View.VISIBLE
-        }
-
-        // Pre-select crop
+        // Pre-select crop and lock it
+        // Pre-select crop and lock it
         if (prefillCrop.isNotEmpty()) {
-            val adapter = binding.spinnerCrop.adapter as? ArrayAdapter<String>
-            val index = (0 until (adapter?.count ?: 0))
-                .firstOrNull { adapter?.getItem(it) == prefillCrop } ?: 0
-            binding.spinnerCrop.setSelection(index)
+            val adapter = binding.spinnerCrop.adapter
+                    as? ArrayAdapter<String>
+
+            var index = -1
+
+            // Try exact match first
+            for (i in 0 until (adapter?.count ?: 0)) {
+                if (adapter?.getItem(i) == prefillCrop) {
+                    index = i
+                    break
+                }
+            }
+
+            // If not found try English crop names
+            if (index == -1) {
+                val englishCrops = listOf(
+                    "Select Crop", "Rice", "Cotton", "Wheat",
+                    "Sugarcane", "Maize", "Soybean",
+                    "Groundnut", "Chilli", "Onion", "Other"
+                )
+                val englishIndex = englishCrops.indexOf(prefillCrop)
+                if (englishIndex >= 0) index = englishIndex
+            }
+
+            if (index > 0) {
+                binding.spinnerCrop.setSelection(index)
+                binding.spinnerCrop.isEnabled = false
+                binding.spinnerCrop.alpha = 0.7f
+            }
         }
     }
 
@@ -129,23 +151,31 @@ class BookingActivity : BaseActivity() {
             override fun afterTextChanged(s: android.text.Editable?) {
                 updateEstimate(s.toString())
             }
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+            override fun beforeTextChanged(
+                s: CharSequence?,
+                start: Int,
+                count: Int,
+                after: Int
+            ) {
+            }
+
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
         })
     }
 
     private fun updateEstimate(acresStr: String) {
-        val acres    = acresStr.toDoubleOrNull() ?: 0.0
+        val acres = acresStr.toDoubleOrNull() ?: 0.0
         val estimate = acres * ratePerAcre
         binding.tvEstimate.text =
             "Estimated Cost: ₹${"%.0f".format(estimate)}"
     }
 
     private fun saveBooking() {
-        val acres    = binding.etAcres.text.toString().trim()
+        val acres = binding.etAcres.text.toString().trim()
         val chemical = binding.etChemical.text.toString().trim()
-        val date     = binding.etDate.text.toString().trim()
-        val crop     = binding.spinnerCrop.selectedItem.toString()
+        val date = binding.etDate.text.toString().trim()
+        val crop = binding.spinnerCrop.selectedItem.toString()
         val timeSlot = binding.spinnerTimeSlot.selectedItem.toString()
 
         if (acres.isEmpty()) {
@@ -158,91 +188,99 @@ class BookingActivity : BaseActivity() {
             binding.etDate.error = "Enter date"; return
         }
         if (crop == getString(R.string.crop_select)) {
-            Toast.makeText(this,
-                "Please select a crop", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Please select a crop", Toast.LENGTH_SHORT
+            ).show()
             return
         }
         if (timeSlot == "Select Time Slot") {
-            Toast.makeText(this,
-                "Please select a time slot", Toast.LENGTH_SHORT).show()
+            Toast.makeText(
+                this,
+                "Please select a time slot", Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
-        val uid      = auth.currentUser?.uid ?: return
-        val phone    = auth.currentUser?.phoneNumber ?: ""
+        val uid = auth.currentUser?.uid ?: return
+        val phone = auth.currentUser?.phoneNumber ?: ""
         val estimate = (acres.toDoubleOrNull() ?: 0.0) * ratePerAcre
 
         binding.btnConfirmBooking.isEnabled = false
-        binding.btnConfirmBooking.text      = "Saving..."
+        binding.btnConfirmBooking.text = "Saving..."
 
         // Get full farmer profile
         db.collection("users").document(uid).get()
             .addOnSuccessListener { userDoc ->
-                val farmerName = userDoc.getString("name")     ?: ""
-                val village    = userDoc.getString("village")  ?: prefillVillage
-                val mandal     = userDoc.getString("mandal")   ?: ""
-                val district   = userDoc.getString("district") ?: ""
-                val state      = userDoc.getString("state")    ?: ""
-                val lat        = userDoc.getDouble("latitude")  ?: 0.0
-                val lng        = userDoc.getDouble("longitude") ?: 0.0
+                val farmerName = userDoc.getString("name") ?: ""
+                val village = userDoc.getString("village") ?: prefillVillage
+                val mandal = userDoc.getString("mandal") ?: ""
+                val district = userDoc.getString("district") ?: ""
+                val state = userDoc.getString("state") ?: ""
+                val lat = userDoc.getDouble("latitude") ?: 0.0
+                val lng = userDoc.getDouble("longitude") ?: 0.0
 
                 val bookingRef = db.collection("bookings").document()
 
                 val booking = Booking(
-                    bookingId   = bookingRef.id,
-                    farmerId    = uid,
-                    dspId       = dspId,
-                    dspName     = dspName,
-                    farmerName  = farmerName,
+                    bookingId = bookingRef.id,
+                    farmerId = uid,
+                    dspId = dspId,
+                    dspName = dspName,
+                    farmerName = farmerName,
                     farmerPhone = phone,
-                    farmName    = prefillFarmName,
-                    village     = village,
-                    mandal      = mandal,
-                    district    = district,
-                    state       = state,
-                    cropType    = crop,
-                    acres       = acres,
-                    chemical    = chemical,
-                    date        = date,
-                    timeSlot    = timeSlot,
-                    estimate    = estimate,
-                    latitude    = lat,
-                    longitude   = lng,
-                    status      = "REQUESTED",
-                    createdAt   = System.currentTimeMillis()
+                    farmName = prefillFarmName,
+                    village = village,
+                    mandal = mandal,
+                    district = district,
+                    state = state,
+                    cropType = crop,
+                    acres = acres,
+                    chemical = chemical,
+                    date = date,
+                    timeSlot = timeSlot,
+                    estimate = estimate,
+                    latitude = lat,
+                    longitude = lng,
+                    status = "REQUESTED",
+                    createdAt = System.currentTimeMillis()
                 )
 
                 bookingRef.set(booking)
                     .addOnSuccessListener {
                         binding.btnConfirmBooking.isEnabled = true
-                        binding.btnConfirmBooking.text      = "Confirm Booking"
+                        binding.btnConfirmBooking.text = "Confirm Booking"
 
                         val intent = Intent(this, BookingConfirmActivity::class.java)
                         intent.putExtra("bookingId", bookingRef.id)
-                        intent.putExtra("dspName",   dspName)
-                        intent.putExtra("crop",      crop)
-                        intent.putExtra("acres",     acres)
-                        intent.putExtra("chemical",  chemical)
-                        intent.putExtra("date",      date)
-                        intent.putExtra("timeSlot",  timeSlot)
-                        intent.putExtra("estimate",  estimate)
+                        intent.putExtra("dspName", dspName)
+                        intent.putExtra("crop", crop)
+                        intent.putExtra("acres", acres)
+                        intent.putExtra("chemical", chemical)
+                        intent.putExtra("date", date)
+                        intent.putExtra("timeSlot", timeSlot)
+                        intent.putExtra("estimate", estimate)
                         startActivity(intent)
                         finish()
                     }
                     .addOnFailureListener { e ->
                         binding.btnConfirmBooking.isEnabled = true
-                        binding.btnConfirmBooking.text      = "Confirm Booking"
-                        Toast.makeText(this,
+                        binding.btnConfirmBooking.text = "Confirm Booking"
+                        Toast.makeText(
+                            this,
                             "Error: ${e.message}",
-                            Toast.LENGTH_LONG).show()
+                            Toast.LENGTH_LONG
+                        ).show()
                     }
             }
             .addOnFailureListener {
                 binding.btnConfirmBooking.isEnabled = true
-                binding.btnConfirmBooking.text      = "Confirm Booking"
-                Toast.makeText(this,
+                binding.btnConfirmBooking.text = "Confirm Booking"
+                Toast.makeText(
+                    this,
                     "Could not load profile",
-                    Toast.LENGTH_SHORT).show()
+                    Toast.LENGTH_SHORT
+                ).show()
             }
     }
 }

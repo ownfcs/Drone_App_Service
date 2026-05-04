@@ -42,28 +42,10 @@
                 android:id="@+id/tv_farm_details"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="2.5 acres"
+                android:text="2.5 acres • Rice"
                 android:textColor="#2E7D32"
                 android:textSize="13sp"
-                android:layout_marginTop="2dp"/>
-
-            <TextView
-                android:id="@+id/tv_village"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Village"
-                android:textColor="#757575"
-                android:textSize="13sp"
-                android:layout_marginTop="2dp"/>
-
-            <TextView
-                android:id="@+id/tv_survey"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text=""
-                android:textColor="#9E9E9E"
-                android:textSize="12sp"
-                android:layout_marginTop="2dp"/>
+                android:layout_marginTop="4dp"/>
 
         </LinearLayout>
 

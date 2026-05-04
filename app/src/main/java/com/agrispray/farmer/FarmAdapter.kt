@@ -9,22 +9,18 @@ class FarmAdapter(
     private val farms: MutableList<Farm>,
     private val onDeleteClick: (Farm) -> Unit,
     private val onFarmClick: (Farm) -> Unit,
-    private val onBookSprayClick: (Farm) -> Unit   // ← new
+    private val onBookSprayClick: (Farm) -> Unit
 ) : RecyclerView.Adapter<FarmAdapter.ViewHolder>() {
 
     inner class ViewHolder(private val binding: ItemFarmBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
         fun bind(farm: Farm) {
-            val context     = binding.root.context
-            val acresShort  = context.getString(R.string.acres_short)
-            val surveyLabel = context.getString(R.string.survey_label)
+            val context    = binding.root.context
+            val acresShort = context.getString(R.string.acres_short)
 
             binding.tvFarmName.text    = farm.farmName
             binding.tvFarmDetails.text = "${farm.acres} $acresShort • ${farm.cropType}"
-            binding.tvVillage.text     = "📍 ${farm.village}"
-            binding.tvSurvey.text      = if (farm.surveyNumber.isNotEmpty())
-                "$surveyLabel ${farm.surveyNumber}" else ""
 
             // Tap farm → view details
             binding.root.setOnClickListener {
