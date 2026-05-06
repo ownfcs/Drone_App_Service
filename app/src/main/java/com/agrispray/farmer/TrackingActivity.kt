@@ -60,30 +60,31 @@ class TrackingActivity : BaseActivity() {
 
     private fun listenToBookingStatus() {
         if (bookingId.isEmpty()) {
-            Toast.makeText(this,
-                "No booking ID!", Toast.LENGTH_LONG).show()
+            Toast.makeText(this, "No booking ID!", Toast.LENGTH_LONG).show()
             return
         }
-
-        Toast.makeText(this,
-            "Tracking: $bookingId", Toast.LENGTH_SHORT).show()
 
         FirebaseFirestore.getInstance()
             .collection("bookings")
             .document(bookingId)
             .addSnapshotListener { snapshot, error ->
-                if (error != null) {
-                    Toast.makeText(this,
-                        "Listen error: ${error.message}",
-                        Toast.LENGTH_SHORT).show()
-                    return@addSnapshotListener
-                }
+                if (error != null) return@addSnapshotListener
 
-                val status = snapshot?.getString("status") ?: "REQUESTED"
-                Toast.makeText(this,
-                    "Status from DB: $status",
-                    Toast.LENGTH_SHORT).show()
-                updateStatusUI(status)
+                if (snapshot != null && snapshot.exists()) {
+                    // Get status
+                    val status   = snapshot.getString("status") ?: "REQUESTED"
+
+                    // Get photo URL
+                    val photoUrl = snapshot.getString("latestPhotoUrl") ?: ""
+
+                    // Update status UI
+                    updateStatusUI(status)
+
+                    // Show photo if available
+                    if (photoUrl.isNotEmpty()) {
+                        showStatusPhoto(photoUrl, status)
+                    }
+                }
             }
     }
 
@@ -108,7 +109,28 @@ class TrackingActivity : BaseActivity() {
                 }
             }
     }
+    private fun showStatusPhoto(photoUrl: String, status: String) {
+        runOnUiThread {
+            try {
+                binding.layoutPhoto.visibility = View.VISIBLE
+                binding.tvPhotoLabel.text =
+                    "📸 Photo from operator — $status"
 
+                // Load image using Glide
+                com.bumptech.glide.Glide.with(this)
+                    .load(photoUrl)
+                    .placeholder(android.R.drawable.ic_menu_gallery)
+                    .error(android.R.drawable.ic_menu_gallery)
+                    .centerCrop()
+                    .into(binding.ivStatusPhoto)
+
+            } catch (e: Exception) {
+                // Glide not available — show URL as text
+                binding.tvPhotoLabel.text =
+                    "📸 Photo available: $photoUrl"
+            }
+        }
+    }
     private fun updateStatusUI(status: String) {
         val statusSteps = listOf(
             "REQUESTED",

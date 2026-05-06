@@ -109,6 +109,7 @@
                 android:textSize="16sp"
                 android:textColor="#212121"/>
 
+
             <!-- Photo from DSP -->
             <LinearLayout
                 android:id="@+id/layout_photo"

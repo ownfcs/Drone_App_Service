@@ -92,4 +92,5 @@
     <string name="payment_secure">🔒 Payments are secure and encrypted</string>
     <string name="payment_title">Payment</string>
     <string name="booking_confirmed_title">Booking Sent!</string>
+    <string name="profile_warning">⚠️ Complete your profile to book services</string>
 </resources>
