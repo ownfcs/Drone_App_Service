@@ -41,6 +41,16 @@ class LoginActivity : BaseActivity() {
             }
             binding.btnSendOtp.isEnabled = false
             binding.btnSendOtp.text      = "Sending..."
+            
+            // Safety: Re-enable button after 15 seconds if nothing happens
+            binding.btnSendOtp.postDelayed({
+                if (binding.btnSendOtp.text == "Sending...") {
+                    binding.btnSendOtp.isEnabled = true
+                    binding.btnSendOtp.text = "Send OTP"
+                    Toast.makeText(this, "Request timed out. Check internet connection.", Toast.LENGTH_SHORT).show()
+                }
+            }, 15000)
+
             sendOtp("+91$phone")
         }
     }

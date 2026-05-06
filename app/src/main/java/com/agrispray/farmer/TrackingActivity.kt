@@ -2,6 +2,7 @@ package com.agrispray.farmer
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.agrispray.farmer.databinding.ActivityTrackingBinding
@@ -54,7 +55,7 @@ class TrackingActivity : BaseActivity() {
         }
 
         // Hide simulate button — real status from Firestore now
-        binding.btnSimulateNext.visibility = android.view.View.GONE
+        binding.btnSimulateNext.visibility = View.GONE
     }
 
     private fun listenToBookingStatus() {
@@ -83,6 +84,28 @@ class TrackingActivity : BaseActivity() {
                     "Status from DB: $status",
                     Toast.LENGTH_SHORT).show()
                 updateStatusUI(status)
+            }
+    }
+
+    private fun listenToPhotos() {
+        if (bookingId.isEmpty()) return
+
+        FirebaseFirestore.getInstance()
+            .collection("bookings")
+            .document(bookingId)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) return@addSnapshotListener
+
+                val photoUrl = snapshot?.getString("latestPhotoUrl")
+                if (!photoUrl.isNullOrEmpty()) {
+                    // Show photo section
+                    binding.layoutPhoto.visibility = View.VISIBLE
+                    // Load image using Glide
+                    com.bumptech.glide.Glide.with(this)
+                        .load(photoUrl)
+                        .placeholder(android.R.drawable.ic_menu_camera)
+                        .into(binding.ivStatusPhoto)
+                }
             }
     }
 

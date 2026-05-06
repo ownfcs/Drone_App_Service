@@ -105,7 +105,13 @@ class WeatherFragment : Fragment() {
     }
 
     private fun loadWeatherFromProfile() {
-        val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
+        val uid = FirebaseAuth.getInstance().currentUser?.uid
+
+        if (uid == null) {
+            // Not logged in — use device locale
+            fetchWeather(0.0, 0.0, getDefaultCityFromLocale())
+            return
+        }
 
         FirebaseFirestore.getInstance()
             .collection("users")
@@ -116,23 +122,71 @@ class WeatherFragment : Fragment() {
                 val lng      = doc?.getDouble("longitude") ?: 0.0
                 val district = doc?.getString("district")  ?: ""
                 val state    = doc?.getString("state")     ?: ""
+                val mandal   = doc?.getString("mandal")    ?: ""
+                val village  = doc?.getString("village")   ?: ""
 
                 when {
+                    // Best → saved GPS coordinates
                     lat != 0.0 && lng != 0.0 -> {
                         fetchWeather(lat, lng, null)
                     }
-                    district.isNotEmpty() -> {
-                        fetchWeather(0.0, 0.0, "$district,$state,IN")
+
+                    // Good → district + state name
+                    district.isNotEmpty() &&
+                            district != "Select District" -> {
+                        val location = "$district,$state,IN"
+                        fetchWeather(0.0, 0.0, location)
                     }
+
+                    // OK → state name only
+                    state.isNotEmpty() &&
+                            state != "Select State" -> {
+                        val capital = getStateCapital(state)
+                        fetchWeather(0.0, 0.0, capital)
+                    }
+
+                    // Last resort → detect from phone
                     else -> {
-                        // Default — Hyderabad
-                        fetchWeather(0.0, 0.0, "Hyderabad,IN")
+                        fetchWeather(0.0, 0.0,
+                            getDefaultCityFromLocale())
                     }
                 }
             }
             .addOnFailureListener {
                 fetchWeather(0.0, 0.0, "Hyderabad,IN")
             }
+    }
+
+    // Get capital city for each state
+    private fun getStateCapital(state: String): String {
+        return when (state) {
+            "Telangana"       -> "Hyderabad,IN"
+            "Andhra Pradesh"  -> "Amaravati,IN"
+            "Karnataka"       -> "Bengaluru,IN"
+            "Tamil Nadu"      -> "Chennai,IN"
+            "Maharashtra"     -> "Mumbai,IN"
+            "Odisha"          -> "Bhubaneswar,IN"
+            "Chhattisgarh"    -> "Raipur,IN"
+            "Madhya Pradesh"  -> "Bhopal,IN"
+            "Gujarat"         -> "Gandhinagar,IN"
+            "Rajasthan"       -> "Jaipur,IN"
+            "Uttar Pradesh"   -> "Lucknow,IN"
+            "Punjab"          -> "Chandigarh,IN"
+            "Haryana"         -> "Chandigarh,IN"
+            "Bihar"           -> "Patna,IN"
+            "West Bengal"     -> "Kolkata,IN"
+            else              -> "Delhi,IN"
+        }
+    }
+
+    // Get city based on phone's locale/timezone
+    private fun getDefaultCityFromLocale(): String {
+        val timezone = java.util.TimeZone.getDefault().id
+        return when {
+            timezone.contains("Kolkata") ||
+                    timezone.contains("India")   -> "Hyderabad,IN"
+            else                          -> "New Delhi,IN"
+        }
     }
 
     private fun fetchWeather(
@@ -142,7 +196,21 @@ class WeatherFragment : Fragment() {
     ) {
         lifecycleScope.launch {
             try {
-                val response = if (cityName != null) {
+                // Fetch BOTH current weather AND 5 day forecast
+                val currentResponse = if (cityName != null) {
+                    WeatherApi.service.getCurrentWeatherByCity(
+                        city   = cityName,
+                        apiKey = API_KEY
+                    )
+                } else {
+                    WeatherApi.service.getCurrentWeather(
+                        lat    = lat,
+                        lon    = lng,
+                        apiKey = API_KEY
+                    )
+                }
+
+                val forecastResponse = if (cityName != null) {
                     WeatherApi.service.getForecastByCity(
                         city   = cityName,
                         apiKey = API_KEY
@@ -155,11 +223,19 @@ class WeatherFragment : Fragment() {
                     )
                 }
 
-                if (response.isSuccessful) {
-                    val data = response.body()
-                    if (data != null) {
-                        val forecasts = processForecast(data)
-                        displayWeather(data.city.name, forecasts)
+                if (currentResponse.isSuccessful &&
+                    forecastResponse.isSuccessful) {
+
+                    val current  = currentResponse.body()
+                    val forecast = forecastResponse.body()
+
+                    if (current != null && forecast != null) {
+                        val forecasts = processForecast(forecast)
+                        displayWeather(
+                            cityName  = current.name,
+                            current   = current,
+                            forecasts = forecasts
+                        )
                     }
                 } else {
                     showError("Weather data not available")
@@ -248,7 +324,11 @@ class WeatherFragment : Fragment() {
         return !isRaining && goodTemp && goodHumidity && goodWind
     }
 
-    private fun displayWeather(cityName: String, forecasts: List<DayForecast>) {
+    private fun displayWeather(
+        cityName : String,
+        current  : CurrentWeatherResponse,
+        forecasts: List<DayForecast>
+    ) {
         activity?.runOnUiThread {
             binding.progressWeather.visibility = View.GONE
             binding.layoutContent.visibility   = View.VISIBLE
@@ -256,37 +336,51 @@ class WeatherFragment : Fragment() {
 
             binding.tvCityName.text = "📍 $cityName"
 
-            // Show today's summary
+            // ✅ Current temperature — RIGHT NOW
+            binding.tvCurrentTemp.text  =
+                "${"%.0f".format(current.main.temp)}°C"
+            binding.tvFeelsLike.text    =
+                "Feels like ${"%.0f".format(current.main.feels_like)}°C"
+
+            // Today forecast
             val today = forecasts.firstOrNull()
             if (today != null) {
-                binding.tvTodayTemp.text   =
-                    "${"%.0f".format(today.tempMax)}°C / ${"%.0f".format(today.tempMin)}°C"
-                binding.tvTodayDesc.text   = today.description
-                binding.tvTodayHumidity.text = "💧 Humidity: ${today.humidity}%"
-                binding.tvTodayWind.text   =
-                    "🌬️ Wind: ${"%.1f".format(today.windSpeed)} m/s"
+                // Max / Min
+                binding.tvTodayTemp.text =
+                    "${"%.0f".format(today.tempMax)}°C  " +
+                            "L: ${"%.0f".format(today.tempMin)}°C"
 
-                // Spray recommendation
-                if (today.isGoodForSpray) {
+                binding.tvTodayDesc.text     = today.description
+                binding.tvTodayHumidity.text =
+                    "💧 Humidity: ${current.main.humidity}%"
+                binding.tvTodayWind.text     =
+                    "🌬️ Wind: ${"%.1f".format(current.wind.speed)} m/s"
+
+                // Spray advice using CURRENT values
+                val isGood = isGoodSprayWeather(
+                    tempMax   = current.main.temp,
+                    humidity  = current.main.humidity,
+                    windSpeed = current.wind.speed,
+                    condition = current.weather
+                        .firstOrNull()?.main ?: ""
+                )
+
+                if (isGood) {
                     binding.tvSprayAdvice.text =
-                        "✅ Good conditions for spraying today!"
+                        "✅ Good conditions for spraying now!"
                     binding.tvSprayAdvice.setBackgroundColor(
-                        android.graphics.Color.parseColor("#E8F5E9")
-                    )
+                        android.graphics.Color.parseColor("#E8F5E9"))
                     binding.tvSprayAdvice.setTextColor(
-                        android.graphics.Color.parseColor("#2E7D32")
-                    )
+                        android.graphics.Color.parseColor("#2E7D32"))
                     binding.btnBookSpray.isEnabled = true
                     binding.btnBookSpray.alpha     = 1.0f
                 } else {
                     binding.tvSprayAdvice.text =
-                        "⚠️ Not ideal for spraying today. Check forecast."
+                        "⚠️ Not ideal for spraying right now"
                     binding.tvSprayAdvice.setBackgroundColor(
-                        android.graphics.Color.parseColor("#FFF3E0")
-                    )
+                        android.graphics.Color.parseColor("#FFF3E0"))
                     binding.tvSprayAdvice.setTextColor(
-                        android.graphics.Color.parseColor("#E65100")
-                    )
+                        android.graphics.Color.parseColor("#E65100"))
                     binding.btnBookSpray.isEnabled = false
                     binding.btnBookSpray.alpha     = 0.6f
                 }

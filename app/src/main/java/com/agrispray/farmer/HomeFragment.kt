@@ -75,21 +75,23 @@ class HomeFragment : Fragment() {
         // Check profile every time home is shown
         ProfileCheckUtil.isProfileComplete(uid) { isComplete ->
             activity?.runOnUiThread {
-                if (!isComplete) {
-                    // Dim and disable action cards
-                    binding.cardBookSpray.isEnabled = false
-                    binding.cardBookSpray.alpha     = 0.4f
-                    binding.cardMyFarms.isEnabled   = false
-                    binding.cardMyFarms.alpha       = 0.4f
-                    binding.tvProfileWarning.visibility = View.VISIBLE
-                } else {
-                    // Enable cards
-                    binding.cardBookSpray.isEnabled = true
-                    binding.cardBookSpray.alpha     = 1.0f
-                    binding.cardMyFarms.isEnabled   = true
-                    binding.cardMyFarms.alpha       = 1.0f
-                    binding.tvProfileWarning.visibility = View.GONE
-                    loadRecentBookings()
+                _binding?.let { b ->
+                    if (!isComplete) {
+                        // Dim and disable action cards
+                        b.cardBookSpray.isEnabled = false
+                        b.cardBookSpray.alpha     = 0.4f
+                        b.cardMyFarms.isEnabled   = false
+                        b.cardMyFarms.alpha       = 0.4f
+                        b.tvProfileWarning.visibility = View.VISIBLE
+                    } else {
+                        // Enable cards
+                        b.cardBookSpray.isEnabled = true
+                        b.cardBookSpray.alpha     = 1.0f
+                        b.cardMyFarms.isEnabled   = true
+                        b.cardMyFarms.alpha       = 1.0f
+                        b.tvProfileWarning.visibility = View.GONE
+                        loadRecentBookings()
+                    }
                 }
             }
         }
@@ -104,23 +106,25 @@ class HomeFragment : Fragment() {
             .limit(5)
             .get()
             .addOnSuccessListener { documents ->
-                val newList = mutableListOf<Booking>()
-                for (doc in documents) {
-                    val booking = doc.toObject(Booking::class.java)
-                    newList.add(booking)
-                }
-                bookingAdapter.setBookings(newList)
+                _binding?.let { b ->
+                    val newList = mutableListOf<Booking>()
+                    for (doc in documents) {
+                        val booking = doc.toObject(Booking::class.java)
+                        newList.add(booking)
+                    }
+                    bookingAdapter.setBookings(newList)
 
-                if (newList.isEmpty()) {
-                    binding.tvNoBookings.visibility      = View.VISIBLE
-                    binding.rvRecentBookings.visibility  = View.GONE
-                } else {
-                    binding.tvNoBookings.visibility      = View.GONE
-                    binding.rvRecentBookings.visibility  = View.VISIBLE
+                    if (newList.isEmpty()) {
+                        b.tvNoBookings.visibility      = View.VISIBLE
+                        b.rvRecentBookings.visibility  = View.GONE
+                    } else {
+                        b.tvNoBookings.visibility      = View.GONE
+                        b.rvRecentBookings.visibility  = View.VISIBLE
+                    }
                 }
             }
             .addOnFailureListener { e ->
-                binding.tvNoBookings.visibility = View.VISIBLE
+                _binding?.tvNoBookings?.visibility = View.VISIBLE
             }
     }
 

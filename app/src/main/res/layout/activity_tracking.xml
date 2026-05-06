@@ -109,6 +109,46 @@
                 android:textSize="16sp"
                 android:textColor="#212121"/>
 
+            <!-- Photo from DSP -->
+            <LinearLayout
+                android:id="@+id/layout_photo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@android:color/white"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginTop="12dp"
+                android:padding="16dp"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="📸 Latest Update from Operator"
+                    android:textStyle="bold"
+                    android:textSize="15sp"
+                    android:textColor="#212121"/>
+
+                <ImageView
+                    android:id="@+id/iv_status_photo"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:scaleType="centerCrop"
+                    android:layout_marginTop="8dp"
+                    android:background="#F5F5F5"/>
+
+                <TextView
+                    android:id="@+id/tv_photo_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Photo sent by your drone operator"
+                    android:textColor="#9E9E9E"
+                    android:textSize="12sp"
+                    android:layout_marginTop="4dp"/>
+
+            </LinearLayout>
+
             <!-- Progress steps -->
             <LinearLayout
                 android:layout_width="match_parent"

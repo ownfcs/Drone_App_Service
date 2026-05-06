@@ -249,38 +249,40 @@ class ProfileFragment : Fragment() {
         db.collection("users").document(uid)
             .get()
             .addOnSuccessListener { doc ->
-                if (doc != null && doc.exists()) {
-                    val name     = doc.getString("name")     ?: ""
-                    val village  = doc.getString("village")  ?: ""
-                    val mandal   = doc.getString("mandal")   ?: ""
-                    val district = doc.getString("district") ?: ""
-                    val state    = doc.getString("state")    ?: ""
-                    val lat      = doc.getDouble("latitude")  ?: 0.0
-                    val lng      = doc.getDouble("longitude") ?: 0.0
+                _binding?.let { b ->
+                    if (doc != null && doc.exists()) {
+                        val name     = doc.getString("name")     ?: ""
+                        val village  = doc.getString("village")  ?: ""
+                        val mandal   = doc.getString("mandal")   ?: ""
+                        val district = doc.getString("district") ?: ""
+                        val state    = doc.getString("state")    ?: ""
+                        val lat      = doc.getDouble("latitude")  ?: 0.0
+                        val lng      = doc.getDouble("longitude") ?: 0.0
 
-                    binding.etName.setText(name)
-                    binding.etMandal.setText(mandal)
-                    binding.etVillage.setText(village)
-                    binding.tvName.text = name.ifEmpty { "Farmer" }
+                        b.etName.setText(name)
+                        b.etMandal.setText(mandal)
+                        b.etVillage.setText(village)
+                        b.tvName.text = name.ifEmpty { "Farmer" }
 
-                    // Save to restore after spinner triggers
-                    savedDistrict = district
+                        // Save to restore after spinner triggers
+                        savedDistrict = district
 
-                    // Set state → triggers district update
-                    val stateAdapter = binding.spinnerState.adapter
-                            as? ArrayAdapter<String>
-                    val stateIdx = (0 until (stateAdapter?.count ?: 0))
-                        .firstOrNull {
-                            stateAdapter?.getItem(it) == state
-                        } ?: 0
-                    binding.spinnerState.setSelection(stateIdx)
+                        // Set state → triggers district update
+                        val stateAdapter = b.spinnerState.adapter
+                                as? ArrayAdapter<String>
+                        val stateIdx = (0 until (stateAdapter?.count ?: 0))
+                            .firstOrNull {
+                                stateAdapter?.getItem(it) == state
+                            } ?: 0
+                        b.spinnerState.setSelection(stateIdx)
 
-                    // Show saved location
-                    if (lat != 0.0 && lng != 0.0) {
-                        currentLat = lat
-                        currentLng = lng
-                        binding.tvLocation.text =
-                            "%.4f, %.4f".format(lat, lng)
+                        // Show saved location
+                        if (lat != 0.0 && lng != 0.0) {
+                            currentLat = lat
+                            currentLng = lng
+                            b.tvLocation.text =
+                                "%.4f, %.4f".format(lat, lng)
+                        }
                     }
                 }
             }

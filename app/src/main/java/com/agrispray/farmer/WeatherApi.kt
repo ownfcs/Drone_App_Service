@@ -9,6 +9,23 @@ import retrofit2.http.Query
 
 interface WeatherApiService {
 
+    // Current weather — shows RIGHT NOW temperature
+    @GET("weather")
+    suspend fun getCurrentWeather(
+        @Query("lat")   lat    : Double,
+        @Query("lon")   lon    : Double,
+        @Query("appid") apiKey : String,
+        @Query("units") units  : String = "metric"
+    ): Response<CurrentWeatherResponse>
+
+    @GET("weather")
+    suspend fun getCurrentWeatherByCity(
+        @Query("q")     city   : String,
+        @Query("appid") apiKey : String,
+        @Query("units") units  : String = "metric"
+    ): Response<CurrentWeatherResponse>
+
+    // 5 day forecast
     @GET("forecast")
     suspend fun get5DayForecast(
         @Query("lat")   lat    : Double,

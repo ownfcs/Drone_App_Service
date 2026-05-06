@@ -48,3 +48,10 @@ data class DayForecast(
     val windSpeed  : Double = 0.0,
     val isGoodForSpray: Boolean = false
 )
+// Current weather response
+data class CurrentWeatherResponse(
+    val main   : MainWeather,
+    val weather: List<WeatherDesc>,
+    val wind   : Wind,
+    val name   : String = ""   // city name
+)
