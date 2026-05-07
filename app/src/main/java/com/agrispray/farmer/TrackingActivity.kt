@@ -47,7 +47,9 @@ class TrackingActivity : BaseActivity() {
         }
 
         binding.btnReport.setOnClickListener {
-            startActivity(Intent(this, SprayReportActivity::class.java))
+            val intent = Intent(this, SprayReportActivity::class.java)
+            intent.putExtra("bookingId", bookingId) // ← pass bookingId
+            startActivity(intent)
         }
 
         binding.btnRate.setOnClickListener {

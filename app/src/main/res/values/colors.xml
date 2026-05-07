@@ -1,14 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Superbee Brand Colors -->
+    <color name="superbee_yellow">#FFC107</color>
+    <color name="superbee_yellow_dark">#FF8F00</color>
+    <color name="superbee_yellow_light">#FFF8E1</color>
+    <color name="superbee_black">#1A1A1A</color>
+    <color name="superbee_black_light">#2D2D2D</color>
+
+    <!-- Agriculture Green -->
     <color name="green_primary">#2E7D32</color>
+    <color name="green_light">#4CAF50</color>
+    <color name="green_bg">#E8F5E9</color>
     <color name="green_dark">#1B5E20</color>
+
+    <!-- Backgrounds -->
+    <color name="background">#FAFAFA</color>
     <color name="white">#FFFFFF</color>
-    <color name="background">#F5F5F5</color>
-    <color name="text_primary">#212121</color>
-    <color name="text_secondary">#757575</color>
-    <color name="colorPrimary">#2E7D32</color>
-    <color name="colorPrimaryDark">#1B5E20</color>
-    <color name="colorAccent">#FF6F00</color>
+    <color name="grey_100">#F5F5F5</color>
+    <color name="grey_300">#E0E0E0</color>
+    <color name="grey_600">#757575</color>
+
+    <!-- Text -->
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_secondary">#616161</color>
+    <color name="text_hint">#9E9E9E</color>
+
+    <!-- Status colors -->
+    <color name="status_requested">#1565C0</color>
+    <color name="status_confirmed">#2E7D32</color>
+    <color name="status_on_way">#6A1B9A</color>
+    <color name="status_inprogress">#E65100</color>
+    <color name="status_completed">#1B5E20</color>
+    <color name="status_cancelled">#B71C1C</color>
+
+    <!-- Error -->
+    <color name="red_error">#D32F2F</color>
+
+    <!-- Material Theme -->
+    <color name="colorPrimary">#FFC107</color>
+    <color name="colorPrimaryDark">#FF8F00</color>
+    <color name="colorAccent">#2E7D32</color>
 </resources>
-
-
