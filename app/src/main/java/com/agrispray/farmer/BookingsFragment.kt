@@ -14,7 +14,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 
-class BookingsFragment : Fragment() {
+class  BookingsFragment : Fragment() {
 
     private var _binding: FragmentBookingsBinding? = null
     private val binding get() = _binding!!

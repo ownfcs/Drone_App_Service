@@ -1,35 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
+<FrameLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:gravity="center"
-    android:background="@color/green_primary">
+    android:background="#0D1B2A">
 
+    <!-- Background field image -->
     <ImageView
-        android:id="@+id/iv_logo"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
-        android:src="@android:drawable/ic_menu_compass"
-        android:layout_marginBottom="24dp"/>
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/onboard_1"
+        android:scaleType="centerCrop"
+        android:alpha="0.3"/>
 
-    <TextView
-        android:id="@+id/tv_app_name"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="AgriSpray"
-        android:textColor="@android:color/white"
-        android:textSize="40sp"
-        android:textStyle="bold"/>
+    <!-- Content -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center">
 
-    <TextView
-        android:id="@+id/tv_tagline"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Smart Drone Spraying for Every Farmer"
-        android:textColor="#CCFFFFFF"
-        android:textSize="14sp"
-        android:layout_marginTop="8dp"/>
+        <!-- Superbee Logo -->
+        <ImageView
+            android:id="@+id/iv_logo"
+            android:layout_width="200dp"
+            android:layout_height="140dp"
+            android:src="@drawable/superbee_logo"
+            android:scaleType="fitCenter"/>
 
-</LinearLayout>
+        <!-- App name -->
+        <TextView
+            android:id="@+id/tv_app_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="AgriSpray"
+            android:textColor="@color/superbee_yellow"
+            android:textSize="36sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.1"
+            android:layout_marginTop="16dp"/>
+
+        <!-- Tagline -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Smart Drone Spraying for Every Farmer"
+            android:textColor="#AAFFFFFF"
+            android:textSize="14sp"
+            android:layout_marginTop="8dp"/>
+
+        <!-- Yellow divider -->
+        <View
+            android:layout_width="60dp"
+            android:layout_height="3dp"
+            android:background="@color/superbee_yellow"
+            android:layout_marginTop="16dp"/>
+
+        <!-- Company name -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="by Superbee Aeronautics Pvt. Ltd."
+            android:textColor="#66FFFFFF"
+            android:textSize="12sp"
+            android:layout_marginTop="12dp"/>
+
+        <!-- Loading -->
+        <ProgressBar
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginTop="48dp"
+            android:indeterminateTint="@color/superbee_yellow"/>
+
+    </LinearLayout>
+
+</FrameLayout>

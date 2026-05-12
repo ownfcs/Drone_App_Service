@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity
 import com.agrispray.farmer.databinding.ActivityBookingBinding
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.functions.FirebaseFunctions
 import android.view.View
 class BookingActivity : BaseActivity() {
 
@@ -251,6 +252,9 @@ class BookingActivity : BaseActivity() {
                         binding.btnConfirmBooking.isEnabled = true
                         binding.btnConfirmBooking.text = "Confirm Booking"
 
+                        // Notify DSP about new booking
+                        notifyDsp(dspId, bookingRef.id, farmerName)
+
                         val intent = Intent(this, BookingConfirmActivity::class.java)
                         intent.putExtra("bookingId", bookingRef.id)
                         intent.putExtra("dspName", dspName)
@@ -283,4 +287,26 @@ class BookingActivity : BaseActivity() {
                 ).show()
             }
     }
-}
+
+    private fun notifyDsp(
+        dspId     : String,
+        bookingId : String,
+        farmerName: String
+    ) {
+        // Get DSP FCM token
+        db.collection("dsps").document(dspId)
+            .get()
+            .addOnSuccessListener { doc ->
+                val fcmToken = doc?.getString("fcmToken") ?: ""
+                if (fcmToken.isEmpty()) return@addOnSuccessListener
+
+                FcmHelper.sendNotification(
+                    toToken   = fcmToken,
+                    title     = "🔔 New Booking Request!",
+                    body      = "$farmerName wants to book a drone spray",
+                    bookingId = bookingId,
+                    type      = "NEW_BOOKING"
+                )
+            }
+    }
+            }

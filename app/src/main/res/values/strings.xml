@@ -4,18 +4,27 @@
     <string name="hello_farmer">Hello, Farmer 👨‍🌾</string>
     <string name="what_today">What would you like to do today?</string>
     <string name="book_spray">Book a Spray </string>
+    <string name="book_spray_desc">Find local drone operators</string>
     <string name="my_farms">My Farms</string>
+    <string name="my_farms_desc">Manage your farm locations</string>
     <string name="recent_bookings">Recent Bookings</string>
+    <string name="see_all">See All →</string>
     <string name="no_bookings">No bookings yet. Tap Book a Spray to get started!</string>
+    <string name="no_bookings_yet">No Bookings Yet</string>
+    <string name="tap_book_spray">Tap Book a Spray to get started!</string>
     <string name="home">Home</string>
     <string name="bookings">Bookings</string>
     <string name="profile">Profile</string>
     <string name="my_bookings">My Bookings ✈️</string>
     <string name="tap_booking">Tap a booking to track its status</string>
     <string name="welcome">Welcome!</string>
+    <string name="farmer_app">Farmer App</string>
+    <string name="welcome_farmer">Welcome, Farmer! 👋</string>
     <string name="enter_mobile">Enter your mobile number to continue</string>
     <string name="send_otp">Send OTP</string>
+    <string name="secured_by">🔒 Secured by Firebase</string>
     <string name="otp_verification">OTP Verification</string>
+    <string name="enter_otp">Enter 6-digit OTP</string>
     <string name="verify_otp">Verify OTP</string>
     <string name="add_new_farm">Add New Farm</string>
     <string name="farm_name">Farm Name</string>
@@ -93,4 +102,6 @@
     <string name="payment_title">Payment</string>
     <string name="booking_confirmed_title">Booking Sent!</string>
     <string name="profile_warning">⚠️ Complete your profile to book services</string>
+    <string name="powered_by">Powered by Superbee Aeronautics</string>
+    <string name="company_location">Vizianagaram, AP</string>
 </resources>

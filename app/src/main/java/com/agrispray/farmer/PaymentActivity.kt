@@ -2,61 +2,278 @@ package com.agrispray.farmer
 
 import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import com.agrispray.farmer.databinding.ActivityPaymentBinding
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.razorpay.Checkout
+import com.razorpay.PaymentResultListener
+import org.json.JSONObject
 
-class PaymentActivity : BaseActivity() {
+class PaymentActivity : BaseActivity(), PaymentResultListener {
 
     private lateinit var binding: ActivityPaymentBinding
-    private var dspName  = ""
-    private var estimate = 0.0
+    private lateinit var db: FirebaseFirestore
+    private lateinit var auth: FirebaseAuth
+
+    private var bookingId   = ""
+    private var dspName     = ""
+    private var amount      = 0.0
+    private var cropType    = ""
+    private var acres       = ""
+    private var farmerName  = ""
+    private var farmerPhone = ""
+    private var village     = ""
+    private var district    = ""
+    private var state       = ""
+
+    // ⚠️ Replace with your Razorpay TEST key
+    private val RAZORPAY_KEY = "rzp_test_Smr6msCHsFitBF"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityPaymentBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        dspName  = intent.getStringExtra("dspName")  ?: ""
-        estimate = intent.getDoubleExtra("estimate", 0.0)
+        db   = FirebaseFirestore.getInstance()
+        auth = FirebaseAuth.getInstance()
 
-        binding.tvDspName.text = "${getString(R.string.paying_to)}$dspName"
-        binding.tvAmount.text   = "₹${"%.0f".format(estimate)}"
+        bookingId = intent.getStringExtra("bookingId")  ?: ""
+        dspName   = intent.getStringExtra("dspName")    ?: ""
+        amount    = intent.getDoubleExtra("estimate",    0.0)
+        cropType  = intent.getStringExtra("crop")       ?: ""
+        acres     = intent.getStringExtra("acres")      ?: ""
 
         binding.btnBack.setOnClickListener { finish() }
 
-        // UPI Payment
+        // Preload Razorpay SDK
+        Checkout.preload(applicationContext)
+
+        loadFarmerAndSetupUI()
+    }
+
+    private fun loadFarmerAndSetupUI() {
+        val uid = auth.currentUser?.uid ?: run {
+            setupUI()
+            return
+        }
+
+        db.collection("users").document(uid)
+            .get()
+            .addOnSuccessListener { doc ->
+                farmerName  = doc?.getString("name")     ?: ""
+                farmerPhone = doc?.getString("phone")    ?: ""
+                village     = doc?.getString("village")  ?: ""
+                district    = doc?.getString("district") ?: ""
+                state       = doc?.getString("state")    ?: ""
+                setupUI()
+            }
+            .addOnFailureListener {
+                setupUI()
+            }
+    }
+
+    private fun setupUI() {
+        binding.tvDspName.text   = "Paying to: $dspName"
+        binding.tvAmount.text    = "₹${"%.0f".format(amount)}"
+        binding.tvCropAcres.text =
+            if (cropType.isNotEmpty() && acres.isNotEmpty())
+                "$cropType • $acres acres"
+            else ""
+
         binding.btnPayUpi.setOnClickListener {
-            processPayment("UPI")
+            openRazorpay("upi")
         }
 
-        // Card Payment
         binding.btnPayCard.setOnClickListener {
-            processPayment("Card")
+            openRazorpay("card")
         }
 
-        // Wallet Payment
         binding.btnPayWallet.setOnClickListener {
-            processPayment("Wallet")
+            openRazorpay("wallet")
         }
 
-        // Cash Payment
         binding.btnPayCash.setOnClickListener {
-            processPayment("Cash")
+            confirmCashPayment()
         }
     }
 
-    private fun processPayment(method: String) {
-        // Real Razorpay / UPI integration comes in Step 9
-        Toast.makeText(this,
-            "Payment via $method successful! ✅", Toast.LENGTH_SHORT).show()
+    // ── Razorpay ──────────────────────────────────────────────
 
-        // Go to success screen
-        val intent = Intent(this, PaymentSuccessActivity::class.java)
-        intent.putExtra("method",   method)
-        intent.putExtra("amount",   estimate)
-        intent.putExtra("dspName",  dspName)
-        startActivity(intent)
-        finish()
+    private fun openRazorpay(method: String) {
+        if (amount <= 0) {
+            Toast.makeText(this,
+                "Invalid amount", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        binding.progressPayment.visibility = View.VISIBLE
+
+        try {
+            val checkout = Checkout()
+            checkout.setKeyID("rzp_test_Smr6msCHsFitBF")
+
+            val options = JSONObject()
+
+            // Required fields
+            options.put("name",     "Superbee Aeronautics")
+            options.put("currency", "INR")
+
+            // Amount MUST be in paise (multiply by 100)
+            // Minimum amount = 100 paise = ₹1
+            val amountInPaise = (amount * 100).toInt()
+            options.put("amount", amountInPaise)
+
+            // Description
+            options.put("description",
+                "Drone Spray Service")
+
+            // Prefill — only add if not empty
+            val prefill = JSONObject()
+            if (farmerPhone.isNotEmpty()) {
+                prefill.put("contact", farmerPhone)
+            }
+            if (farmerName.isNotEmpty()) {
+                prefill.put("name", farmerName)
+            }
+            // Email is optional but Razorpay sometimes needs it
+            prefill.put("email", "farmer@agrispray.com")
+            options.put("prefill", prefill)
+
+            // Theme
+            val theme = JSONObject()
+            theme.put("color", "#FFC107")
+            options.put("theme", theme)
+
+            checkout.open(this, options)
+
+        } catch (e: Exception) {
+            binding.progressPayment.visibility = View.GONE
+            Toast.makeText(this,
+                "Error: ${e.message}",
+                Toast.LENGTH_LONG).show()
+        }
+    }
+
+    // ── Razorpay Success ──────────────────────────────────────
+
+    override fun onPaymentSuccess(razorpayPaymentId: String?) {
+        binding.progressPayment.visibility = View.GONE
+
+        val payId = razorpayPaymentId ?: ""
+        Toast.makeText(this,
+            "✅ Payment successful!", Toast.LENGTH_SHORT).show()
+
+        savePayment(
+            method     = "Online",
+            status     = "SUCCESS",
+            razorpayId = payId
+        )
+    }
+
+    // ── Razorpay Failure ──────────────────────────────────────
+
+    override fun onPaymentError(code: Int, response: String?) {
+        binding.progressPayment.visibility = View.GONE
+
+        val msg = when (code) {
+            Checkout.NETWORK_ERROR  -> "Network error. Check internet."
+            Checkout.INVALID_OPTIONS -> "Invalid payment options."
+            else                    -> "Payment cancelled or failed."
+        }
+        Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
+    }
+
+    // ── Cash Payment ──────────────────────────────────────────
+
+    private fun confirmCashPayment() {
+        android.app.AlertDialog.Builder(this)
+            .setTitle("💵 Cash Payment")
+            .setMessage(
+                "Confirm cash payment of " +
+                        "₹${"%.0f".format(amount)} to $dspName " +
+                        "after service completion?"
+            )
+            .setPositiveButton("Confirm") { _, _ ->
+                savePayment(
+                    method     = "Cash",
+                    status     = "CASH_PENDING",
+                    razorpayId = ""
+                )
+            }
+            .setNegativeButton("Cancel", null)
+            .show()
+    }
+
+    // ── Save to Firestore ─────────────────────────────────────
+
+    private fun savePayment(
+        method    : String,
+        status    : String,
+        razorpayId: String
+    ) {
+        val uid = auth.currentUser?.uid ?: return
+
+        binding.progressPayment.visibility = View.VISIBLE
+
+        val paymentRef = db.collection("payments").document()
+
+        val payment = Payment(
+            paymentId   = paymentRef.id,
+            bookingId   = bookingId,
+            farmerId    = uid,
+            dspName     = dspName,
+            amount      = amount,
+            method      = method,
+            status      = status,
+            razorpayId  = razorpayId,
+            cropType    = cropType,
+            acres       = acres,
+            farmerName  = farmerName,
+            farmerPhone = farmerPhone,
+            village     = village,
+            district    = district,
+            state       = state,
+            createdAt   = System.currentTimeMillis()
+        )
+
+        paymentRef.set(payment)
+            .addOnSuccessListener {
+                // Update booking with payment info
+                db.collection("bookings")
+                    .document(bookingId)
+                    .update(
+                        mapOf(
+                            "paymentStatus" to status,
+                            "paymentMethod" to method,
+                            "paymentId"     to paymentRef.id
+                        )
+                    )
+                    .addOnSuccessListener {
+                        binding.progressPayment.visibility = View.GONE
+
+                        // Go to receipt
+                        val intent = Intent(
+                            this,
+                            PaymentReceiptActivity::class.java
+                        )
+                        intent.putExtra("paymentId", paymentRef.id)
+                        startActivity(intent)
+                        finish()
+                    }
+                    .addOnFailureListener { e ->
+                        binding.progressPayment.visibility = View.GONE
+                        Toast.makeText(this,
+                            "Error: ${e.message}",
+                            Toast.LENGTH_SHORT).show()
+                    }
+            }
+            .addOnFailureListener { e ->
+                binding.progressPayment.visibility = View.GONE
+                Toast.makeText(this,
+                    "Error saving payment: ${e.message}",
+                    Toast.LENGTH_SHORT).show()
+            }
     }
 }

@@ -10,6 +10,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.PhoneAuthCredential
 import com.google.firebase.auth.PhoneAuthProvider
+import com.google.firebase.firestore.FirebaseFirestore
 
 class OtpActivity : BaseActivity() {
 
@@ -81,6 +82,10 @@ class OtpActivity : BaseActivity() {
                 // ✅ Correct OTP
                 Toast.makeText(this,
                     "Login successful! ✅", Toast.LENGTH_SHORT).show()
+
+                // Save FCM token after login
+                saveFcmToken()
+
                 startActivity(Intent(this, HomeActivity::class.java))
                 finishAffinity()
             }
@@ -106,7 +111,19 @@ class OtpActivity : BaseActivity() {
                 }
             }
     }
+    private fun saveFcmToken() {
+        val uid = FirebaseAuth.getInstance().currentUser?.uid
+            ?: return
 
+        com.google.firebase.messaging.FirebaseMessaging
+            .getInstance().token
+            .addOnSuccessListener { token ->
+                FirebaseFirestore.getInstance()
+                    .collection("users")
+                    .document(uid)
+                    .update("fcmToken", token)
+            }
+    }
     private fun startCountdown() {
         binding.tvResend.isEnabled = false
         binding.tvResend.alpha     = 0.5f
