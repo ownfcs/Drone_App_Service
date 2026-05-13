@@ -5,6 +5,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.agrispray.farmer.databinding.FragmentHomeBinding
@@ -33,15 +34,76 @@ class HomeFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        // Initialize Firebase
         db   = FirebaseFirestore.getInstance()
         auth = FirebaseAuth.getInstance()
 
-        // Setup RecyclerView
+        setupGreeting()
+        setupCards()
+        setupRecentBookings()
+
+        // Check profile
+        val uid = auth.currentUser?.uid ?: return
+        ProfileCheckUtil.isProfileComplete(uid) { isComplete ->
+            activity?.runOnUiThread {
+                if (!isComplete) {
+                    binding.cardBookSpray.isEnabled  = false
+                    binding.cardBookSpray.alpha      = 0.4f
+                    binding.cardMyFarms.isEnabled    = false
+                    binding.cardMyFarms.alpha        = 0.4f
+                    binding.tvProfileWarning.visibility = View.VISIBLE
+                } else {
+                    binding.cardBookSpray.isEnabled  = true
+                    binding.cardBookSpray.alpha      = 1.0f
+                    binding.cardMyFarms.isEnabled    = true
+                    binding.cardMyFarms.alpha        = 1.0f
+                    binding.tvProfileWarning.visibility = View.GONE
+                }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadRecentBookings()
+    }
+
+    private fun setupGreeting() {
+        val hour = java.util.Calendar.getInstance()
+            .get(java.util.Calendar.HOUR_OF_DAY)
+        val greeting = when {
+            hour < 12 -> "Good Morning! ☀️"
+            hour < 17 -> "Good Afternoon! 🌤️"
+            else      -> "Good Evening! 🌙"
+        }
+        binding.tvGreeting.text =
+            "${getString(R.string.hello_farmer)}\n$greeting"
+    }
+
+    private fun setupCards() {
+        // Book a Spray
+        binding.cardBookSpray.setOnClickListener {
+            startActivity(
+                Intent(requireContext(), DspListActivity::class.java)
+            )
+        }
+
+        // My Farms
+        binding.cardMyFarms.setOnClickListener {
+            startActivity(
+                Intent(requireContext(), FarmSetupActivity::class.java)
+            )
+        }
+    }
+
+    private fun setupRecentBookings() {
         bookingAdapter = BookingAdapter(
-            bookingList,
-            onItemClick = { booking ->
-                val intent = Intent(requireContext(), TrackingActivity::class.java)
+            bookings      = bookingList,
+            onItemClick   = { booking ->
+                // Open tracking
+                val intent = Intent(
+                    requireContext(),
+                    TrackingActivity::class.java
+                )
                 intent.putExtra("bookingId", booking.bookingId)
                 intent.putExtra("dspName",   booking.dspName)
                 intent.putExtra("crop",      booking.cropType)
@@ -51,50 +113,41 @@ class HomeFragment : Fragment() {
                 startActivity(intent)
             },
             onDeleteClick = { booking ->
-                // No delete on home screen
+                // Delete booking
+                android.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Delete Booking")
+                    .setMessage("Remove this booking from history?")
+                    .setPositiveButton("Delete") { _, _ ->
+                        db.collection("bookings")
+                            .document(booking.bookingId)
+                            .delete()
+                            .addOnSuccessListener {
+                                bookingAdapter.removeBooking(booking)
+                                Toast.makeText(requireContext(),
+                                    "🗑 Deleted",
+                                    Toast.LENGTH_SHORT).show()
+                            }
+                    }
+                    .setNegativeButton("Cancel", null)
+                    .show()
+            },
+            onRebookClick = { booking ->
+                // Rebook same farm
+                val intent = Intent(
+                    requireContext(),
+                    DspListActivity::class.java
+                )
+                intent.putExtra("farmId",   booking.bookingId)
+                intent.putExtra("farmName", booking.farmName)
+                intent.putExtra("acres",    booking.acres)
+                intent.putExtra("cropType", booking.cropType)
+                startActivity(intent)
             }
         )
-                    binding.rvRecentBookings.layoutManager = LinearLayoutManager(requireContext())
-        binding.rvRecentBookings.adapter       = bookingAdapter
-        binding.rvRecentBookings.isNestedScrollingEnabled = false
 
-        // Quick action buttons
-        binding.cardBookSpray.setOnClickListener {
-            startActivity(Intent(requireContext(), DspListActivity::class.java))
-        }
-
-        binding.cardMyFarms.setOnClickListener {
-            startActivity(Intent(requireContext(), FarmSetupActivity::class.java))
-        }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        val uid = auth.currentUser?.uid ?: return
-
-        // Check profile every time home is shown
-        ProfileCheckUtil.isProfileComplete(uid) { isComplete ->
-            activity?.runOnUiThread {
-                _binding?.let { b ->
-                    if (!isComplete) {
-                        // Dim and disable action cards
-                        b.cardBookSpray.isEnabled = false
-                        b.cardBookSpray.alpha     = 0.4f
-                        b.cardMyFarms.isEnabled   = false
-                        b.cardMyFarms.alpha       = 0.4f
-                        b.tvProfileWarning.visibility = View.VISIBLE
-                    } else {
-                        // Enable cards
-                        b.cardBookSpray.isEnabled = true
-                        b.cardBookSpray.alpha     = 1.0f
-                        b.cardMyFarms.isEnabled   = true
-                        b.cardMyFarms.alpha       = 1.0f
-                        b.tvProfileWarning.visibility = View.GONE
-                        loadRecentBookings()
-                    }
-                }
-            }
-        }
+        binding.rvRecentBookings.layoutManager =
+            LinearLayoutManager(requireContext())
+        binding.rvRecentBookings.adapter = bookingAdapter
     }
 
     private fun loadRecentBookings() {
@@ -103,28 +156,29 @@ class HomeFragment : Fragment() {
         db.collection("bookings")
             .whereEqualTo("farmerId", uid)
             .orderBy("createdAt", Query.Direction.DESCENDING)
-            .limit(5)
+            .limit(5)  // Show only last 5 on home
             .get()
             .addOnSuccessListener { documents ->
-                _binding?.let { b ->
-                    val newList = mutableListOf<Booking>()
-                    for (doc in documents) {
-                        val booking = doc.toObject(Booking::class.java)
-                        newList.add(booking)
-                    }
-                    bookingAdapter.setBookings(newList)
+                val newList = mutableListOf<Booking>()
+                for (doc in documents) {
+                    val booking = doc.toObject(Booking::class.java)
+                    newList.add(booking)
+                }
 
-                    if (newList.isEmpty()) {
-                        b.tvNoBookings.visibility      = View.VISIBLE
-                        b.rvRecentBookings.visibility  = View.GONE
-                    } else {
-                        b.tvNoBookings.visibility      = View.GONE
-                        b.rvRecentBookings.visibility  = View.VISIBLE
-                    }
+                bookingAdapter.setBookings(newList)
+
+                if (newList.isEmpty()) {
+                    binding.tvNoBookings.visibility   = View.VISIBLE
+                    binding.rvRecentBookings.visibility = View.GONE
+                } else {
+                    binding.tvNoBookings.visibility   = View.GONE
+                    binding.rvRecentBookings.visibility = View.VISIBLE
                 }
             }
             .addOnFailureListener { e ->
-                _binding?.tvNoBookings?.visibility = View.VISIBLE
+                Toast.makeText(requireContext(),
+                    "Error: ${e.message}",
+                    Toast.LENGTH_SHORT).show()
             }
     }
 

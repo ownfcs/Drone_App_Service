@@ -1,6 +1,5 @@
 package com.agrispray.farmer
 
-import android.app.AlertDialog
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -14,7 +13,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.Query
 
-class  BookingsFragment : Fragment() {
+class BookingsFragment : Fragment() {
 
     private var _binding: FragmentBookingsBinding? = null
     private val binding get() = _binding!!
@@ -22,6 +21,7 @@ class  BookingsFragment : Fragment() {
     private lateinit var auth: FirebaseAuth
     private lateinit var bookingAdapter: BookingAdapter
     private val bookingList = mutableListOf<Booking>()
+    private var currentFilter = "ALL"
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -38,12 +38,23 @@ class  BookingsFragment : Fragment() {
         db   = FirebaseFirestore.getInstance()
         auth = FirebaseAuth.getInstance()
 
-        // Setup adapter with delete callback
+        setupAdapter()
+        setupFilterTabs()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadBookings()
+    }
+
+    private fun setupAdapter() {
         bookingAdapter = BookingAdapter(
-            bookingList,
+            bookings    = bookingList,
             onItemClick = { booking ->
-                // Tap → go to tracking
-                val intent = Intent(requireContext(), TrackingActivity::class.java)
+                val intent = Intent(
+                    requireContext(),
+                    TrackingActivity::class.java
+                )
                 intent.putExtra("bookingId", booking.bookingId)
                 intent.putExtra("dspName",   booking.dspName)
                 intent.putExtra("crop",      booking.cropType)
@@ -53,33 +64,103 @@ class  BookingsFragment : Fragment() {
                 startActivity(intent)
             },
             onDeleteClick = { booking ->
-                // Show confirmation dialog
                 showDeleteDialog(booking)
+            },
+            onRebookClick = { booking ->
+                rebookFarm(booking)
             }
         )
 
         binding.rvBookings.layoutManager =
             LinearLayoutManager(requireContext())
-        binding.rvBookings.adapter       = bookingAdapter
-        binding.rvBookings.isNestedScrollingEnabled = false
+        binding.rvBookings.adapter = bookingAdapter
     }
 
-    override fun onResume() {
-        super.onResume()
-        loadBookings()
+    private fun setupFilterTabs() {
+        updateTabUI("ALL")
+
+        binding.btnAll.setOnClickListener {
+            currentFilter = "ALL"
+            updateTabUI("ALL")
+            loadBookings()
+        }
+        binding.btnActive.setOnClickListener {
+            currentFilter = "ACTIVE"
+            updateTabUI("ACTIVE")
+            loadBookings()
+        }
+        binding.btnCompleted.setOnClickListener {
+            currentFilter = "COMPLETED"
+            updateTabUI("COMPLETED")
+            loadBookings()
+        }
+        binding.btnCancelled.setOnClickListener {
+            currentFilter = "CANCELLED"
+            updateTabUI("CANCELLED")
+            loadBookings()
+        }
+    }
+
+    private fun updateTabUI(selected: String) {
+        val selectedBg = R.drawable.bg_tab_selected
+        val normalBg   = R.drawable.bg_tab_normal
+
+        binding.btnAll.setBackgroundResource(
+            if (selected == "ALL") selectedBg else normalBg)
+        binding.btnActive.setBackgroundResource(
+            if (selected == "ACTIVE") selectedBg else normalBg)
+        binding.btnCompleted.setBackgroundResource(
+            if (selected == "COMPLETED") selectedBg else normalBg)
+        binding.btnCancelled.setBackgroundResource(
+            if (selected == "CANCELLED") selectedBg else normalBg)
+
+        val selectedColor = resources.getColor(
+            R.color.superbee_black, null)
+        val normalColor   = resources.getColor(
+            R.color.text_secondary, null)
+
+        binding.btnAll.setTextColor(
+            if (selected == "ALL") selectedColor else normalColor)
+        binding.btnActive.setTextColor(
+            if (selected == "ACTIVE") selectedColor else normalColor)
+        binding.btnCompleted.setTextColor(
+            if (selected == "COMPLETED") selectedColor else normalColor)
+        binding.btnCancelled.setTextColor(
+            if (selected == "CANCELLED") selectedColor else normalColor)
     }
 
     private fun loadBookings() {
         val uid = auth.currentUser?.uid ?: return
 
         binding.progressBookings.visibility = View.VISIBLE
-        binding.tvEmpty.visibility          = View.GONE
+        binding.containerEmpty.visibility   = View.GONE
         binding.rvBookings.visibility       = View.GONE
 
-        db.collection("bookings")
-            .whereEqualTo("farmerId", uid)
-            .orderBy("createdAt", Query.Direction.DESCENDING)
-            .get()
+        val query = when (currentFilter) {
+            "ACTIVE" -> db.collection("bookings")
+                .whereEqualTo("farmerId", uid)
+                .whereIn("status", listOf(
+                    "REQUESTED", "CONFIRMED",
+                    "ON THE WAY", "IN PROGRESS"
+                ))
+                .orderBy("createdAt", Query.Direction.DESCENDING)
+
+            "COMPLETED" -> db.collection("bookings")
+                .whereEqualTo("farmerId", uid)
+                .whereEqualTo("status", "COMPLETED")
+                .orderBy("createdAt", Query.Direction.DESCENDING)
+
+            "CANCELLED" -> db.collection("bookings")
+                .whereEqualTo("farmerId", uid)
+                .whereEqualTo("status", "CANCELLED")
+                .orderBy("createdAt", Query.Direction.DESCENDING)
+
+            else -> db.collection("bookings")
+                .whereEqualTo("farmerId", uid)
+                .orderBy("createdAt", Query.Direction.DESCENDING)
+        }
+
+        query.get()
             .addOnSuccessListener { documents ->
                 binding.progressBookings.visibility = View.GONE
 
@@ -92,16 +173,21 @@ class  BookingsFragment : Fragment() {
                 bookingAdapter.setBookings(newList)
 
                 if (newList.isEmpty()) {
-                    binding.tvEmpty.visibility    = View.VISIBLE
-                    binding.rvBookings.visibility = View.GONE
+                    binding.containerEmpty.visibility = View.VISIBLE
+                    binding.rvBookings.visibility     = View.GONE
+                    binding.tvEmpty.text = when (currentFilter) {
+                        "ACTIVE"    -> "No active bookings"
+                        "COMPLETED" -> "No completed bookings yet"
+                        "CANCELLED" -> "No cancelled bookings"
+                        else        -> "No bookings yet\nTap Book a Spray!"
+                    }
                 } else {
-                    binding.tvEmpty.visibility    = View.GONE
-                    binding.rvBookings.visibility = View.VISIBLE
+                    binding.containerEmpty.visibility = View.GONE
+                    binding.rvBookings.visibility     = View.VISIBLE
                 }
             }
             .addOnFailureListener { e ->
                 binding.progressBookings.visibility = View.GONE
-                binding.tvEmpty.visibility          = View.VISIBLE
                 Toast.makeText(requireContext(),
                     "Error: ${e.message}",
                     Toast.LENGTH_SHORT).show()
@@ -109,9 +195,9 @@ class  BookingsFragment : Fragment() {
     }
 
     private fun showDeleteDialog(booking: Booking) {
-        AlertDialog.Builder(requireContext())
+        android.app.AlertDialog.Builder(requireContext())
             .setTitle("Delete Booking")
-            .setMessage("Are you sure you want to delete booking with ${booking.dspName}?")
+            .setMessage("Remove this booking from history?")
             .setPositiveButton("Delete") { _, _ ->
                 deleteBooking(booking)
             }
@@ -124,14 +210,23 @@ class  BookingsFragment : Fragment() {
             .document(booking.bookingId)
             .delete()
             .addOnSuccessListener {
+                bookingAdapter.removeBooking(booking)
                 Toast.makeText(requireContext(),
-                    "🗑 Booking deleted", Toast.LENGTH_SHORT).show()
-                loadBookings()
+                    "🗑 Booking deleted",
+                    Toast.LENGTH_SHORT).show()
             }
-            .addOnFailureListener { e ->
-                Toast.makeText(requireContext(),
-                    "Error: ${e.message}", Toast.LENGTH_SHORT).show()
-            }
+    }
+
+    private fun rebookFarm(booking: Booking) {
+        val intent = Intent(
+            requireContext(),
+            DspListActivity::class.java
+        )
+        intent.putExtra("farmId",   booking.bookingId)
+        intent.putExtra("farmName", booking.farmName)
+        intent.putExtra("acres",    booking.acres)
+        intent.putExtra("cropType", booking.cropType)
+        startActivity(intent)
     }
 
     override fun onDestroyView() {

@@ -1,69 +1,134 @@
 package com.agrispray.farmer
 
+import android.graphics.Color
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.agrispray.farmer.databinding.ItemBookingBinding
 
 class BookingAdapter(
-    private val bookings: MutableList<Booking>,
-    private val onItemClick: (Booking) -> Unit,
-    private val onDeleteClick: (Booking) -> Unit
+    private val bookings      : MutableList<Booking>,
+    private val onItemClick   : (Booking) -> Unit,
+    private val onDeleteClick : (Booking) -> Unit = {},
+    private val onRebookClick : (Booking) -> Unit = {}
 ) : RecyclerView.Adapter<BookingAdapter.ViewHolder>() {
 
-    inner class ViewHolder(private val binding: ItemBookingBinding) :
-        RecyclerView.ViewHolder(binding.root) {
+    inner class ViewHolder(
+        private val binding: ItemBookingBinding
+    ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(booking: Booking) {
-            binding.tvDspName.text  = booking.dspName
-            binding.tvCrop.text     = "${binding.root.context.getString(R.string.crop_label)}${booking.cropType}"
-            binding.tvDate.text     = "${binding.root.context.getString(R.string.date_label)}${booking.date}"
-            binding.tvAcres.text    = "${booking.acres} ${binding.root.context.getString(R.string.acres_short)}"
-            binding.tvStatus.text   = booking.status
-            binding.tvEstimate.text = "₹${"%.0f".format(booking.estimate)}"
 
-            // Status color
-            val color = when (booking.status) {
-                "REQUESTED"   -> "#1565C0"
-                "CONFIRMED"   -> "#2E7D32"
-                "ON THE WAY"  -> "#6A1B9A"
-                "IN PROGRESS" -> "#00838F"
-                "COMPLETED"   -> "#1B5E20"
-                "CANCELLED"   -> "#B71C1C"
-                else          -> "#757575"
-            }
-            binding.tvStatus.setTextColor(
-                android.graphics.Color.parseColor(color)
+            // DSP name
+            binding.tvDspName.text  = "🚁 ${booking.dspName}"
+
+            // Farm + crop
+            binding.tvFarmCrop.text =
+                "${booking.farmName.ifEmpty { "Farm" }} • ${booking.cropType}"
+
+            // Acres + amount
+            binding.tvAcres.text    = "${booking.acres} acres"
+            binding.tvAmount.text   = "₹${"%.0f".format(booking.estimate)}"
+
+            // Date
+            binding.tvDate.text     = booking.date
+
+            // Status badge
+            val (statusText, statusColor, statusBg) =
+                getStatusStyle(booking.status)
+            binding.tvStatus.text = statusText
+            binding.tvStatus.setTextColor(Color.parseColor(statusColor))
+            binding.tvStatus.setBackgroundColor(
+                Color.parseColor(statusBg)
             )
 
-            // Tap to track
+            // Show rebook button only for completed/cancelled
+            if (booking.status == "COMPLETED" ||
+                booking.status == "CANCELLED") {
+                binding.btnRebook.visibility  = View.VISIBLE
+                binding.btnDelete.visibility  = View.VISIBLE
+            } else {
+                binding.btnRebook.visibility  = View.GONE
+                binding.btnDelete.visibility  = View.GONE
+            }
+
+            // Tap row → tracking
             binding.root.setOnClickListener {
                 onItemClick(booking)
             }
 
-            // Delete button
-            binding.btnDeleteBooking.setOnClickListener {
+            // Rebook
+            binding.btnRebook.setOnClickListener {
+                onRebookClick(booking)
+            }
+
+            // Delete
+            binding.btnDelete.setOnClickListener {
                 onDeleteClick(booking)
+            }
+        }
+
+        private fun getStatusStyle(
+            status: String
+        ): Triple<String, String, String> {
+            return when (status) {
+                "REQUESTED"   -> Triple(
+                    "⏳ Requested",   "#1565C0", "#E3F2FD"
+                )
+                "CONFIRMED"   -> Triple(
+                    "✅ Confirmed",   "#2E7D32", "#E8F5E9"
+                )
+                "ON THE WAY"  -> Triple(
+                    "🚗 On The Way",  "#6A1B9A", "#F3E5F5"
+                )
+                "IN PROGRESS" -> Triple(
+                    "🚁 In Progress", "#E65100", "#FFF3E0"
+                )
+                "COMPLETED"   -> Triple(
+                    "🎉 Completed",   "#1B5E20", "#F1F8E9"
+                )
+                "CANCELLED"   -> Triple(
+                    "❌ Cancelled",   "#B71C1C", "#FFEBEE"
+                )
+                else          -> Triple(
+                    status,           "#757575", "#F5F5F5"
+                )
             }
         }
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): ViewHolder {
         val binding = ItemBookingBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
+            LayoutInflater.from(parent.context),
+            parent, false
         )
         return ViewHolder(binding)
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind(bookings[position])
-    }
+    override fun onBindViewHolder(
+        holder: ViewHolder,
+        position: Int
+    ) = holder.bind(bookings[position])
 
     override fun getItemCount() = bookings.size
 
-    fun setBookings(newBookings: List<Booking>) {
+    fun setBookings(newList: List<Booking>) {
         bookings.clear()
-        bookings.addAll(newBookings)
+        bookings.addAll(newList)
         notifyDataSetChanged()
+    }
+
+    fun removeBooking(booking: Booking) {
+        val idx = bookings.indexOfFirst {
+            it.bookingId == booking.bookingId
+        }
+        if (idx != -1) {
+            bookings.removeAt(idx)
+            notifyItemRemoved(idx)
+        }
     }
 }

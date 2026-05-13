@@ -225,7 +225,7 @@ class BookingActivity : BaseActivity() {
 
                 val booking = Booking(
                     bookingId = bookingRef.id,
-                    farmerId = uid,
+                    farmerId = uid, // Farmer's Firebase Auth UID
                     dspId = dspId,
                     dspName = dspName,
                     farmerName = farmerName,
@@ -289,8 +289,8 @@ class BookingActivity : BaseActivity() {
     }
 
     private fun notifyDsp(
-        dspId     : String,
-        bookingId : String,
+        dspId: String,
+        bookingId: String,
         farmerName: String
     ) {
         // Get DSP FCM token
@@ -301,12 +301,12 @@ class BookingActivity : BaseActivity() {
                 if (fcmToken.isEmpty()) return@addOnSuccessListener
 
                 FcmHelper.sendNotification(
-                    toToken   = fcmToken,
-                    title     = "🔔 New Booking Request!",
-                    body      = "$farmerName wants to book a drone spray",
+                    toToken = fcmToken,
+                    title = "🔔 New Booking Request!",
+                    body = "$farmerName wants to book a drone spray",
                     bookingId = bookingId,
-                    type      = "NEW_BOOKING"
+                    type = "NEW_BOOKING"
                 )
             }
     }
-            }
+}

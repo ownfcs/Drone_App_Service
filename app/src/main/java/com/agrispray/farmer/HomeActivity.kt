@@ -9,6 +9,8 @@ import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
 import com.agrispray.farmer.databinding.ActivityHomeBinding
 import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.messaging.FirebaseMessaging
 
 class HomeActivity : BaseActivity() {
 
@@ -41,7 +43,11 @@ class HomeActivity : BaseActivity() {
 
         // Check profile on every app open
         checkProfileAndSetup(uid, navController)
+
+        // Always refresh FCM token on app open
+        refreshFcmToken()
     }
+
     fun onProfileCompleted() {
         // Enable all tabs
         binding.bottomNav.menu.findItem(R.id.homeFragment)
@@ -59,10 +65,13 @@ class HomeActivity : BaseActivity() {
         navController.navigate(R.id.homeFragment)
         binding.bottomNav.selectedItemId = R.id.homeFragment
 
-        Toast.makeText(this,
+        Toast.makeText(
+            this,
             "✅ Profile complete! Welcome to AgriSpray! 🚁",
-            Toast.LENGTH_LONG).show()
+            Toast.LENGTH_LONG
+        ).show()
     }
+
     private fun checkProfileAndSetup(
         uid: String,
         navController: androidx.navigation.NavController
@@ -94,5 +103,42 @@ class HomeActivity : BaseActivity() {
                 }
             }
         }
+    }
+
+    private fun refreshFcmToken() {
+        val uid = com.google.firebase.auth.FirebaseAuth
+            .getInstance().currentUser?.uid ?: return
+
+        com.google.firebase.messaging.FirebaseMessaging
+            .getInstance().token
+            .addOnSuccessListener { token ->
+                android.util.Log.d(
+                    "FCM_TOKEN",
+                    "Token: ${token.take(30)}..."
+                )
+
+                com.google.firebase.firestore.FirebaseFirestore
+                    .getInstance()
+                    .collection("users")
+                    .document(uid)
+                    .set(
+                        mapOf("fcmToken" to token),
+                        com.google.firebase.firestore.SetOptions.merge()
+                    )
+                    .addOnSuccessListener {
+                        android.util.Log.d(
+                            "FCM_TOKEN",
+                            "✅ Token saved!"
+                        )
+                    }
+            }
+            .addOnFailureListener {
+                // Token expired — delete and get new one
+                com.google.firebase.messaging.FirebaseMessaging
+                    .getInstance().deleteToken()
+                    .addOnSuccessListener {
+                        refreshFcmToken() // retry
+                    }
+            }
     }
 }
