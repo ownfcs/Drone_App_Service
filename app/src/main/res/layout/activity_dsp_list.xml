@@ -4,13 +4,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F5F5">
+    android:background="#F0F4F8">
 
     <!-- Header -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/green_primary"
+        android:background="#0D1B2A"
         android:padding="16dp"
         android:orientation="horizontal"
         android:gravity="center_vertical">
@@ -19,37 +19,65 @@
             android:id="@+id/btn_back"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="← Back"
+            android:text="@string/back"
             android:textColor="@android:color/white"
-            android:background="@android:color/transparent"
-            android:textSize="14sp"/>
+            android:background="@android:color/transparent"/>
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="@string/nearby_operators"
+            android:text="@string/select_operator"
             android:textColor="@android:color/white"
-            android:textSize="20sp"
+            android:textSize="18sp"
             android:textStyle="bold"
-            android:gravity="center"/>
+            android:paddingStart="16dp"/>
 
     </LinearLayout>
 
-    <TextView
+    <!-- Loading -->
+    <ProgressBar
+        android:id="@+id/progress_dsps"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Select a drone operator to book"
-        android:textColor="#757575"
-        android:textSize="13sp"
-        android:padding="16dp"/>
+        android:layout_gravity="center"
+        android:layout_marginTop="32dp"
+        android:visibility="gone"/>
 
-    <!-- DSP List -->
+    <!-- Empty state -->
+    <LinearLayout
+        android:id="@+id/layout_no_dsps"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="48dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🚁"
+            android:textSize="48sp"/>
+
+        <TextView
+            android:id="@+id/tv_no_dsps"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="No operators available"
+            android:textColor="#9E9E9E"
+            android:textSize="16sp"
+            android:layout_marginTop="8dp"/>
+
+    </LinearLayout>
+
+    <!-- DSPs list -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rv_dsps"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:padding="8dp"
-        android:clipToPadding="false"/>
+        android:clipToPadding="false"
+        android:visibility="gone"/>
 
 </LinearLayout>

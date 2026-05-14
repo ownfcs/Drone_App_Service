@@ -92,4 +92,6 @@
     <string name="payment_secure">🔒 கட்டணங்கள் பாதுகாப்பானவை</string>
     <string name="payment_title">கட்டணம்</string>
     <string name="booking_confirmed_title">முன்பதிவு அனுப்பப்பட்டது!</string>
+    <string name="select_operator">ஆபரேட்டரைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="jobs_completed">வேலைகள் முடிந்தது</string>
 </resources>

@@ -17,7 +17,7 @@ class DspAdapter(
             binding.tvDspName.text    = dsp.name
             binding.tvOwner.text      = "Owner: ${dsp.ownerName}"
             binding.tvDrone.text      = "Drone: ${dsp.droneModel}"
-            binding.tvJobs.text       = "${dsp.totalJobs} jobs done"
+            binding.tvJobs.text = "${dsp.jobsCompleted} ${binding.root.context.getString(R.string.jobs_completed)}"
             binding.tvRating.text     = "⭐ ${dsp.rating}"
             binding.tvRate.text       = "₹${dsp.ratePerAcre}/acre"
 

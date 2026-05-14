@@ -104,4 +104,6 @@
     <string name="profile_warning">⚠️ Complete your profile to book services</string>
     <string name="powered_by">Powered by Superbee Aeronautics</string>
     <string name="company_location">Vizianagaram, AP</string>
+    <string name="select_operator">Select Operator</string>
+    <string name="jobs_completed">jobs completed</string>
 </resources>

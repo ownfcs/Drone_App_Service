@@ -222,7 +222,7 @@ class BookingsFragment : Fragment() {
             requireContext(),
             DspListActivity::class.java
         )
-        intent.putExtra("farmId",   booking.bookingId)
+        intent.putExtra("farmId",   booking.farmId)
         intent.putExtra("farmName", booking.farmName)
         intent.putExtra("acres",    booking.acres)
         intent.putExtra("cropType", booking.cropType)

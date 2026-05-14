@@ -92,4 +92,6 @@
     <string name="payment_secure">🔒 చెల్లింపులు సురక్షితం</string>
     <string name="payment_title">చెల్లింపు</string>
     <string name="booking_confirmed_title">బుకింగ్ పంపబడింది!</string>
+    <string name="select_operator">ఆపరేటర్‌ను ఎంచుకోండి</string>
+    <string name="jobs_completed">పనులు పూర్తయ్యాయి</string>
 </resources>

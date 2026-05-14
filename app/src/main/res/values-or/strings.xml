@@ -92,4 +92,6 @@
     <string name="payment_secure">🔒 ଦେୟ ସୁରକ୍ଷିତ</string>
     <string name="payment_title">ଦେୟ</string>
     <string name="booking_confirmed_title">ବୁକିଂ ପଠାଗଲା!</string>
+    <string name="select_operator">ଅପରେଟର୍ ବାଛନ୍ତୁ</string>
+    <string name="jobs_completed">କାର୍ଯ୍ୟ ସମାପ୍ତ</string>
 </resources>

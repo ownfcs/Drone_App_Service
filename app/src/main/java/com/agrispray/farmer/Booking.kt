@@ -3,6 +3,7 @@ package com.agrispray.farmer
 data class Booking(
     val bookingId   : String = "",
     val farmerId    : String = "",
+    val farmId      : String = "",
     val dspId       : String = "",
     val dspName     : String = "",
     val farmerName  : String = "",

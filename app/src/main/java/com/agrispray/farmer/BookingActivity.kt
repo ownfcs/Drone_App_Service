@@ -10,6 +10,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.functions.FirebaseFunctions
 import android.view.View
+import com.agrispray.farmer.FcmHelper
 class BookingActivity : BaseActivity() {
 
     private lateinit var binding: ActivityBookingBinding
@@ -226,6 +227,7 @@ class BookingActivity : BaseActivity() {
                 val booking = Booking(
                     bookingId = bookingRef.id,
                     farmerId = uid, // Farmer's Firebase Auth UID
+                    farmId = prefillFarmId,
                     dspId = dspId,
                     dspName = dspName,
                     farmerName = farmerName,
@@ -253,7 +255,12 @@ class BookingActivity : BaseActivity() {
                         binding.btnConfirmBooking.text = "Confirm Booking"
 
                         // Notify DSP about new booking
-                        notifyDsp(dspId, bookingRef.id, farmerName)
+                        notifyDspAboutNewBooking(
+                            dspId      = dspId,
+                            farmerName = farmerName,
+                            bookingId  = bookingRef.id,
+                            crop       = crop
+                        )
 
                         val intent = Intent(this, BookingConfirmActivity::class.java)
                         intent.putExtra("bookingId", bookingRef.id)
@@ -288,25 +295,46 @@ class BookingActivity : BaseActivity() {
             }
     }
 
-    private fun notifyDsp(
-        dspId: String,
-        bookingId: String,
-        farmerName: String
+    private fun notifyDspAboutNewBooking(
+        dspId     : String,
+        farmerName: String,
+        bookingId : String,
+        crop      : String
     ) {
-        // Get DSP FCM token
-        db.collection("dsps").document(dspId)
+        android.util.Log.d("FCM_BOOKING",
+            "Notifying DSP: $dspId about new booking")
+
+        // Get DSP's FCM token
+        db.collection("dsps")
+            .document(dspId)
             .get()
             .addOnSuccessListener { doc ->
-                val fcmToken = doc?.getString("fcmToken") ?: ""
-                if (fcmToken.isEmpty()) return@addOnSuccessListener
+                val dspToken = doc?.getString("fcmToken") ?: ""
 
+                android.util.Log.d("FCM_BOOKING",
+                    "DSP token: ${dspToken.take(20)}...")
+
+                if (dspToken.isEmpty()) {
+                    android.util.Log.e("FCM_BOOKING",
+                        "❌ DSP token is EMPTY!")
+                    return@addOnSuccessListener
+                }
+
+                // Send notification to DSP
                 FcmHelper.sendNotification(
-                    toToken = fcmToken,
-                    title = "🔔 New Booking Request!",
-                    body = "$farmerName wants to book a drone spray",
+                    toToken   = dspToken,
+                    title     = "🔔 New Booking Request!",
+                    body      = "$farmerName wants to book a spray • $crop",
                     bookingId = bookingId,
-                    type = "NEW_BOOKING"
+                    type      = "NEW_BOOKING"
                 )
+
+                android.util.Log.d("FCM_BOOKING",
+                    "✅ Notification sent to DSP!")
+            }
+            .addOnFailureListener { e ->
+                android.util.Log.e("FCM_BOOKING",
+                    "Failed: ${e.message}")
             }
     }
 }

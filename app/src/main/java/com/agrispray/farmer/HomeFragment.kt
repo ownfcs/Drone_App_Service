@@ -99,11 +99,8 @@ class HomeFragment : Fragment() {
         bookingAdapter = BookingAdapter(
             bookings      = bookingList,
             onItemClick   = { booking ->
-                // Open tracking
-                val intent = Intent(
-                    requireContext(),
-                    TrackingActivity::class.java
-                )
+                val intent = Intent(requireContext(),
+                    TrackingActivity::class.java)
                 intent.putExtra("bookingId", booking.bookingId)
                 intent.putExtra("dspName",   booking.dspName)
                 intent.putExtra("crop",      booking.cropType)
@@ -113,10 +110,9 @@ class HomeFragment : Fragment() {
                 startActivity(intent)
             },
             onDeleteClick = { booking ->
-                // Delete booking
                 android.app.AlertDialog.Builder(requireContext())
                     .setTitle("Delete Booking")
-                    .setMessage("Remove this booking from history?")
+                    .setMessage("Remove from history?")
                     .setPositiveButton("Delete") { _, _ ->
                         db.collection("bookings")
                             .document(booking.bookingId)
@@ -126,18 +122,19 @@ class HomeFragment : Fragment() {
                                 Toast.makeText(requireContext(),
                                     "🗑 Deleted",
                                     Toast.LENGTH_SHORT).show()
+                                loadRecentBookings()
                             }
                     }
                     .setNegativeButton("Cancel", null)
                     .show()
             },
             onRebookClick = { booking ->
-                // Rebook same farm
-                val intent = Intent(
-                    requireContext(),
-                    DspListActivity::class.java
-                )
-                intent.putExtra("farmId",   booking.bookingId)
+                android.util.Log.d("REBOOK",
+                    "Rebooking farm: ${booking.farmName}")
+
+                val intent = Intent(requireContext(),
+                    DspListActivity::class.java)
+                intent.putExtra("farmId",   booking.farmId)
                 intent.putExtra("farmName", booking.farmName)
                 intent.putExtra("acres",    booking.acres)
                 intent.putExtra("cropType", booking.cropType)

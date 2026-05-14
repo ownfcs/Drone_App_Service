@@ -92,4 +92,6 @@
     <string name="payment_secure">🔒 भुगतान सुरक्षित है</string>
     <string name="payment_title">भुगतान</string>
     <string name="booking_confirmed_title">बुकिंग भेजी गई!</string>
+    <string name="select_operator">ऑपरेटर चुनें</string>
+    <string name="jobs_completed">कार्य पूर्ण</string>
 </resources>

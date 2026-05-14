@@ -19,38 +19,27 @@ class BookingAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(booking: Booking) {
-
-            // DSP name
             binding.tvDspName.text  = "🚁 ${booking.dspName}"
-
-            // Farm + crop
-            binding.tvFarmCrop.text =
-                "${booking.farmName.ifEmpty { "Farm" }} • ${booking.cropType}"
-
-            // Acres + amount
+            binding.tvFarmCrop.text = "${booking.farmName} • ${booking.cropType}"
             binding.tvAcres.text    = "${booking.acres} acres"
             binding.tvAmount.text   = "₹${"%.0f".format(booking.estimate)}"
-
-            // Date
             binding.tvDate.text     = booking.date
 
-            // Status badge
             val (statusText, statusColor, statusBg) =
                 getStatusStyle(booking.status)
             binding.tvStatus.text = statusText
             binding.tvStatus.setTextColor(Color.parseColor(statusColor))
             binding.tvStatus.setBackgroundColor(
-                Color.parseColor(statusBg)
-            )
+                Color.parseColor(statusBg))
 
-            // Show rebook button only for completed/cancelled
+            // ← SHOW BUTTONS ONLY FOR COMPLETED/CANCELLED
             if (booking.status == "COMPLETED" ||
                 booking.status == "CANCELLED") {
-                binding.btnRebook.visibility  = View.VISIBLE
-                binding.btnDelete.visibility  = View.VISIBLE
+                binding.btnRebook.visibility = View.VISIBLE
+                binding.btnDelete.visibility = View.VISIBLE
             } else {
-                binding.btnRebook.visibility  = View.GONE
-                binding.btnDelete.visibility  = View.GONE
+                binding.btnRebook.visibility = View.GONE
+                binding.btnDelete.visibility = View.GONE
             }
 
             // Tap row → tracking
