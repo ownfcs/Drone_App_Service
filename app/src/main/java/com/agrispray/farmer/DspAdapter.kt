@@ -1,40 +1,66 @@
 package com.agrispray.farmer
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
-import com.agrispray.farmer.databinding.ItemDspBinding
 
 class DspAdapter(
-    private val items: List<DspItem>,
-    private val onBookClick: (DspItem) -> Unit
+    private val dsps: MutableList<DspItem>,
+    private val onItemClick: (DspItem) -> Unit
 ) : RecyclerView.Adapter<DspAdapter.ViewHolder>() {
 
-    inner class ViewHolder(private val binding: ItemDspBinding) :
-        RecyclerView.ViewHolder(binding.root) {
+    inner class ViewHolder(itemView: View) :
+        RecyclerView.ViewHolder(itemView) {
+
+        private val tvName: TextView = itemView.findViewById(R.id.tv_name)
+        private val tvOwner: TextView = itemView.findViewById(R.id.tv_owner)
+        private val tvDrone: TextView = itemView.findViewById(R.id.tv_drone)
+        private val tvJobs: TextView = itemView.findViewById(R.id.tv_jobs)
+        private val tvRating: TextView = itemView.findViewById(R.id.tv_rating)
+        private val tvRate: TextView = itemView.findViewById(R.id.tv_rate)
+        private val btnBook: Button = itemView.findViewById(R.id.btn_book)
 
         fun bind(dsp: DspItem) {
-            binding.tvDspName.text    = dsp.name
-            binding.tvOwner.text      = "Owner: ${dsp.ownerName}"
-            binding.tvDrone.text      = "Drone: ${dsp.droneModel}"
-            binding.tvJobs.text = "${dsp.jobsCompleted} ${binding.root.context.getString(R.string.jobs_completed)}"
-            binding.tvRating.text     = "⭐ ${dsp.rating}"
-            binding.tvRate.text       = "₹${dsp.ratePerAcre}/acre"
+            tvName.text    = dsp.name
+            tvOwner.text   = "Owner: ${dsp.ownerName}"
+            tvDrone.text   = "Drone: ${dsp.droneModel}"
+            tvJobs.text    = "${dsp.jobsCompleted} jobs"
+            tvRating.text  = "⭐ ${dsp.rating}"
+            tvRate.text    = "₹${dsp.ratePerAcre}/acre"
 
-            binding.btnBook.setOnClickListener { onBookClick(dsp) }
+            btnBook.setOnClickListener {
+                onItemClick(dsp)
+            }
+
+            itemView.setOnClickListener {
+                onItemClick(dsp)
+            }
         }
     }
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val binding = ItemDspBinding.inflate(
-            LayoutInflater.from(parent.context), parent, false
-        )
-        return ViewHolder(binding)
+    override fun onCreateViewHolder(
+        parent: ViewGroup,
+        viewType: Int
+    ): ViewHolder {
+        val itemView = LayoutInflater
+            .from(parent.context)
+            .inflate(R.layout.item_dsp, parent, false)
+        return ViewHolder(itemView)
     }
 
-    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        holder.bind(items[position])
-    }
+    override fun onBindViewHolder(
+        holder: ViewHolder,
+        position: Int
+    ) = holder.bind(dsps[position])
 
-    override fun getItemCount() = items.size
+    override fun getItemCount(): Int = dsps.size
+
+    fun setDsps(newList: List<DspItem>) {
+        dsps.clear()
+        dsps.addAll(newList)
+        notifyDataSetChanged()
+    }
 }

@@ -93,6 +93,19 @@
         android:orientation="horizontal"
         android:layout_marginTop="10dp">
 
+        <!-- Cancel button (for REQUESTED status) -->
+
+        <Button
+            android:id="@+id/btn_cancel"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:text="❌ Cancel Order"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:textColor="#B71C1C"
+            android:background="@drawable/bg_button_cancel"
+            android:visibility="gone"/>
+
         <Button
             android:id="@+id/btn_rebook"
             android:layout_width="0dp"

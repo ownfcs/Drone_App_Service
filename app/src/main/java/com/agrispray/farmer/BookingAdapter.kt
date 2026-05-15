@@ -11,7 +11,8 @@ class BookingAdapter(
     private val bookings      : MutableList<Booking>,
     private val onItemClick   : (Booking) -> Unit,
     private val onDeleteClick : (Booking) -> Unit = {},
-    private val onRebookClick : (Booking) -> Unit = {}
+    private val onRebookClick : (Booking) -> Unit = {},
+    private val onCancelClick : (Booking) -> Unit = {}  // ← NEW
 ) : RecyclerView.Adapter<BookingAdapter.ViewHolder>() {
 
     inner class ViewHolder(
@@ -32,19 +33,33 @@ class BookingAdapter(
             binding.tvStatus.setBackgroundColor(
                 Color.parseColor(statusBg))
 
-            // ← SHOW BUTTONS ONLY FOR COMPLETED/CANCELLED
-            if (booking.status == "COMPLETED" ||
-                booking.status == "CANCELLED") {
-                binding.btnRebook.visibility = View.VISIBLE
-                binding.btnDelete.visibility = View.VISIBLE
-            } else {
+            // Show action buttons based on status
+            if (booking.status == "REQUESTED") {
+                // Show Cancel button for REQUESTED orders
                 binding.btnRebook.visibility = View.GONE
                 binding.btnDelete.visibility = View.GONE
+                binding.btnCancel.visibility = View.VISIBLE  // ← NEW
+            } else if (booking.status == "COMPLETED" ||
+                booking.status == "CANCELLED") {
+                // Show Rebook and Delete for completed/cancelled
+                binding.btnRebook.visibility = View.VISIBLE
+                binding.btnDelete.visibility = View.VISIBLE
+                binding.btnCancel.visibility = View.GONE
+            } else {
+                // No buttons for CONFIRMED, ON_WAY, IN_PROGRESS
+                binding.btnRebook.visibility = View.GONE
+                binding.btnDelete.visibility = View.GONE
+                binding.btnCancel.visibility = View.GONE
             }
 
             // Tap row → tracking
             binding.root.setOnClickListener {
                 onItemClick(booking)
+            }
+
+            // Cancel button
+            binding.btnCancel.setOnClickListener {
+                onCancelClick(booking)
             }
 
             // Rebook

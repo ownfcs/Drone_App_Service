@@ -68,6 +68,16 @@ class BookingsFragment : Fragment() {
             },
             onRebookClick = { booking ->
                 rebookFarm(booking)
+            },
+            onCancelClick = { booking ->
+                android.app.AlertDialog.Builder(requireContext())
+                    .setTitle("Cancel Booking")
+                    .setMessage("Are you sure you want to cancel this order?\nYou can rebook anytime.")
+                    .setPositiveButton("Cancel Order") { _, _ ->
+                        cancelBooking(booking)
+                    }
+                    .setNegativeButton("Keep It", null)
+                    .show()
             }
         )
 
@@ -213,6 +223,24 @@ class BookingsFragment : Fragment() {
                 bookingAdapter.removeBooking(booking)
                 Toast.makeText(requireContext(),
                     "🗑 Booking deleted",
+                    Toast.LENGTH_SHORT).show()
+            }
+    }
+
+    private fun cancelBooking(booking: Booking) {
+        db.collection("bookings")
+            .document(booking.bookingId)
+            .update("status", "CANCELLED")
+            .addOnSuccessListener {
+                bookingAdapter.notifyDataSetChanged()
+                Toast.makeText(requireContext(),
+                    "❌ Order cancelled",
+                    Toast.LENGTH_SHORT).show()
+                loadBookings()
+            }
+            .addOnFailureListener { e ->
+                Toast.makeText(requireContext(),
+                    "Error: ${e.message}",
                     Toast.LENGTH_SHORT).show()
             }
     }
