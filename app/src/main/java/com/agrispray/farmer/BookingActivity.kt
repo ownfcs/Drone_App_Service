@@ -17,8 +17,8 @@ class BookingActivity : BaseActivity() {
     private lateinit var db: FirebaseFirestore
     private lateinit var auth: FirebaseAuth
 
-    private var dspId = ""
-    private var dspName = ""
+    private var selectedDspId = ""
+    private var selectedDspName = ""
     private var ratePerAcre = 0.0
 
     // Farm details passed from My Farms
@@ -37,8 +37,8 @@ class BookingActivity : BaseActivity() {
         auth = FirebaseAuth.getInstance()
 
         // DSP info
-        dspId = intent.getStringExtra("dspId") ?: ""
-        dspName = intent.getStringExtra("dspName") ?: ""
+        selectedDspId = intent.getStringExtra("dspId") ?: ""
+        selectedDspName = intent.getStringExtra("dspName") ?: ""
         ratePerAcre = intent.getDoubleExtra("rate", 0.0)
 
         // Pre-fill farm info (if coming from My Farms)
@@ -48,7 +48,7 @@ class BookingActivity : BaseActivity() {
         prefillCrop = intent.getStringExtra("cropType") ?: ""
         prefillVillage = intent.getStringExtra("village") ?: ""
 
-        binding.tvDspName.text = "Operator: $dspName"
+        binding.tvDspName.text = "Operator: $selectedDspName"
         binding.tvRateInfo.text = "Rate: ₹$ratePerAcre per acre"
 
         binding.btnBack.setOnClickListener { finish() }
@@ -59,7 +59,7 @@ class BookingActivity : BaseActivity() {
         setupCalculation()
 
         binding.btnConfirmBooking.setOnClickListener {
-            saveBooking()
+            createBooking()
         }
     }
 
@@ -173,7 +173,7 @@ class BookingActivity : BaseActivity() {
             "Estimated Cost: ₹${"%.0f".format(estimate)}"
     }
 
-    private fun saveBooking() {
+    private fun createBooking() {
         val acres = binding.etAcres.text.toString().trim()
         val chemical = binding.etChemical.text.toString().trim()
         val date = binding.etDate.text.toString().trim()
@@ -228,8 +228,8 @@ class BookingActivity : BaseActivity() {
                     bookingId = bookingRef.id,
                     farmerId = uid, // Farmer's Firebase Auth UID
                     farmId = prefillFarmId,
-                    dspId = dspId,
-                    dspName = dspName,
+                    dspId = selectedDspId,
+                    dspName = selectedDspName,
                     farmerName = farmerName,
                     farmerPhone = phone,
                     farmName = prefillFarmName,
@@ -254,9 +254,12 @@ class BookingActivity : BaseActivity() {
                         binding.btnConfirmBooking.isEnabled = true
                         binding.btnConfirmBooking.text = "Confirm Booking"
 
+                        android.util.Log.d("BOOKING",
+                            "Booking created with dspId: $selectedDspId")
+
                         // Notify DSP about new booking
                         notifyDspAboutNewBooking(
-                            dspId      = dspId,
+                            dspId      = selectedDspId,
                             farmerName = farmerName,
                             bookingId  = bookingRef.id,
                             crop       = crop
@@ -264,7 +267,7 @@ class BookingActivity : BaseActivity() {
 
                         val intent = Intent(this, BookingConfirmActivity::class.java)
                         intent.putExtra("bookingId", bookingRef.id)
-                        intent.putExtra("dspName", dspName)
+                        intent.putExtra("dspName", selectedDspName)
                         intent.putExtra("crop", crop)
                         intent.putExtra("acres", acres)
                         intent.putExtra("chemical", chemical)
