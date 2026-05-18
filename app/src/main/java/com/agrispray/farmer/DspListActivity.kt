@@ -9,6 +9,7 @@ import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.agrispray.farmer.databinding.ActivityDspListBinding
 import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.Query
 
 class DspListActivity : BaseActivity() {
 
@@ -39,7 +40,7 @@ class DspListActivity : BaseActivity() {
 
         setupSearch()
         setupSampleDsps()
-        loadDspsFromFirestore()
+        setupDspRealtimeListener()
     }
 
     private fun setupSearch() {
@@ -175,53 +176,43 @@ class DspListActivity : BaseActivity() {
         }
     }
 
-    private fun loadDspsFromFirestore() {
-        android.util.Log.d("DSP_LOAD", "loadDspsFromFirestore started")
+    private fun setupDspRealtimeListener() {
+        android.util.Log.d("DSP_REALTIME", "setupDspRealtimeListener started")
 
         binding.progressDsps.visibility = View.VISIBLE
-        binding.rvDsps.visibility       = View.GONE
 
         db.collection("dsps")
-            .get()
-            .addOnSuccessListener { documents ->
-                android.util.Log.d("DSP_LOAD",
-                    "Got ${documents.size()} documents from Firestore")
-
+            .orderBy("rating", Query.Direction.DESCENDING)
+            .addSnapshotListener { documents, error ->
                 binding.progressDsps.visibility = View.GONE
-                allDspList.clear()
 
-                for (doc in documents) {
-                    val dspId = doc.id
-                    val dspName = doc.getString("dspName") ?: "Unknown"
-                    val ownerName = doc.getString("ownerName") ?: "Unknown"
-                    val rating = (doc.getDouble("rating") ?: 4.0).toFloat()
-                    val jobsDone = doc.getLong("jobsCompleted")?.toInt() ?: 0
-                    val droneModel = doc.getString("droneModel") ?: "Standard"
-                    val ratePerAcre = doc.getDouble("ratePerAcre") ?: 300.0
-
-                    allDspList.add(
-                        DspItem(
-                            id = dspId,
-                            name = dspName,
-                            ownerName = ownerName,
-                            rating = rating,
-                            jobsCompleted = jobsDone,
-                            droneModel = droneModel,
-                            ratePerAcre = ratePerAcre
-                        )
-                    )
+                if (error != null) {
+                    android.util.Log.e("DSP_REALTIME", "Error: ${error.message}")
+                    return@addSnapshotListener
                 }
 
-                android.util.Log.d("DSP_LOAD",
-                    "allDspList now has ${allDspList.size} items")
+                if (documents != null) {
+                    allDspList.clear()
 
-                setupAdapter()
-                filterDsps("")
-            }
-            .addOnFailureListener { e ->
-                android.util.Log.e("DSP_LOAD", "Error: ${e.message}")
-                binding.progressDsps.visibility = View.GONE
-                Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                    for (doc in documents) {
+                        val dsp = DspItem(
+                            id = doc.id,
+                            name = doc.getString("dspName") ?: "",
+                            ownerName = doc.getString("ownerName") ?: "",
+                            rating = (doc.getDouble("rating") ?: 0.0).toFloat(),
+                            jobsCompleted = doc.getLong("jobsCompleted")?.toInt() ?: 0,
+                            droneModel = doc.getString("droneModel") ?: "",
+                            ratePerAcre = doc.getDouble("ratePerAcre") ?: 0.0
+                        )
+                        allDspList.add(dsp)
+                    }
+
+                    setupAdapter()
+                    filterDsps(binding.etSearch.text.toString())
+
+                    android.util.Log.d("DSP_REALTIME",
+                        "DSP list updated from Firestore: ${allDspList.size} operators")
+                }
             }
     }
 }
