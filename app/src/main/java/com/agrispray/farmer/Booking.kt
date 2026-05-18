@@ -20,6 +20,9 @@ data class Booking(
     val timeSlot    : String = "",
     val estimate    : Double = 0.0,
     val status      : String = "REQUESTED",
+    val photoUrl        : String = "",  // ← ADD THIS
+    val paymentStatus   : String = "PENDING",
+    val paymentMethod   : String = "",
     val latitude    : Double = 0.0,
     val longitude   : Double = 0.0,
     val createdAt   : Long   = 0L

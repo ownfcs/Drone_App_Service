@@ -1,102 +1,141 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:background="@android:color/white"
-    android:layout_marginStart="12dp"
-    android:layout_marginEnd="12dp"
-    android:layout_marginBottom="10dp"
-    android:padding="16dp"
-    android:elevation="2dp">
+    android:padding="13dp"
+    android:layout_marginBottom="12dp">
 
-    <!-- Name + Rating -->
+    <!-- Top Row: Name + Rating -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="1dp">
+
+        <!-- Operator Name -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:textColor="#212121"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/tv_owner"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:textColor="#757575"
+                android:layout_marginBottom="4dp"/>
+
+            <TextView
+                android:id="@+id/tv_drone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:textColor="#9E9E9E"/>
+
+        </LinearLayout>
+
+        <!-- Rating Box -->
+        <LinearLayout
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:background="#FFF3E0"
+            android:layout_marginStart="8dp">
+
+            <TextView
+                android:id="@+id/tv_rating"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:textSize="14sp"
+                android:textColor="#FF9800"
+                android:gravity="center"/>
+
+            <TextView
+                android:id="@+id/tv_jobs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="11sp"
+                android:textColor="#757575"
+                android:layout_marginTop="4dp"
+                android:gravity="center"/>
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Rate/Acre -->
+    <TextView
+        android:id="@+id/tv_rate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textStyle="bold"
+        android:textSize="16sp"
+        android:textColor="@color/green_primary"
+        android:layout_marginBottom="12dp"/>
+
+    <!-- Action Buttons Row: Call + Msg + Book -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:gravity="center_vertical">
 
-        <TextView
-            android:id="@+id/tv_name"
+        <!-- Call Button -->
+        <Button
+            android:id="@+id/btn_call"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:text="📞 CALL"
+            android:textSize="10sp"
             android:textStyle="bold"
-            android:textSize="16sp"
-            android:textColor="#0D1B2A"/>
+            android:textColor="@android:color/white"
+            android:background="@drawable/bg_button_yellow"
+            android:padding="0dp"/>
 
-        <TextView
-            android:id="@+id/tv_rating"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textSize="14sp"
-            android:textColor="#FFC107"/>
-
-    </LinearLayout>
-
-    <!-- Owner -->
-    <TextView
-        android:id="@+id/tv_owner"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:textColor="#757575"
-        android:textSize="13sp"
-        android:layout_marginTop="4dp"/>
-
-    <!-- Drone + Jobs -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginTop="8dp">
-
-        <TextView
-            android:id="@+id/tv_drone"
+        <!-- Message Button -->
+        <Button
+            android:id="@+id/btn_message"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:layout_weight="1"
-            android:textColor="#1A1A1A"
-            android:textSize="12sp"/>
-
-        <TextView
-            android:id="@+id/tv_jobs"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:textColor="#757575"
-            android:textSize="12sp"/>
-
-    </LinearLayout>
-
-    <!-- Rate + Book Button -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical"
-        android:layout_marginTop="10dp">
-
-        <TextView
-            android:id="@+id/tv_rate"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:text="💬 MSG"
+            android:textSize="10sp"
             android:textStyle="bold"
-            android:textColor="#2E7D32"
-            android:textSize="14sp"/>
+            android:textColor="@color/green_primary"
+            android:background="@drawable/bg_card_white"
+            android:padding="0dp"/>
 
+        <!-- Book Button -->
         <Button
             android:id="@+id/btn_book"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="40dp"
-            android:text="BOOK THIS OPERATOR"
-            android:textSize="11sp"
+            android:layout_weight="2.2"
+            android:text="👉 BOOK THIS OPERATOR"
+            android:textSize="14sp"
             android:textStyle="bold"
-            android:textColor="#0D1B2A"
-            android:background="@drawable/bg_button_yellow"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"/>
+            android:textColor="@android:color/white"
+            android:background="@drawable/bg_button_green"
+            android:padding="0dp"/>
 
     </LinearLayout>
 

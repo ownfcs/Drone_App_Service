@@ -39,17 +39,28 @@
 
         </LinearLayout>
 
+        <ProgressBar
+            android:id="@+id/progress_tracking"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:visibility="gone"
+            android:layout_marginTop="20dp"
+            android:indeterminateTint="@color/green_primary"/>
+
         <!-- Booking Info -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:background="@android:color/white"
-            android:layout_margin="16dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="16dp"
             android:padding="16dp">
 
             <TextView
-                android:id="@+id/tv_dsp_name"
+                android:id="@+id/tv_operator_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textStyle="bold"
@@ -57,7 +68,7 @@
                 android:textColor="#212121"/>
 
             <TextView
-                android:id="@+id/tv_crop"
+                android:id="@+id/tv_crop_type"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="#757575"
@@ -91,6 +102,115 @@
 
         </LinearLayout>
 
+        <!-- Operator Contact Section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@android:color/white"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="12dp"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/contact_operator"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textColor="#212121"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Operator Name & Phone -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/operator_label_short"
+                    android:textColor="#757575"
+                    android:textSize="13sp"/>
+
+                <TextView
+                    android:id="@+id/tv_operator_name_contact"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textStyle="bold"
+                    android:textColor="#212121"
+                    android:textSize="13sp"/>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="12dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/phone_label"
+                    android:textColor="#757575"
+                    android:textSize="13sp"/>
+
+                <TextView
+                    android:id="@+id/tv_operator_phone"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textStyle="bold"
+                    android:textColor="@color/green_primary"
+                    android:textSize="13sp"/>
+
+            </LinearLayout>
+
+            <!-- Contact Buttons Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center">
+
+                <!-- Call Button -->
+                <Button
+                    android:id="@+id/btn_call_operator"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:text="@string/call_btn"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="#FFFFFF"
+                    android:background="@drawable/bg_button_green"/>
+
+                <!-- Message Button -->
+                <Button
+                    android:id="@+id/btn_message_operator"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="@string/message_btn"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/green_primary"
+                    android:background="@drawable/bg_card_white"/>
+
+            </LinearLayout>
+
+        </LinearLayout>
+
         <!-- Status Timeline -->
         <LinearLayout
             android:layout_width="match_parent"
@@ -99,6 +219,7 @@
             android:background="@android:color/white"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
+            android:layout_marginTop="12dp"
             android:padding="16dp">
 
             <TextView
@@ -254,7 +375,7 @@
 
             <!-- Current status -->
             <TextView
-                android:id="@+id/tv_current_status"
+                android:id="@+id/tv_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Status: REQUESTED"
@@ -289,10 +410,13 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:layout_margin="16dp">
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="16dp">
 
             <Button
-                android:id="@+id/btn_pay"
+                android:id="@+id/btn_pay_now"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:text="@string/pay_now"
@@ -304,7 +428,7 @@
                 android:alpha="0.5"/>
 
             <Button
-                android:id="@+id/btn_report"
+                android:id="@+id/btn_view_report"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="8dp"
@@ -317,7 +441,7 @@
                 android:alpha="0.5"/>
 
             <Button
-                android:id="@+id/btn_rate"
+                android:id="@+id/btn_rate_service"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
                 android:layout_marginTop="8dp"

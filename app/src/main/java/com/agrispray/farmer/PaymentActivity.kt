@@ -162,13 +162,11 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
         binding.progressPayment.visibility = View.GONE
 
         val payId = razorpayPaymentId ?: ""
-        Toast.makeText(this,
-            "✅ Payment successful!", Toast.LENGTH_SHORT).show()
 
-        savePayment(
-            method     = "Online",
-            status     = "SUCCESS",
-            razorpayId = payId
+        savePaymentAndMarkComplete(
+            paymentMethod = "Online",
+            status        = "SUCCESS",
+            razorpayId    = payId
         )
     }
 
@@ -196,10 +194,10 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
                         "after service completion?"
             )
             .setPositiveButton("Confirm") { _, _ ->
-                savePayment(
-                    method     = "Cash",
-                    status     = "CASH_PENDING",
-                    razorpayId = ""
+                savePaymentAndMarkComplete(
+                    paymentMethod = "Cash",
+                    status        = "CASH_PENDING",
+                    razorpayId    = ""
                 )
             }
             .setNegativeButton("Cancel", null)
@@ -208,9 +206,9 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
 
     // ── Save to Firestore ─────────────────────────────────────
 
-    private fun savePayment(
-        method    : String,
-        status    : String,
+    private fun savePaymentAndMarkComplete(
+        paymentMethod: String,
+        status: String,
         razorpayId: String
     ) {
         val uid = auth.currentUser?.uid ?: return
@@ -225,7 +223,7 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
             farmerId    = uid,
             dspName     = dspName,
             amount      = amount,
-            method      = method,
+            method      = paymentMethod,
             status      = status,
             razorpayId  = razorpayId,
             cropType    = cropType,
@@ -240,27 +238,35 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
 
         paymentRef.set(payment)
             .addOnSuccessListener {
-                // Update booking with payment info
+                // UPDATE booking with payment status
+                val bookingUpdates = if (paymentMethod == "Online") {
+                    mapOf(
+                        "paymentStatus" to "PAID",
+                        "paymentMethod" to paymentMethod,
+                        "paymentId"     to paymentRef.id
+                    )
+                } else {
+                    mapOf(
+                        "paymentStatus" to status,
+                        "paymentMethod" to paymentMethod,
+                        "paymentId"     to paymentRef.id
+                    )
+                }
+
                 db.collection("bookings")
                     .document(bookingId)
-                    .update(
-                        mapOf(
-                            "paymentStatus" to status,
-                            "paymentMethod" to method,
-                            "paymentId"     to paymentRef.id
-                        )
-                    )
+                    .update(bookingUpdates)
                     .addOnSuccessListener {
                         binding.progressPayment.visibility = View.GONE
+                        
+                        android.util.Log.d("PAYMENT", "Payment marked as PAID")
+                        
+                        Toast.makeText(this, "✅ Payment successful!", Toast.LENGTH_SHORT).show()
 
-                        // Go to receipt
-                        val intent = Intent(
-                            this,
-                            PaymentReceiptActivity::class.java
-                        )
-                        intent.putExtra("paymentId", paymentRef.id)
+                        // Go to Home and Clear Task
+                        val intent = Intent(this, HomeActivity::class.java)
                         startActivity(intent)
-                        finish()
+                        finishAffinity()
                     }
                     .addOnFailureListener { e ->
                         binding.progressPayment.visibility = View.GONE

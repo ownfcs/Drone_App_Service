@@ -353,6 +353,35 @@
 
         </LinearLayout>
 
+
+        <!-- Download Report button -->
+        <Button
+            android:id="@+id/btn_download_report"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="📥 Download Report"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/green_primary"
+            android:background="@drawable/bg_card_white"/>
+
+        <!-- Share Report button -->
+        <Button
+            android:id="@+id/btn_share_report"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="📲 Share Report"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:background="@drawable/bg_button_green"/>
+
         <!-- Action buttons -->
         <Button
             android:id="@+id/btn_rate_service"
