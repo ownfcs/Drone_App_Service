@@ -66,7 +66,7 @@ class DspListActivity : BaseActivity() {
         // ← Create a COPY for the adapter, not the original
         val adapterList = allDspList.toMutableList()
 
-        dspAdapter = DspAdapter(adapterList) { dsp ->
+        dspAdapter = DspAdapter(adapterList, { dsp ->
             android.util.Log.d("DSP_CLICK", "Selected DSP: ${dsp.name}")
 
             val intent = Intent(this, BookingActivity::class.java)
@@ -78,7 +78,7 @@ class DspListActivity : BaseActivity() {
             intent.putExtra("acres",    acres)
             intent.putExtra("cropType", cropType)
             startActivity(intent)
-        }
+        }, this)
 
         binding.rvDsps.layoutManager = LinearLayoutManager(this)
         binding.rvDsps.adapter = dspAdapter
@@ -202,7 +202,9 @@ class DspListActivity : BaseActivity() {
                             rating = (doc.getDouble("rating") ?: 0.0).toFloat(),
                             jobsCompleted = doc.getLong("jobsCompleted")?.toInt() ?: 0,
                             droneModel = doc.getString("droneModel") ?: "",
-                            ratePerAcre = doc.getDouble("ratePerAcre") ?: 0.0
+                            ratePerAcre = doc.getDouble("ratePerAcre") ?: 0.0,
+                            latitude = doc.getDouble("operatorLatitude") ?: 0.0,
+                            longitude = doc.getDouble("operatorLongitude") ?: 0.0
                         )
                         allDspList.add(dsp)
                     }

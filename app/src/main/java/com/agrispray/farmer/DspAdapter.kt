@@ -1,6 +1,7 @@
 package com.agrispray.farmer
 
 import android.content.Intent
+import android.location.Location
 import android.net.Uri
 import android.view.LayoutInflater
 import android.view.View
@@ -9,14 +10,48 @@ import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
 import com.google.firebase.firestore.FirebaseFirestore
 
 class DspAdapter(
     private val dsps: MutableList<DspItem>,
-    private val onItemClick: (DspItem) -> Unit
+    private val onItemClick: (DspItem) -> Unit,
+    private val context: android.content.Context
 ) : RecyclerView.Adapter<DspAdapter.ViewHolder>() {
 
     private val db = FirebaseFirestore.getInstance()
+    private val fusedLocationClient = LocationServices.getFusedLocationProviderClient(context)
+    
+    private var farmerLatitude = 0.0
+    private var farmerLongitude = 0.0
+
+    init {
+        // Get farmer's location
+        getFarmerLocation()
+    }
+
+    private fun getFarmerLocation() {
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+                if (context.checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    return
+                }
+            }
+
+            fusedLocationClient.lastLocation
+                .addOnSuccessListener { location: Location? ->
+                    if (location != null) {
+                        farmerLatitude = location.latitude
+                        farmerLongitude = location.longitude
+                        notifyDataSetChanged()
+                    }
+                }
+        } catch (e: Exception) {
+            android.util.Log.e("DspAdapter", "Error getting farmer location: ${e.message}")
+        }
+    }
 
     inner class ViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
@@ -27,6 +62,7 @@ class DspAdapter(
         private val tvJobs: TextView = itemView.findViewById(R.id.tv_jobs)
         private val tvRating: TextView = itemView.findViewById(R.id.tv_rating)
         private val tvRate: TextView = itemView.findViewById(R.id.tv_rate)
+        private val tvDistance: TextView = itemView.findViewById(R.id.tv_operator_distance)
         private val btnBook: Button = itemView.findViewById(R.id.btn_book)
         private val btnCall: Button = itemView.findViewById(R.id.btn_call)
         private val btnMessage: Button = itemView.findViewById(R.id.btn_message)
@@ -39,6 +75,21 @@ class DspAdapter(
             tvRating.text = "⭐ ${dsp.rating}"
             tvRate.text = "₹${dsp.ratePerAcre}/acre"
 
+            // Calculate and display distance
+            if (dsp.latitude != 0.0 && dsp.longitude != 0.0 && 
+                farmerLatitude != 0.0 && farmerLongitude != 0.0) {
+                
+                val distance = calculateDistance(
+                    farmerLatitude, farmerLongitude,
+                    dsp.latitude, dsp.longitude
+                )
+                
+                tvDistance.text = "$distance km away"
+                tvDistance.visibility = View.VISIBLE
+            } else {
+                tvDistance.visibility = View.GONE
+            }
+
             // Book button
             btnBook.setOnClickListener {
                 onItemClick(dsp)
@@ -46,79 +97,70 @@ class DspAdapter(
 
             // Call button
             btnCall.setOnClickListener {
-                callOperator(dsp.id, dsp.name)
+                callOperator(dsp.id)
             }
 
             // Message button
             btnMessage.setOnClickListener {
-                messageOperator(dsp.id, dsp.name)
+                messageOperator(dsp.id)
             }
 
-            // Item click
             itemView.setOnClickListener {
                 onItemClick(dsp)
             }
         }
 
-        private fun callOperator(dspId: String, dspName: String) {
-            // Fetch phone from Firestore
+        private fun calculateDistance(
+            lat1: Double, lon1: Double,
+            lat2: Double, lon2: Double
+        ): String {
+            val results = FloatArray(1)
+            Location.distanceBetween(lat1, lon1, lat2, lon2, results)
+            val distanceInMeters = results[0]
+            val distanceInKm = distanceInMeters / 1000
+
+            return String.format("%.1f", distanceInKm)
+        }
+
+        private fun callOperator(dspId: String) {
             db.collection("dsps")
                 .document(dspId)
                 .get()
                 .addOnSuccessListener { doc ->
                     val phone = doc.getString("phone") ?: ""
-
+                    
                     if (phone.isNotEmpty()) {
                         val intent = Intent(Intent.ACTION_DIAL).apply {
                             data = Uri.parse("tel:$phone")
                         }
-                        itemView.context.startActivity(intent)
+                        context.startActivity(intent)
                     } else {
-                        Toast.makeText(
-                            itemView.context,
-                            "Phone number not available for $dspName",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        Toast.makeText(context,
+                            "Phone not available",
+                            Toast.LENGTH_SHORT).show()
                     }
-                }
-                .addOnFailureListener { e ->
-                    Toast.makeText(
-                        itemView.context,
-                        "Error: ${e.message}",
-                        Toast.LENGTH_SHORT
-                    ).show()
                 }
         }
 
-        private fun messageOperator(dspId: String, dspName: String) {
-            // Fetch phone from Firestore
+        private fun messageOperator(dspId: String) {
             db.collection("dsps")
                 .document(dspId)
                 .get()
                 .addOnSuccessListener { doc ->
                     val phone = doc.getString("phone") ?: ""
-
+                    
                     if (phone.isNotEmpty()) {
                         val intent = Intent(Intent.ACTION_VIEW).apply {
                             data = Uri.parse("sms:$phone")
-                            putExtra("sms_body",
-                                "Hi, I'm interested in your drone spray service. Can you provide more details?")
+                            putExtra("sms_body", 
+                                "Hi, I'm interested in your spray service")
                         }
-                        itemView.context.startActivity(intent)
+                        context.startActivity(intent)
                     } else {
-                        Toast.makeText(
-                            itemView.context,
-                            "Phone number not available for $dspName",
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        Toast.makeText(context,
+                            "Phone not available",
+                            Toast.LENGTH_SHORT).show()
                     }
-                }
-                .addOnFailureListener { e ->
-                    Toast.makeText(
-                        itemView.context,
-                        "Error: ${e.message}",
-                        Toast.LENGTH_SHORT
-                    ).show()
                 }
         }
     }
@@ -144,13 +186,5 @@ class DspAdapter(
         dsps.clear()
         dsps.addAll(newList)
         notifyDataSetChanged()
-    }
-
-    fun removeJob(item: DspItem) {
-        val index = dsps.indexOfFirst { it.id == item.id }
-        if (index != -1) {
-            dsps.removeAt(index)
-            notifyItemRemoved(index)
-        }
     }
 }
