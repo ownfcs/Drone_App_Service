@@ -15,6 +15,7 @@ class TrackingActivity : BaseActivity() {
     private lateinit var db: FirebaseFirestore
     private var bookingId = ""
     private var operatorPhone = ""
+    private var currentBooking: Booking? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,7 +50,8 @@ class TrackingActivity : BaseActivity() {
                 if (doc.exists()) {
                     val booking = doc.toObject(Booking::class.java)
                         ?: return@addOnSuccessListener
-
+                    
+                    currentBooking = booking
                     displayBookingDetails(booking)
                     fetchOperatorDetails(booking.dspId)  // ← NEW
                 }
@@ -191,6 +193,12 @@ class TrackingActivity : BaseActivity() {
     private fun openPayment() {
         val intent = Intent(this, PaymentActivity::class.java)
         intent.putExtra("bookingId", bookingId)
+        currentBooking?.let {
+            intent.putExtra("dspName",  it.dspName)
+            intent.putExtra("estimate", it.estimate)
+            intent.putExtra("crop",     it.cropType)
+            intent.putExtra("acres",    it.acres)
+        }
         startActivity(intent)
     }
 

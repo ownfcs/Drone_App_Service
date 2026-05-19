@@ -1,220 +1,220 @@
 package com.agrispray.farmer
 
 import android.content.Intent
+import android.location.Location
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
 import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.EditText
+import android.widget.ProgressBar
+import android.widget.Spinner
 import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.agrispray.farmer.databinding.ActivityDspListBinding
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.Query
 
 class DspListActivity : BaseActivity() {
 
-    private lateinit var binding: ActivityDspListBinding
     private lateinit var db: FirebaseFirestore
+    private lateinit var fusedLocationClient: FusedLocationProviderClient
 
-    private var farmId   = ""
+    private var farmId = ""
     private var farmName = ""
-    private var acres    = ""
+    private var acres = ""
     private var cropType = ""
 
+    private var farmerLatitude = 0.0
+    private var farmerLongitude = 0.0
+
     private val allDspList = mutableListOf<DspItem>()
+    private val filteredDspList = mutableListOf<DspItem>()
     private var dspAdapter: DspAdapter? = null
+
+    private var currentSearchQuery = ""
+    private var currentDistanceFilter = "All"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityDspListBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        setContentView(R.layout.activity_dsp_list)
 
         db = FirebaseFirestore.getInstance()
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
 
-        binding.btnBack.setOnClickListener { finish() }
-
-        farmId   = intent.getStringExtra("farmId")   ?: ""
+        farmId = intent.getStringExtra("farmId") ?: ""
         farmName = intent.getStringExtra("farmName") ?: ""
-        acres    = intent.getStringExtra("acres")    ?: ""
+        acres = intent.getStringExtra("acres") ?: ""
         cropType = intent.getStringExtra("cropType") ?: ""
 
+        findViewById<View>(R.id.btn_back)?.setOnClickListener { finish() }
+
+        setupDistanceFilter()
         setupSearch()
-        setupSampleDsps()
-        setupDspRealtimeListener()
+        setupAdapter()
+
+        // Get location first, then load DSPs
+        getFarmerLocationAndLoadDsps()
+    }
+
+    private fun getFarmerLocationAndLoadDsps() {
+        try {
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+                if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
+                    != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                    loadDspsFromFirestore()
+                    return
+                }
+            }
+
+            fusedLocationClient.lastLocation
+                .addOnSuccessListener { location: Location? ->
+                    if (location != null) {
+                        farmerLatitude = location.latitude
+                        farmerLongitude = location.longitude
+                    }
+                    loadDspsFromFirestore()
+                }
+                .addOnFailureListener {
+                    loadDspsFromFirestore()
+                }
+        } catch (e: Exception) {
+            loadDspsFromFirestore()
+        }
+    }
+
+    private fun setupDistanceFilter() {
+        val options = arrayOf(">  All", "< 5 km", "< 10 km", "< 15 km", "< 20 km", "< 100 km")
+        val spinner = findViewById<Spinner>(R.id.spinner_distance_filter)
+        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, options)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinner.adapter = adapter
+
+        spinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>, view: View?, position: Int, id: Long) {
+                currentDistanceFilter = options[position]
+                applyFilters()
+            }
+            override fun onNothingSelected(parent: AdapterView<*>) {}
+        }
     }
 
     private fun setupSearch() {
-        binding.etSearch.addTextChangedListener(object : TextWatcher {
-            override fun afterTextChanged(s: Editable?) {}
-            override fun beforeTextChanged(
-                s: CharSequence?, start: Int, count: Int, after: Int
-            ) {}
-            override fun onTextChanged(
-                s: CharSequence?, start: Int, before: Int, count: Int
-            ) {
-                filterDsps(s.toString())
+        findViewById<EditText>(R.id.et_search)?.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                currentSearchQuery = s.toString()
+                applyFilters()
             }
+            override fun afterTextChanged(s: Editable?) {}
         })
     }
 
     private fun setupAdapter() {
-        if (dspAdapter != null) return
-
-        android.util.Log.d("DSP_ADAPTER",
-            "Creating adapter with allDspList (${allDspList.size} items)")
-
-        // ← Create a COPY for the adapter, not the original
-        val adapterList = allDspList.toMutableList()
-
-        dspAdapter = DspAdapter(adapterList, { dsp ->
-            android.util.Log.d("DSP_CLICK", "Selected DSP: ${dsp.name}")
-
+        dspAdapter = DspAdapter(filteredDspList, { dsp ->
             val intent = Intent(this, BookingActivity::class.java)
-            intent.putExtra("dspId",    dsp.id)
-            intent.putExtra("dspName",  dsp.name)
-            intent.putExtra("rate",     dsp.ratePerAcre)
-            intent.putExtra("farmId",   farmId)
+            intent.putExtra("dspId", dsp.id)
+            intent.putExtra("dspName", dsp.name)
+            intent.putExtra("rate", dsp.ratePerAcre)
+            intent.putExtra("farmId", farmId)
             intent.putExtra("farmName", farmName)
-            intent.putExtra("acres",    acres)
+            intent.putExtra("acres", acres)
             intent.putExtra("cropType", cropType)
             startActivity(intent)
         }, this)
 
-        binding.rvDsps.layoutManager = LinearLayoutManager(this)
-        binding.rvDsps.adapter = dspAdapter
-
-        android.util.Log.d("DSP_ADAPTER", "Adapter set to RecyclerView")
+        val rv = findViewById<RecyclerView>(R.id.rv_dsps)
+        rv?.layoutManager = LinearLayoutManager(this)
+        rv?.adapter = dspAdapter
     }
 
-    private fun filterDsps(query: String) {
-        android.util.Log.d("DSP_FILTER",
-            "filterDsps: query='$query', allDspList.size=${allDspList.size}")
+    private fun applyFilters() {
+        val searchLower = currentSearchQuery.toLowerCase()
+        val distanceLimit = when (currentDistanceFilter) {
+            "< 5 km" -> 5.0
+            "< 10 km" -> 10.0
+            "< 15 km" -> 15.0
+            "< 20 km" -> 20.0
+            "< 100 km" -> 100.0
+            else -> Double.MAX_VALUE
+        }
 
-        if (query.isEmpty()) {
-            // Show all
-            if (allDspList.isEmpty()) {
-                binding.tvNoDsps.visibility = View.VISIBLE
-                binding.rvDsps.visibility   = View.GONE
-            } else {
-                binding.tvNoDsps.visibility = View.GONE
-                binding.rvDsps.visibility   = View.VISIBLE
-                dspAdapter?.setDsps(allDspList)
-            }
+        val resultList = allDspList.filter { dsp ->
+            // Match Search
+            val matchesSearch = dsp.name.toLowerCase().contains(searchLower) ||
+                    dsp.ownerName.toLowerCase().contains(searchLower) ||
+                    dsp.droneModel.toLowerCase().contains(searchLower)
+
+            // Match Distance
+            val dspDist = dsp.distance.split(" ")[0].toDoubleOrNull() ?: Double.MAX_VALUE
+            val matchesDistance = dspDist <= distanceLimit || currentDistanceFilter == "All"
+
+            matchesSearch && matchesDistance
+        }
+
+        filteredDspList.clear()
+        filteredDspList.addAll(resultList)
+        dspAdapter?.notifyDataSetChanged()
+
+        updateVisibility()
+    }
+
+    private fun updateVisibility() {
+        val rv = findViewById<RecyclerView>(R.id.rv_dsps)
+        val emptyState = findViewById<View>(R.id.tv_no_dsps)
+        
+        if (filteredDspList.isEmpty()) {
+            rv?.visibility = View.GONE
+            emptyState?.visibility = View.VISIBLE
         } else {
-            // Filter results
-            val filtered = mutableListOf<DspItem>()
-            val lowerQuery = query.toLowerCase()
-
-            for (dsp in allDspList) {
-                if (dsp.name.toLowerCase().contains(lowerQuery) ||
-                    dsp.ownerName.toLowerCase().contains(lowerQuery) ||
-                    dsp.droneModel.toLowerCase().contains(lowerQuery)) {
-                    filtered.add(dsp)
-                }
-            }
-
-            android.util.Log.d("DSP_FILTER",
-                "Filtered: ${filtered.size} items")
-
-            if (filtered.isEmpty()) {
-                binding.tvNoDsps.visibility = View.VISIBLE
-                binding.rvDsps.visibility   = View.GONE
-            } else {
-                binding.tvNoDsps.visibility = View.GONE
-                binding.rvDsps.visibility   = View.VISIBLE
-                dspAdapter?.setDsps(filtered)
-            }
+            rv?.visibility = View.VISIBLE
+            emptyState?.visibility = View.GONE
         }
     }
 
-    private fun setupSampleDsps() {
-        val realToken = "ds5QZO9WQselmyGTyZ5G8A:APA91bEs-Y6fGa26v87KeLNH_57eR_4rlS3-3L6ixDjm0tcbm4bL2RtOx8ZbM5_q8fokKUw4aFFOZieaOEAGqh_8gvPTpD_jftWXuV9p00J_6"
-
-        val dsps = listOf(
-            mapOf(
-                "dspName" to "Raju Drone Services",
-                "ownerName" to "Raju Kumar",
-                "rating" to 4.8,
-                "jobsCompleted" to 120,
-                "droneModel" to "DJI Agras T30",
-                "ratePerAcre" to 400.0,
-                "fcmToken" to realToken
-            ),
-            mapOf(
-                "dspName" to "Telangana AgroFlyers",
-                "ownerName" to "Suresh Reddy",
-                "rating" to 4.5,
-                "jobsCompleted" to 85,
-                "droneModel" to "DJI Agras T10",
-                "ratePerAcre" to 350.0,
-                "fcmToken" to realToken
-            ),
-            mapOf(
-                "dspName" to "Green Field Drones",
-                "ownerName" to "Venkat Rao",
-                "rating" to 4.2,
-                "jobsCompleted" to 60,
-                "droneModel" to "Assembled 10L",
-                "ratePerAcre" to 300.0,
-                "fcmToken" to realToken
-            ),
-            mapOf(
-                "dspName" to "AgroWings Hyderabad",
-                "ownerName" to "Ramesh Naik",
-                "rating" to 4.0,
-                "jobsCompleted" to 45,
-                "droneModel" to "Assembled 16L",
-                "ratePerAcre" to 320.0,
-                "fcmToken" to realToken
-            )
-        )
-
-        for ((index, dspData) in dsps.withIndex()) {
-            db.collection("dsps")
-                .document("dsp_$index")
-                .set(dspData, com.google.firebase.firestore.SetOptions.merge())
-        }
-    }
-
-    private fun setupDspRealtimeListener() {
-        android.util.Log.d("DSP_REALTIME", "setupDspRealtimeListener started")
-
-        binding.progressDsps.visibility = View.VISIBLE
-
-        db.collection("dsps")
-            .orderBy("rating", Query.Direction.DESCENDING)
-            .addSnapshotListener { documents, error ->
-                binding.progressDsps.visibility = View.GONE
-
-                if (error != null) {
-                    android.util.Log.e("DSP_REALTIME", "Error: ${error.message}")
-                    return@addSnapshotListener
+    private fun loadDspsFromFirestore() {
+        findViewById<ProgressBar>(R.id.progress_dsps)?.visibility = View.VISIBLE
+        
+        db.collection("dsps").get().addOnSuccessListener { docs ->
+            findViewById<ProgressBar>(R.id.progress_dsps)?.visibility = View.GONE
+            allDspList.clear()
+            
+            for (doc in docs) {
+                val lat = doc.getDouble("operatorLatitude") ?: 0.0
+                val lng = doc.getDouble("operatorLongitude") ?: 0.0
+                
+                val distStr = if (farmerLatitude != 0.0 && lat != 0.0) {
+                    val results = FloatArray(1)
+                    Location.distanceBetween(farmerLatitude, farmerLongitude, lat, lng, results)
+                    "%.1f km away".format(results[0] / 1000)
+                } else {
+                    "N/A"
                 }
 
-                if (documents != null) {
-                    allDspList.clear()
-
-                    for (doc in documents) {
-                        val dsp = DspItem(
-                            id = doc.id,
-                            name = doc.getString("dspName") ?: "",
-                            ownerName = doc.getString("ownerName") ?: "",
-                            rating = (doc.getDouble("rating") ?: 0.0).toFloat(),
-                            jobsCompleted = doc.getLong("jobsCompleted")?.toInt() ?: 0,
-                            droneModel = doc.getString("droneModel") ?: "",
-                            ratePerAcre = doc.getDouble("ratePerAcre") ?: 0.0,
-                            latitude = doc.getDouble("operatorLatitude") ?: 0.0,
-                            longitude = doc.getDouble("operatorLongitude") ?: 0.0
-                        )
-                        allDspList.add(dsp)
-                    }
-
-                    setupAdapter()
-                    filterDsps(binding.etSearch.text.toString())
-
-                    android.util.Log.d("DSP_REALTIME",
-                        "DSP list updated from Firestore: ${allDspList.size} operators")
-                }
+                allDspList.add(DspItem(
+                    id = doc.id,
+                    name = doc.getString("dspName") ?: "Unknown",
+                    ownerName = doc.getString("ownerName") ?: "",
+                    rating = (doc.getDouble("rating") ?: 0.0).toFloat(),
+                    jobsCompleted = doc.getLong("jobsCompleted")?.toInt() ?: 0,
+                    droneModel = doc.getString("droneModel") ?: "",
+                    ratePerAcre = doc.getDouble("ratePerAcre") ?: 0.0,
+                    latitude = lat,
+                    longitude = lng,
+                    distance = distStr
+                ))
             }
+            
+            // Sort by distance
+            allDspList.sortBy { it.distance.split(" ")[0].toDoubleOrNull() ?: Double.MAX_VALUE }
+            
+            applyFilters()
+        }.addOnFailureListener {
+            findViewById<ProgressBar>(R.id.progress_dsps)?.visibility = View.GONE
+            Toast.makeText(this, "Failed to load operators", Toast.LENGTH_SHORT).show()
+        }
     }
 }

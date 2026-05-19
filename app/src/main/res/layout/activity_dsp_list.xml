@@ -10,7 +10,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="#0D1B2A"
+        android:background="@color/superbee_black_light"
         android:padding="16dp"
         android:orientation="vertical">
 
@@ -18,7 +18,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:layout_marginBottom="8dp">
 
             <Button
                 android:id="@+id/btn_back"
@@ -40,19 +41,46 @@
 
         </LinearLayout>
 
-        <!-- Search bar -->
+        <!-- Filter Row (Before Search) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:layout_marginBottom="12dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="📍 Filter by Distance:"
+                android:textColor="@android:color/white"
+                android:textSize="13sp"
+                android:layout_marginEnd="8dp"/>
+
+            <!-- Distance Spinner/Dropdown -->
+            <Spinner
+                android:id="@+id/spinner_distance_filter"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_spinner"
+                android:padding="8dp"/>
+
+        </LinearLayout>
+
+        <!-- Search Bar -->
         <EditText
             android:id="@+id/et_search"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginTop="12dp"
             android:hint="🔍 Search by name..."
             android:inputType="text"
-            android:textSize="14sp"
+            android:background="@drawable/bg_search_bar"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
+            android:textColorHint="#9E9E9E"
             android:textColor="#0D1B2A"
-            android:background="@drawable/bg_search_bar"/>
+            android:textSize="14sp"/>
 
     </LinearLayout>
 

@@ -50,7 +50,28 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
         // Preload Razorpay SDK
         Checkout.preload(applicationContext)
 
-        loadFarmerAndSetupUI()
+        if (amount <= 0 && bookingId.isNotEmpty()) {
+            loadBookingAndSetupUI()
+        } else {
+            loadFarmerAndSetupUI()
+        }
+    }
+
+    private fun loadBookingAndSetupUI() {
+        binding.progressPayment.visibility = View.VISIBLE
+        db.collection("bookings").document(bookingId).get()
+            .addOnSuccessListener { doc ->
+                if (doc.exists()) {
+                    dspName  = doc.getString("dspName")   ?: ""
+                    amount   = doc.getDouble("estimate")  ?: 0.0
+                    cropType = doc.getString("cropType")  ?: ""
+                    acres    = doc.getString("acres")     ?: ""
+                }
+                loadFarmerAndSetupUI()
+            }
+            .addOnFailureListener {
+                loadFarmerAndSetupUI()
+            }
     }
 
     private fun loadFarmerAndSetupUI() {
@@ -75,6 +96,8 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
     }
 
     private fun setupUI() {
+        binding.progressPayment.visibility = View.GONE
+
         binding.tvDspName.text   = "Paying to: $dspName"
         binding.tvAmount.text    = "₹${"%.0f".format(amount)}"
         binding.tvCropAcres.text =
@@ -145,6 +168,11 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
             val theme = JSONObject()
             theme.put("color", "#FFC107")
             options.put("theme", theme)
+
+            // Suggest/Force the selected method
+            if (method == "upi" || method == "card" || method == "wallet") {
+                options.put("method", method)
+            }
 
             checkout.open(this, options)
 
