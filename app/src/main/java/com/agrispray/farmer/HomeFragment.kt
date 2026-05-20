@@ -186,17 +186,21 @@ class HomeFragment : Fragment() {
             .addOnSuccessListener { documents ->
                 val newList = mutableListOf<Booking>()
                 for (doc in documents) {
-                    val booking = doc.toObject(Booking::class.java)
-                    newList.add(booking)
+                    try {
+                        val booking = Booking.fromSnapshot(doc)
+                        newList.add(booking)
+                    } catch (e: Exception) {
+                        android.util.Log.e("HOME_FRAGMENT", "Error parsing booking: ${e.message}")
+                    }
                 }
 
                 bookingAdapter.setBookings(newList)
 
                 if (newList.isEmpty()) {
-                    binding.tvNoBookings.visibility   = View.VISIBLE
+                    binding.tvNoBookings.visibility = View.VISIBLE
                     binding.rvRecentBookings.visibility = View.GONE
                 } else {
-                    binding.tvNoBookings.visibility   = View.GONE
+                    binding.tvNoBookings.visibility = View.GONE
                     binding.rvRecentBookings.visibility = View.VISIBLE
                 }
             }

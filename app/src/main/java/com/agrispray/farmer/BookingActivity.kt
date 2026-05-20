@@ -1,343 +1,432 @@
 package com.agrispray.farmer
 
 import android.content.Intent
+import android.location.Location
 import android.os.Bundle
-import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.EditText
+import android.widget.Spinner
+import android.widget.TextView
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
-import com.agrispray.farmer.databinding.ActivityBookingBinding
+import android.widget.ArrayAdapter
+import android.view.View
+import com.google.android.gms.location.FusedLocationProviderClient
+import com.google.android.gms.location.LocationServices
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.functions.FirebaseFunctions
-import android.view.View
-import com.agrispray.farmer.FcmHelper
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
 class BookingActivity : BaseActivity() {
 
-    private lateinit var binding: ActivityBookingBinding
     private lateinit var db: FirebaseFirestore
     private lateinit var auth: FirebaseAuth
+    private lateinit var fusedLocationClient: FusedLocationProviderClient
 
-    private var selectedDspId = ""
-    private var selectedDspName = ""
+    private var dspId = ""
+    private var dspName = ""
     private var ratePerAcre = 0.0
+    private var farmId = ""
+    private var prefilledAcres = ""
+    private var prefilledCrop = ""
+    private var farmerName = ""
 
-    // Farm details passed from My Farms
-    private var prefillFarmId = ""
-    private var prefillFarmName = ""
-    private var prefillAcres = ""
-    private var prefillCrop = ""
-    private var prefillVillage = ""
+    // Location variables
+    private var selectedAddress: String = ""  // From profile
+    private var liveLatitude = 0.0
+    private var liveLongitude = 0.0
+    private var mapLatitude = 0.0
+    private var mapLongitude = 0.0
+
+    private var liveLocationCaptured = false
+    private var mapLocationCaptured = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        binding = ActivityBookingBinding.inflate(layoutInflater)
-        setContentView(binding.root)
+        setContentView(R.layout.activity_booking)
 
         db = FirebaseFirestore.getInstance()
         auth = FirebaseAuth.getInstance()
+        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
 
-        // DSP info
-        selectedDspId = intent.getStringExtra("dspId") ?: ""
-        selectedDspName = intent.getStringExtra("dspName") ?: ""
+        dspId = intent.getStringExtra("dspId") ?: ""
+        dspName = intent.getStringExtra("dspName") ?: ""
         ratePerAcre = intent.getDoubleExtra("rate", 0.0)
+        farmId = intent.getStringExtra("farmId") ?: ""
+        prefilledAcres = intent.getStringExtra("acres") ?: ""
+        prefilledCrop = intent.getStringExtra("cropType") ?: ""
 
-        // Pre-fill farm info (if coming from My Farms)
-        prefillFarmId = intent.getStringExtra("farmId") ?: ""
-        prefillFarmName = intent.getStringExtra("farmName") ?: ""
-        prefillAcres = intent.getStringExtra("acres") ?: ""
-        prefillCrop = intent.getStringExtra("cropType") ?: ""
-        prefillVillage = intent.getStringExtra("village") ?: ""
-
-        binding.tvDspName.text = "Operator: $selectedDspName"
-        binding.tvRateInfo.text = "Rate: ₹$ratePerAcre per acre"
-
-        binding.btnBack.setOnClickListener { finish() }
-
+        setupUI()
         setupCropSpinner()
-        setupTimeSlots()
-        prefillForm()
-        setupCalculation()
+        setupTimeSpinner()
+        setupClickListeners()
+        prefillData()
+    }
 
-        binding.btnConfirmBooking.setOnClickListener {
-            createBooking()
+    override fun onResume() {
+        super.onResume()
+        loadFarmerAddressDetails()
+    }
+
+    private fun setupUI() {
+        findViewById<TextView>(R.id.tv_operator_name)?.text = "Operator: $dspName"
+        findViewById<TextView>(R.id.tv_operator_rate)?.text = "Rate: ₹$ratePerAcre per acre"
+
+        findViewById<View>(R.id.btn_back)?.setOnClickListener { finish() }
+    }
+
+    private fun prefillData() {
+        if (prefilledAcres.isNotEmpty()) {
+            findViewById<EditText>(R.id.et_acres)?.setText(prefilledAcres)
+            calculateEstimatedCost()
         }
+
+        if (prefilledCrop.isNotEmpty()) {
+            val spinner = findViewById<Spinner>(R.id.spinner_crop)
+            val adapter = spinner?.adapter as? ArrayAdapter<String>
+            if (adapter != null) {
+                val position = (0 until adapter.count).firstOrNull { 
+                    adapter.getItem(it).toString().equals(prefilledCrop, ignoreCase = true) 
+                } ?: -1
+                if (position != -1) {
+                    spinner.setSelection(position)
+                }
+            }
+        }
+    }
+
+    private fun loadFarmerAddressDetails() {
+        val farmerId = auth.currentUser?.uid ?: return
+
+        db.collection("users")
+            .document(farmerId)
+            .get()
+            .addOnSuccessListener { doc ->
+                if (doc.exists()) {
+                    val name = doc.getString("name") ?: "Farmer"
+                    farmerName = name
+                    val state = doc.getString("state") ?: "N/A"
+                    val district = doc.getString("district") ?: "N/A"
+                    val mandal = doc.getString("mandal") ?: "N/A"
+                    val village = doc.getString("village") ?: "N/A"
+
+                    // Store selected address
+                    selectedAddress = "$name, $village, $mandal, $district, $state"
+
+                    // Display address
+                    findViewById<TextView>(R.id.tv_farmer_name_addr)?.text = "Name: $name"
+                    findViewById<TextView>(R.id.tv_state_addr)?.text = "State: $state"
+                    findViewById<TextView>(R.id.tv_district_addr)?.text = "District: $district"
+                    findViewById<TextView>(R.id.tv_mandal_addr)?.text = "Mandal: $mandal"
+                    findViewById<TextView>(R.id.tv_village_addr)?.text = "Village: $village"
+
+                    android.util.Log.d("BOOKING_ADDRESS", 
+                        "Address loaded: $selectedAddress")
+                }
+            }
+    }
+
+    private fun setupClickListeners() {
+        findViewById<Button>(R.id.btn_edit_address)?.setOnClickListener {
+            openProfileToEditAddress()
+        }
+
+        findViewById<Button>(R.id.btn_get_live_location)?.setOnClickListener {
+            captureCurrentLocation()
+        }
+
+        findViewById<Button>(R.id.btn_pick_on_map)?.setOnClickListener {
+            openMapPicker()
+        }
+
+        findViewById<EditText>(R.id.et_acres)?.addTextChangedListener(
+            object : android.text.TextWatcher {
+                override fun afterTextChanged(s: android.text.Editable?) {
+                    calculateEstimatedCost()
+                }
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            }
+        )
+
+        findViewById<Button>(R.id.btn_confirm_booking)?.setOnClickListener {
+            submitBooking()
+        }
+    }
+
+    private fun captureCurrentLocation() {
+        android.util.Log.d("LIVE_LOCATION", "Capturing current location...")
+
+        if (mapLocationCaptured) {
+            Toast.makeText(this,
+                "Map location already selected. Cannot use live location.",
+                Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        // Check permissions
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
+            if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(
+                    arrayOf(android.Manifest.permission.ACCESS_FINE_LOCATION),
+                    LOCATION_PERMISSION_CODE
+                )
+                return
+            }
+        }
+
+        fusedLocationClient.lastLocation
+            .addOnSuccessListener { location: Location? ->
+                if (location != null) {
+                    liveLatitude = location.latitude
+                    liveLongitude = location.longitude
+                    liveLocationCaptured = true
+
+                    val locationText = String.format("%.4f, %.4f", liveLatitude, liveLongitude)
+                    findViewById<TextView>(R.id.tv_live_location_status)?.text = 
+                        "✅ Captured: $locationText"
+                    findViewById<TextView>(R.id.tv_live_location_status)?.setTextColor(
+                        android.graphics.Color.GREEN)
+
+                    // Disable map picker
+                    findViewById<Button>(R.id.btn_pick_on_map)?.isEnabled = false
+                    findViewById<Button>(R.id.btn_pick_on_map)?.alpha = 0.5f
+
+                    Toast.makeText(this,
+                        "✅ Location captured!",
+                        Toast.LENGTH_SHORT).show()
+
+                    android.util.Log.d("LIVE_LOCATION",
+                        "Captured: $liveLatitude, $liveLongitude")
+                } else {
+                    Toast.makeText(this,
+                        "Unable to get location. Enable location services.",
+                        Toast.LENGTH_SHORT).show()
+                }
+            }
+            .addOnFailureListener { e ->
+                Toast.makeText(this,
+                    "Error: ${e.message}",
+                    Toast.LENGTH_SHORT).show()
+            }
+    }
+
+    private fun openMapPicker() {
+        if (liveLocationCaptured) {
+            Toast.makeText(this,
+                "Live location already captured. Cannot pick on map.",
+                Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        // TODO: Open map picker activity
+        Toast.makeText(this,
+            "Map picker will open here",
+            Toast.LENGTH_SHORT).show()
+
+        android.util.Log.d("MAP_PICKER", "Map picker clicked")
+
+        // Temporary: Use live location as map location for testing
+        // In production, integrate Google Maps activity
+    }
+
+    private fun openProfileToEditAddress() {
+        Toast.makeText(this,
+            "Go to Profile to update address details",
+            Toast.LENGTH_SHORT).show()
+
+        val intent = Intent(this, ProfileActivity::class.java)
+        startActivity(intent)
+    }
+
+    private fun fetchDspTokenAndNotify(
+        dspId: String,
+        farmerName: String,
+        crop: String,
+        acres: String,
+        bookingId: String
+    ) {
+        android.util.Log.d("NOTIFICATION_DSP", "Fetching token for DSP: $dspId")
+        db.collection("dsps").document(dspId).get()
+            .addOnSuccessListener { doc ->
+                if (doc.exists()) {
+                    val token = doc.getString("fcmToken")
+                    android.util.Log.d("NOTIFICATION_DSP", "DSP Token found: ${token?.take(10)}...")
+                    if (!token.isNullOrEmpty()) {
+                        NotificationHelper.sendNewBookingNotification(
+                            token, farmerName, crop, acres, bookingId
+                        )
+                    } else {
+                        android.util.Log.w("NOTIFICATION_DSP", "DSP Token is empty!")
+                    }
+                } else {
+                    android.util.Log.e("NOTIFICATION_DSP", "DSP document NOT FOUND in 'dsps' collection!")
+                }
+            }
+            .addOnFailureListener { e ->
+                android.util.Log.e("NOTIFICATION_DSP", "Error fetching DSP: ${e.message}")
+            }
     }
 
     private fun setupCropSpinner() {
-        val crops = listOf(
-            getString(R.string.crop_select),
-            getString(R.string.crop_rice),
-            getString(R.string.crop_cotton),
-            getString(R.string.crop_wheat),
-            getString(R.string.crop_sugarcane),
-            getString(R.string.crop_maize),
-            getString(R.string.crop_soybean),
-            getString(R.string.crop_groundnut),
-            getString(R.string.crop_chilli),
-            getString(R.string.crop_onion),
-            getString(R.string.crop_other)
+        val crops = arrayOf(
+            "Select Crop",
+            "Rice",
+            "Wheat",
+            "Corn",
+            "Cotton",
+            "Sugarcane",
+            "Pulses",
+            "Vegetables"
         )
-        binding.spinnerCrop.adapter = ArrayAdapter(
-            this, android.R.layout.simple_spinner_item, crops
-        ).also {
-            it.setDropDownViewResource(
-                android.R.layout.simple_spinner_dropdown_item
-            )
-        }
+
+        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, crops)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        findViewById<Spinner>(R.id.spinner_crop)?.adapter = adapter
     }
 
-    private fun setupTimeSlots() {
-        val slots = listOf(
+    private fun setupTimeSpinner() {
+        val timeSlots = arrayOf(
             "Select Time Slot",
-            "6:00 AM – 8:00 AM",
-            "8:00 AM – 10:00 AM",
-            "10:00 AM – 12:00 PM",
-            "4:00 PM – 6:00 PM"
+            "6:00 AM - 8:00 AM",
+            "8:00 AM - 10:00 AM",
+            "10:00 AM - 12:00 PM",
+            "2:00 PM - 4:00 PM",
+            "4:00 PM - 6:00 PM"
         )
-        binding.spinnerTimeSlot.adapter = ArrayAdapter(
-            this, android.R.layout.simple_spinner_item, slots
-        ).also {
-            it.setDropDownViewResource(
-                android.R.layout.simple_spinner_dropdown_item
-            )
-        }
+
+        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, timeSlots)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        findViewById<Spinner>(R.id.spinner_time)?.adapter = adapter
     }
 
-    private fun prefillForm() {
-        if (prefillAcres.isNotEmpty()) {
-            // Pre-fill acres
-            binding.etAcres.setText(prefillAcres)
-            // Lock acres field
-            binding.etAcres.isEnabled = false
-            binding.etAcres.alpha = 0.7f
-            updateEstimate(prefillAcres)
-        }
-
-        // Pre-select crop and lock it
-        // Pre-select crop and lock it
-        if (prefillCrop.isNotEmpty()) {
-            val adapter = binding.spinnerCrop.adapter
-                    as? ArrayAdapter<String>
-
-            var index = -1
-
-            // Try exact match first
-            for (i in 0 until (adapter?.count ?: 0)) {
-                if (adapter?.getItem(i) == prefillCrop) {
-                    index = i
-                    break
-                }
-            }
-
-            // If not found try English crop names
-            if (index == -1) {
-                val englishCrops = listOf(
-                    "Select Crop", "Rice", "Cotton", "Wheat",
-                    "Sugarcane", "Maize", "Soybean",
-                    "Groundnut", "Chilli", "Onion", "Other"
-                )
-                val englishIndex = englishCrops.indexOf(prefillCrop)
-                if (englishIndex >= 0) index = englishIndex
-            }
-
-            if (index > 0) {
-                binding.spinnerCrop.setSelection(index)
-                binding.spinnerCrop.isEnabled = false
-                binding.spinnerCrop.alpha = 0.7f
-            }
-        }
-    }
-
-    private fun setupCalculation() {
-        binding.etAcres.addTextChangedListener(object : android.text.TextWatcher {
-            override fun afterTextChanged(s: android.text.Editable?) {
-                updateEstimate(s.toString())
-            }
-
-            override fun beforeTextChanged(
-                s: CharSequence?,
-                start: Int,
-                count: Int,
-                after: Int
-            ) {
-            }
-
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-        })
-    }
-
-    private fun updateEstimate(acresStr: String) {
+    private fun calculateEstimatedCost() {
+        val acresStr = findViewById<EditText>(R.id.et_acres)?.text.toString()
         val acres = acresStr.toDoubleOrNull() ?: 0.0
-        val estimate = acres * ratePerAcre
-        binding.tvEstimate.text =
-            "Estimated Cost: ₹${"%.0f".format(estimate)}"
+        val cost = acres * ratePerAcre
+
+        findViewById<TextView>(R.id.tv_estimated_cost)?.text = 
+            String.format("₹%.0f", cost)
     }
 
-    private fun createBooking() {
-        val acres = binding.etAcres.text.toString().trim()
-        val chemical = binding.etChemical.text.toString().trim()
-        val date = binding.etDate.text.toString().trim()
-        val crop = binding.spinnerCrop.selectedItem.toString()
-        val timeSlot = binding.spinnerTimeSlot.selectedItem.toString()
+    private fun submitBooking() {
+        // Validation
+        val acres = findViewById<EditText>(R.id.et_acres)?.text.toString().trim()
+        val crop = findViewById<Spinner>(R.id.spinner_crop)?.selectedItem.toString()
+        val chemical = findViewById<EditText>(R.id.et_chemical)?.text.toString().trim()
+        val date = findViewById<EditText>(R.id.et_date)?.text.toString().trim()
+        val time = findViewById<Spinner>(R.id.spinner_time)?.selectedItem.toString()
 
-        if (acres.isEmpty()) {
-            binding.etAcres.error = "Enter acres"; return
-        }
-        if (chemical.isEmpty()) {
-            binding.etChemical.error = "Enter chemical"; return
-        }
-        if (date.isEmpty()) {
-            binding.etDate.error = "Enter date"; return
-        }
-        if (crop == getString(R.string.crop_select)) {
-            Toast.makeText(
-                this,
-                "Please select a crop", Toast.LENGTH_SHORT
-            ).show()
-            return
-        }
-        if (timeSlot == "Select Time Slot") {
-            Toast.makeText(
-                this,
-                "Please select a time slot", Toast.LENGTH_SHORT
-            ).show()
+        if (acres.isEmpty() || crop == "Select Crop" || chemical.isEmpty() || 
+            date.isEmpty() || time == "Select Time Slot") {
+            Toast.makeText(this,
+                "Please fill all required fields",
+                Toast.LENGTH_SHORT).show()
             return
         }
 
-        val uid = auth.currentUser?.uid ?: return
-        val phone = auth.currentUser?.phoneNumber ?: ""
-        val estimate = (acres.toDoubleOrNull() ?: 0.0) * ratePerAcre
+        if (!liveLocationCaptured && !mapLocationCaptured) {
+            Toast.makeText(this,
+                "Please capture location (Live or Map)",
+                Toast.LENGTH_SHORT).show()
+            return
+        }
 
-        binding.btnConfirmBooking.isEnabled = false
-        binding.btnConfirmBooking.text = "Saving..."
+        val farmerId = auth.currentUser?.uid ?: return
+        val bookingId = db.collection("bookings").document().id
 
-        // Get full farmer profile
-        db.collection("users").document(uid).get()
-            .addOnSuccessListener { userDoc ->
-                val farmerName = userDoc.getString("name") ?: ""
-                val village = userDoc.getString("village") ?: prefillVillage
-                val mandal = userDoc.getString("mandal") ?: ""
-                val district = userDoc.getString("district") ?: ""
-                val state = userDoc.getString("state") ?: ""
-                val lat = userDoc.getDouble("latitude") ?: 0.0
-                val lng = userDoc.getDouble("longitude") ?: 0.0
+        val finalLat = if (liveLocationCaptured) liveLatitude else mapLatitude
+        val finalLng = if (liveLocationCaptured) liveLongitude else mapLongitude
+        val locationType = if (liveLocationCaptured) "LIVE" else "MAP"
 
-                val bookingRef = db.collection("bookings").document()
+        val bookingData = hashMapOf(
+            "bookingId" to bookingId,
+            "farmerId" to farmerId,
+            "farmerName" to farmerName,
+            "dspId" to dspId,
+            "dspName" to dspName,
+            "farmId" to farmId,
+            "cropType" to crop,
+            "acres" to acres.toDouble(),
+            "estimate" to (acres.toDouble() * ratePerAcre),
+            "date" to date,
+            "timeSlot" to time,
+            "chemical" to chemical,
+            "farmerPhone" to (auth.currentUser?.phoneNumber ?: ""),
+            "status" to "REQUESTED",
+            "paymentStatus" to "PENDING",
+            "paymentMethod" to "",
+            // Location fields
+            "farmerAddress" to selectedAddress,
+            "farmLatitude" to finalLat,
+            "farmLongitude" to finalLng,
+            "locationType" to locationType,
+            // Timestamps
+            "createdAt" to System.currentTimeMillis()
+        )
 
-                val booking = Booking(
-                    bookingId = bookingRef.id,
-                    farmerId = uid, // Farmer's Firebase Auth UID
-                    farmId = prefillFarmId,
-                    dspId = selectedDspId,
-                    dspName = selectedDspName,
-                    farmerName = farmerName,
-                    farmerPhone = phone,
-                    farmName = prefillFarmName,
-                    village = village,
-                    mandal = mandal,
-                    district = district,
-                    state = state,
-                    cropType = crop,
-                    acres = acres,
-                    chemical = chemical,
-                    date = date,
-                    timeSlot = timeSlot,
-                    estimate = estimate,
-                    latitude = lat,
-                    longitude = lng,
-                    status = "REQUESTED",
-                    createdAt = System.currentTimeMillis()
-                )
+        findViewById<Button>(R.id.btn_confirm_booking)?.text = "Booking..."
+        findViewById<Button>(R.id.btn_confirm_booking)?.isEnabled = false
 
-                bookingRef.set(booking)
-                    .addOnSuccessListener {
-                        binding.btnConfirmBooking.isEnabled = true
-                        binding.btnConfirmBooking.text = "Confirm Booking"
+        db.collection("bookings").document(bookingId)
+            .set(bookingData)
+            .addOnSuccessListener {
+                Toast.makeText(this,
+                    "Booking Sent!",
+                    Toast.LENGTH_SHORT).show()
 
-                        android.util.Log.d("BOOKING",
-                            "Booking created with dspId: $selectedDspId")
+                android.util.Log.d("BOOKING_SUBMIT",
+                    "Booking created: $bookingId")
 
-                        // Notify DSP about new booking
-                        notifyDspAboutNewBooking(
-                            dspId      = selectedDspId,
-                            farmerName = farmerName,
-                            bookingId  = bookingRef.id,
-                            crop       = crop
-                        )
+                // Notify DSP
+                fetchDspTokenAndNotify(dspId, farmerName, crop, acres, bookingId)
 
-                        val intent = Intent(this, BookingConfirmActivity::class.java)
-                        intent.putExtra("bookingId", bookingRef.id)
-                        intent.putExtra("dspName", selectedDspName)
-                        intent.putExtra("crop", crop)
-                        intent.putExtra("acres", acres)
-                        intent.putExtra("chemical", chemical)
-                        intent.putExtra("date", date)
-                        intent.putExtra("timeSlot", timeSlot)
-                        intent.putExtra("estimate", estimate)
-                        startActivity(intent)
-                        finish()
-                    }
-                    .addOnFailureListener { e ->
-                        binding.btnConfirmBooking.isEnabled = true
-                        binding.btnConfirmBooking.text = "Confirm Booking"
-                        Toast.makeText(
-                            this,
-                            "Error: ${e.message}",
-                            Toast.LENGTH_LONG
-                        ).show()
-                    }
-            }
-            .addOnFailureListener {
-                binding.btnConfirmBooking.isEnabled = true
-                binding.btnConfirmBooking.text = "Confirm Booking"
-                Toast.makeText(
-                    this,
-                    "Could not load profile",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
-    }
-
-    private fun notifyDspAboutNewBooking(
-        dspId     : String,
-        farmerName: String,
-        bookingId : String,
-        crop      : String
-    ) {
-        android.util.Log.d("FCM_BOOKING",
-            "Notifying DSP: $dspId about new booking")
-
-        // Get DSP's FCM token
-        db.collection("dsps")
-            .document(dspId)
-            .get()
-            .addOnSuccessListener { doc ->
-                val dspToken = doc?.getString("fcmToken") ?: ""
-
-                android.util.Log.d("FCM_BOOKING",
-                    "DSP token: ${dspToken.take(20)}...")
-
-                if (dspToken.isEmpty()) {
-                    android.util.Log.e("FCM_BOOKING",
-                        "❌ DSP token is EMPTY!")
-                    return@addOnSuccessListener
-                }
-
-                // Send notification to DSP
-                FcmHelper.sendNotification(
-                    toToken   = dspToken,
-                    title     = "🔔 New Booking Request!",
-                    body      = "$farmerName wants to book a spray • $crop",
-                    bookingId = bookingId,
-                    type      = "NEW_BOOKING"
-                )
-
-                android.util.Log.d("FCM_BOOKING",
-                    "✅ Notification sent to DSP!")
+                val intent = Intent(this, BookingConfirmActivity::class.java)
+                intent.putExtra("bookingId", bookingId)
+                intent.putExtra("dspName", dspName)
+                intent.putExtra("crop", crop)
+                intent.putExtra("acres", acres)
+                intent.putExtra("chemical", chemical)
+                intent.putExtra("date", date)
+                intent.putExtra("timeSlot", time)
+                intent.putExtra("estimate", (acres.toDouble() * ratePerAcre))
+                startActivity(intent)
+                finish()
             }
             .addOnFailureListener { e ->
-                android.util.Log.e("FCM_BOOKING",
-                    "Failed: ${e.message}")
+                Toast.makeText(this,
+                    "Error: ${e.message}",
+                    Toast.LENGTH_SHORT).show()
+
+                android.util.Log.e("BOOKING_SUBMIT", "Error: ${e.message}")
+
+                findViewById<Button>(R.id.btn_confirm_booking)?.text = "✅ CONFIRM BOOKING"
+                findViewById<Button>(R.id.btn_confirm_booking)?.isEnabled = true
             }
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+
+        if (requestCode == LOCATION_PERMISSION_CODE) {
+            if (grantResults.isNotEmpty() &&
+                grantResults[0] == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                captureCurrentLocation()
+            } else {
+                Toast.makeText(this,
+                    "Location permission required",
+                    Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+
+    companion object {
+        private const val LOCATION_PERMISSION_CODE = 101
     }
 }

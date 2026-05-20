@@ -16,6 +16,7 @@ class TrackingActivity : BaseActivity() {
     private var bookingId = ""
     private var operatorPhone = ""
     private var currentBooking: Booking? = null
+    private var bookingListener: com.google.firebase.firestore.ListenerRegistration? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,33 +36,44 @@ class TrackingActivity : BaseActivity() {
         binding.btnViewReport.setOnClickListener { checkPaymentBeforeViewingReport() }
         binding.btnRateService.setOnClickListener { rateService() }
 
-        loadBookingDetails()
+        startTrackingBooking()
     }
 
-    private fun loadBookingDetails() {
+    private fun startTrackingBooking() {
         binding.progressTracking.visibility = View.VISIBLE
 
-        db.collection("bookings")
+        bookingListener = db.collection("bookings")
             .document(bookingId)
-            .get()
-            .addOnSuccessListener { doc ->
+            .addSnapshotListener { snapshot, e ->
                 binding.progressTracking.visibility = View.GONE
 
-                if (doc.exists()) {
-                    val booking = doc.toObject(Booking::class.java)
-                        ?: return@addOnSuccessListener
-                    
-                    currentBooking = booking
-                    displayBookingDetails(booking)
-                    fetchOperatorDetails(booking.dspId)  // ← NEW
+                if (e != null) {
+                    android.util.Log.e("TRACKING", "Listen failed.", e)
+                    return@addSnapshotListener
+                }
+
+                if (snapshot != null && snapshot.exists()) {
+                    // Manual parsing to be safe with data types
+                    try {
+                        val booking = Booking.fromSnapshot(snapshot)
+                        
+                        currentBooking = booking
+                        displayBookingDetails(booking)
+                        
+                        // Only fetch operator details once
+                        if (operatorPhone.isEmpty()) {
+                            fetchOperatorDetails(booking.dspId)
+                        }
+                    } catch (ex: Exception) {
+                        android.util.Log.e("TRACKING", "Error parsing booking: ${ex.message}")
+                    }
                 }
             }
-            .addOnFailureListener { e ->
-                binding.progressTracking.visibility = View.GONE
-                Toast.makeText(this,
-                    "Error: ${e.message}",
-                    Toast.LENGTH_SHORT).show()
-            }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        bookingListener?.remove()
     }
 
     private fun displayBookingDetails(booking: Booking) {

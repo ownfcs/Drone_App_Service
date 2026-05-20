@@ -176,8 +176,12 @@ class BookingsFragment : Fragment() {
 
                 val newList = mutableListOf<Booking>()
                 for (doc in documents) {
-                    val booking = doc.toObject(Booking::class.java)
-                    newList.add(booking)
+                    try {
+                        val booking = Booking.fromSnapshot(doc)
+                        newList.add(booking)
+                    } catch (e: Exception) {
+                        android.util.Log.e("BOOKINGS_FRAGMENT", "Error parsing booking: ${e.message}")
+                    }
                 }
 
                 bookingAdapter.setBookings(newList)

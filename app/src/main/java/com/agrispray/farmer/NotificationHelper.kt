@@ -14,35 +14,35 @@ object NotificationHelper {
         dspName  : String,
         bookingId: String
     ) {
-        val title = when (status) {
-            "CONFIRMED"   -> "✅ Booking Confirmed!"
-            "ON THE WAY"  -> "🚗 Operator On The Way!"
-            "IN PROGRESS" -> "🚁 Spraying Started!"
-            "COMPLETED"   -> "🎉 Spray Completed!"
-            "CANCELLED"   -> "❌ Booking Cancelled"
-            else          -> "📋 Booking Update"
-        }
+        val (title, body) = FcmHelper.getStatusNotification(status, dspName)
 
-        val body = when (status) {
-            "CONFIRMED"   -> "$dspName confirmed your booking"
-            "ON THE WAY"  -> "$dspName is heading to your farm"
-            "IN PROGRESS" -> "Drone spray is in progress"
-            "COMPLETED"   -> "Spray done! Tap to pay & rate"
-            "CANCELLED"   -> "Your booking was cancelled"
-            else          -> "Status updated to $status"
-        }
-
-        // Send via Firebase Cloud Functions
-        val data = hashMapOf(
-            "token"     to fcmToken,
-            "title"     to title,
-            "body"      to body,
-            "bookingId" to bookingId,
-            "type"      to "STATUS_UPDATE"
+        // Send via FcmHelper (FCM v1 API)
+        FcmHelper.sendNotification(
+            toToken = fcmToken,
+            title = title,
+            body = body,
+            bookingId = bookingId,
+            type = "STATUS_UPDATE"
         )
+    }
 
-        FirebaseFunctions.getInstance()
-            .getHttpsCallable("sendNotification")
-            .call(data)
+    // Call this when Farmer books a new order
+    fun sendNewBookingNotification(
+        fcmToken : String,
+        farmerName: String,
+        crop: String,
+        acres: String,
+        bookingId: String
+    ) {
+        val title = "🔔 New Booking Request!"
+        val body  = "$farmerName wants to book a spray • $crop ($acres acres)"
+
+        FcmHelper.sendNotification(
+            toToken = fcmToken,
+            title = title,
+            body = body,
+            bookingId = bookingId,
+            type = "NEW_BOOKING"
+        )
     }
 }
