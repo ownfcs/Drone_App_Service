@@ -42,6 +42,29 @@ class BookingActivity : BaseActivity() {
     private var liveLocationCaptured = false
     private var mapLocationCaptured = false
 
+    private val mapPickerLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == android.app.Activity.RESULT_OK) {
+            val data = result.data
+            mapLatitude = data?.getDoubleExtra("latitude", 0.0) ?: 0.0
+            mapLongitude = data?.getDoubleExtra("longitude", 0.0) ?: 0.0
+            mapLocationCaptured = true
+
+            val locationText = String.format("%.4f, %.4f", mapLatitude, mapLongitude)
+            findViewById<TextView>(R.id.tv_map_location_status)?.text =
+                "✅ Selected: $locationText"
+            findViewById<TextView>(R.id.tv_map_location_status)?.setTextColor(
+                android.graphics.Color.GREEN)
+
+            // Disable live location button
+            findViewById<Button>(R.id.btn_get_live_location)?.isEnabled = false
+            findViewById<Button>(R.id.btn_get_live_location)?.alpha = 0.5f
+
+            Toast.makeText(this, "✅ Location picked!", Toast.LENGTH_SHORT).show()
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_booking)
@@ -221,15 +244,8 @@ class BookingActivity : BaseActivity() {
             return
         }
 
-        // TODO: Open map picker activity
-        Toast.makeText(this,
-            "Map picker will open here",
-            Toast.LENGTH_SHORT).show()
-
-        android.util.Log.d("MAP_PICKER", "Map picker clicked")
-
-        // Temporary: Use live location as map location for testing
-        // In production, integrate Google Maps activity
+        val intent = Intent(this, MapPickerActivity::class.java)
+        mapPickerLauncher.launch(intent)
     }
 
     private fun openProfileToEditAddress() {

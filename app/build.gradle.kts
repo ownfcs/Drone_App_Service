@@ -62,6 +62,7 @@ dependencies {
     // Location
     implementation(libs.play.services.location)
     implementation(libs.play.services.maps)
+    implementation("org.osmdroid:osmdroid-android:6.1.18")
 
     // Payment & Image Loading
     implementation(libs.razorpay)
