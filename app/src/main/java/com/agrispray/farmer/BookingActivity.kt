@@ -41,6 +41,7 @@ class BookingActivity : BaseActivity() {
 
     private var liveLocationCaptured = false
     private var mapLocationCaptured = false
+    private var currentZone: ZoneType = ZoneType.GREEN
 
     private val mapPickerLauncher = registerForActivityResult(
         androidx.activity.result.contract.ActivityResultContracts.StartActivityForResult()
@@ -62,6 +63,9 @@ class BookingActivity : BaseActivity() {
             findViewById<Button>(R.id.btn_get_live_location)?.alpha = 0.5f
 
             Toast.makeText(this, "✅ Location picked!", Toast.LENGTH_SHORT).show()
+
+            // Check Zone
+            updateZoneStatus(mapLatitude, mapLongitude)
         }
     }
 
@@ -93,8 +97,8 @@ class BookingActivity : BaseActivity() {
     }
 
     private fun setupUI() {
-        findViewById<TextView>(R.id.tv_operator_name)?.text = "Operator: $dspName"
-        findViewById<TextView>(R.id.tv_operator_rate)?.text = "Rate: ₹$ratePerAcre per acre"
+        findViewById<TextView>(R.id.tv_operator_name)?.text = getString(R.string.operator_name_label, dspName)
+        findViewById<TextView>(R.id.tv_operator_rate)?.text = getString(R.string.rate_label_val, ratePerAcre.toString())
 
         findViewById<View>(R.id.btn_back)?.setOnClickListener { finish() }
     }
@@ -138,16 +142,41 @@ class BookingActivity : BaseActivity() {
                     selectedAddress = "$name, $village, $mandal, $district, $state"
 
                     // Display address
-                    findViewById<TextView>(R.id.tv_farmer_name_addr)?.text = "Name: $name"
-                    findViewById<TextView>(R.id.tv_state_addr)?.text = "State: $state"
-                    findViewById<TextView>(R.id.tv_district_addr)?.text = "District: $district"
-                    findViewById<TextView>(R.id.tv_mandal_addr)?.text = "Mandal: $mandal"
-                    findViewById<TextView>(R.id.tv_village_addr)?.text = "Village: $village"
+                    findViewById<TextView>(R.id.tv_farmer_name_addr)?.text = getString(R.string.name_label, name)
+                    findViewById<TextView>(R.id.tv_state_addr)?.text = getString(R.string.state_label, state)
+                    findViewById<TextView>(R.id.tv_district_addr)?.text = getString(R.string.district_label, district)
+                    findViewById<TextView>(R.id.tv_mandal_addr)?.text = getString(R.string.mandal_label, mandal)
+                    findViewById<TextView>(R.id.tv_village_addr)?.text = getString(R.string.village_label_val, village)
 
                     android.util.Log.d("BOOKING_ADDRESS", 
                         "Address loaded: $selectedAddress")
                 }
             }
+    }
+
+    private fun updateZoneStatus(lat: Double, lng: Double) {
+        currentZone = ZoneHelper.detectZone(lat, lng)
+
+        findViewById<View>(R.id.card_zone_status)?.visibility = View.VISIBLE
+        findViewById<TextView>(R.id.tv_zone_title)?.text = getString(currentZone.titleRes)
+        findViewById<TextView>(R.id.tv_zone_desc)?.text = getString(currentZone.descRes)
+        findViewById<TextView>(R.id.tv_zone_icon)?.text = currentZone.icon
+
+        val bgColor = android.graphics.Color.parseColor(currentZone.bgColor)
+        val textColor = android.graphics.Color.parseColor(currentZone.textColor)
+
+        findViewById<View>(R.id.layout_zone_bg)?.setBackgroundColor(bgColor)
+        findViewById<TextView>(R.id.tv_zone_title)?.setTextColor(textColor)
+        findViewById<TextView>(R.id.tv_zone_desc)?.setTextColor(textColor)
+
+        // Update button state (appearance)
+        val confirmBtn = findViewById<Button>(R.id.btn_confirm_booking)
+        if (!currentZone.canBook) {
+            confirmBtn?.alpha = 0.5f
+            // We keep it enabled so we can show the "Red Zone" message on click
+        } else {
+            confirmBtn?.alpha = 1.0f
+        }
     }
 
     private fun setupClickListeners() {
@@ -174,6 +203,12 @@ class BookingActivity : BaseActivity() {
         )
 
         findViewById<Button>(R.id.btn_confirm_booking)?.setOnClickListener {
+            if (!currentZone.canBook) {
+                Toast.makeText(this,
+                    getString(R.string.red_zone_error),
+                    Toast.LENGTH_LONG).show()
+                return@setOnClickListener
+            }
             submitBooking()
         }
     }
@@ -223,6 +258,9 @@ class BookingActivity : BaseActivity() {
 
                     android.util.Log.d("LIVE_LOCATION",
                         "Captured: $liveLatitude, $liveLongitude")
+
+                    // Check Zone
+                    updateZoneStatus(liveLatitude, liveLongitude)
                 } else {
                     Toast.makeText(this,
                         "Unable to get location. Enable location services.",
@@ -288,14 +326,14 @@ class BookingActivity : BaseActivity() {
 
     private fun setupCropSpinner() {
         val crops = arrayOf(
-            "Select Crop",
-            "Rice",
-            "Wheat",
-            "Corn",
-            "Cotton",
-            "Sugarcane",
-            "Pulses",
-            "Vegetables"
+            getString(R.string.crop_select),
+            getString(R.string.crop_rice),
+            getString(R.string.crop_wheat),
+            getString(R.string.crop_corn),
+            getString(R.string.crop_cotton),
+            getString(R.string.crop_sugarcane),
+            getString(R.string.crop_pulses),
+            getString(R.string.crop_vegetables)
         )
 
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, crops)
@@ -304,15 +342,7 @@ class BookingActivity : BaseActivity() {
     }
 
     private fun setupTimeSpinner() {
-        val timeSlots = arrayOf(
-            "Select Time Slot",
-            "6:00 AM - 8:00 AM",
-            "8:00 AM - 10:00 AM",
-            "10:00 AM - 12:00 PM",
-            "2:00 PM - 4:00 PM",
-            "4:00 PM - 6:00 PM"
-        )
-
+        val timeSlots = resources.getStringArray(R.array.time_slots_array)
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, timeSlots)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         findViewById<Spinner>(R.id.spinner_time)?.adapter = adapter
@@ -338,14 +368,14 @@ class BookingActivity : BaseActivity() {
         if (acres.isEmpty() || crop == "Select Crop" || chemical.isEmpty() || 
             date.isEmpty() || time == "Select Time Slot") {
             Toast.makeText(this,
-                "Please fill all required fields",
+                getString(R.string.please_fill_all),
                 Toast.LENGTH_SHORT).show()
             return
         }
 
         if (!liveLocationCaptured && !mapLocationCaptured) {
             Toast.makeText(this,
-                "Please capture location (Live or Map)",
+                getString(R.string.please_capture_location),
                 Toast.LENGTH_SHORT).show()
             return
         }
@@ -383,7 +413,7 @@ class BookingActivity : BaseActivity() {
             "createdAt" to System.currentTimeMillis()
         )
 
-        findViewById<Button>(R.id.btn_confirm_booking)?.text = "Booking..."
+        findViewById<Button>(R.id.btn_confirm_booking)?.text = getString(R.string.booking_dots)
         findViewById<Button>(R.id.btn_confirm_booking)?.isEnabled = false
 
         db.collection("bookings").document(bookingId)

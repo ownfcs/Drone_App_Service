@@ -40,7 +40,26 @@ data class Booking(
     val latitude: Double = 0.0,
     val longitude: Double = 0.0
 ) {
+    fun getLocalizedCrop(context: android.content.Context): String {
+        return localizeCrop(context, cropType)
+    }
+
     companion object {
+        fun localizeCrop(context: android.content.Context, cropType: String): String {
+            return when (cropType.lowercase()) {
+                "rice" -> context.getString(R.string.crop_rice)
+                "cotton" -> context.getString(R.string.crop_cotton)
+                "wheat" -> context.getString(R.string.crop_wheat)
+                "sugarcane" -> context.getString(R.string.crop_sugarcane)
+                "maize", "corn" -> context.getString(R.string.crop_maize)
+                "soybean" -> context.getString(R.string.crop_soybean)
+                "groundnut" -> context.getString(R.string.crop_groundnut)
+                "chilli" -> context.getString(R.string.crop_chilli)
+                "onion" -> context.getString(R.string.crop_onion)
+                else -> if (cropType.isNotEmpty()) cropType else context.getString(R.string.crop_other)
+            }
+        }
+
         fun fromSnapshot(doc: DocumentSnapshot): Booking {
             val bookingId = doc.getString("bookingId") ?: ""
             val farmerId = doc.getString("farmerId") ?: ""
@@ -94,7 +113,7 @@ data class Booking(
 
             // Legacy or other fields
             val farmerName = doc.getString("farmerName") ?: ""
-            val farmName = doc.getString("farmName") ?: "Farm"
+            val farmName = doc.getString("farmName") ?: ""
             val village = doc.getString("village") ?: ""
             val mandal = doc.getString("mandal") ?: ""
             val district = doc.getString("district") ?: ""

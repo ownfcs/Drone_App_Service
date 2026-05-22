@@ -24,26 +24,28 @@ class OnboardingActivity : AppCompatActivity() {
         val bgColor    : String
     )
 
-    private val pages = listOf(
-        OnboardingPage(
-            image       = R.drawable.onboard_1,
-            title       = "Smart Spray.\nStronger Harvest.",
-            description = "Drone powered agri spray for\nhealthier crops & higher yields.",
-            bgColor     = "#0D1B2A"
-        ),
-        OnboardingPage(
-            image       = R.drawable.onboard_2,
-            title       = "Advanced Technology\nfor Modern Farming",
-            description = "Precise spraying, reduced wastage\nand higher productivity.",
-            bgColor     = "#0D1B2A"
-        ),
-        OnboardingPage(
-            image       = R.drawable.onboard_3,
-            title       = "Better Spray.\nBetter Yield.",
-            description = "Cover more area in less time\nwith accurate & efficient spraying.",
-            bgColor     = "#0D1B2A"
+    private val pages by lazy {
+        listOf(
+            OnboardingPage(
+                image       = R.drawable.onboard_1,
+                title       = getString(R.string.onboard_title_1),
+                description = getString(R.string.onboard_desc_1),
+                bgColor     = "#0D1B2A"
+            ),
+            OnboardingPage(
+                image       = R.drawable.onboard_2,
+                title       = getString(R.string.onboard_title_2),
+                description = getString(R.string.onboard_desc_2),
+                bgColor     = "#0D1B2A"
+            ),
+            OnboardingPage(
+                image       = R.drawable.onboard_3,
+                title       = getString(R.string.onboard_title_3),
+                description = getString(R.string.onboard_desc_3),
+                bgColor     = "#0D1B2A"
+            )
         )
-    )
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -73,10 +75,10 @@ class OnboardingActivity : AppCompatActivity() {
                 override fun onPageSelected(position: Int) {
                     updateDots(position)
                     if (position == pages.size - 1) {
-                        binding.btnNext.text     = "Get Started"
+                        binding.btnNext.text     = getString(R.string.get_started)
                         binding.btnSkip.visibility = View.GONE
                     } else {
-                        binding.btnNext.text     = "Next →"
+                        binding.btnNext.text     = getString(R.string.next)
                         binding.btnSkip.visibility = View.VISIBLE
                     }
                 }

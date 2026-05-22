@@ -140,7 +140,7 @@ class WeatherFragment : Fragment() {
 
                     // OK → state name only
                     state.isNotEmpty() &&
-                            state != "Select State" -> {
+                            !state.contains("Select", ignoreCase = true) -> {
                         val capital = getStateCapital(state)
                         fetchWeather(0.0, 0.0, capital)
                     }
@@ -330,6 +330,7 @@ class WeatherFragment : Fragment() {
         forecasts: List<DayForecast>
     ) {
         activity?.runOnUiThread {
+            if (!isAdded) return@runOnUiThread
             binding.progressWeather.visibility = View.GONE
             binding.layoutContent.visibility   = View.VISIBLE
             binding.tvError.visibility         = View.GONE
@@ -340,21 +341,21 @@ class WeatherFragment : Fragment() {
             binding.tvCurrentTemp.text  =
                 "${"%.0f".format(current.main.temp)}°C"
             binding.tvFeelsLike.text    =
-                "Feels like ${"%.0f".format(current.main.feels_like)}°C"
+                getString(R.string.feels_like, "${"%.0f".format(current.main.feels_like)}°C")
 
             // Today forecast
             val today = forecasts.firstOrNull()
             if (today != null) {
                 // Max / Min
-                binding.tvTodayTemp.text =
-                    "${"%.0f".format(today.tempMax)}°C  " +
-                            "L: ${"%.0f".format(today.tempMin)}°C"
+                binding.tvTodayTemp.text = getString(R.string.temp_high_low,
+                    "%.0f".format(today.tempMax),
+                    "%.0f".format(today.tempMin))
 
                 binding.tvTodayDesc.text     = today.description
                 binding.tvTodayHumidity.text =
-                    "💧 Humidity: ${current.main.humidity}%"
+                    getString(R.string.humidity, current.main.humidity.toString())
                 binding.tvTodayWind.text     =
-                    "🌬️ Wind: ${"%.1f".format(current.wind.speed)} m/s"
+                    getString(R.string.wind_speed, "%.1f".format(current.wind.speed))
 
                 // Spray advice using CURRENT values
                 val isGood = isGoodSprayWeather(
@@ -366,8 +367,7 @@ class WeatherFragment : Fragment() {
                 )
 
                 if (isGood) {
-                    binding.tvSprayAdvice.text =
-                        "✅ Good conditions for spraying now!"
+                    binding.tvSprayAdvice.text = getString(R.string.good_spray_conditions)
                     binding.tvSprayAdvice.setBackgroundColor(
                         android.graphics.Color.parseColor("#E8F5E9"))
                     binding.tvSprayAdvice.setTextColor(
@@ -375,8 +375,7 @@ class WeatherFragment : Fragment() {
                     binding.btnBookSpray.isEnabled = true
                     binding.btnBookSpray.alpha     = 1.0f
                 } else {
-                    binding.tvSprayAdvice.text =
-                        "⚠️ Not ideal for spraying right now"
+                    binding.tvSprayAdvice.text = getString(R.string.bad_spray_conditions)
                     binding.tvSprayAdvice.setBackgroundColor(
                         android.graphics.Color.parseColor("#FFF3E0"))
                     binding.tvSprayAdvice.setTextColor(

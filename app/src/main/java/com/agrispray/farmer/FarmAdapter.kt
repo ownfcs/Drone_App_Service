@@ -20,7 +20,7 @@ class FarmAdapter(
             val acresShort = context.getString(R.string.acres_short)
 
             binding.tvFarmName.text    = farm.farmName
-            binding.tvFarmDetails.text = "${farm.acres} $acresShort • ${farm.cropType}"
+            binding.tvFarmDetails.text = "${farm.acres} $acresShort • ${farm.getLocalizedCrop(context)}"
 
             // Tap farm → view details
             binding.root.setOnClickListener {

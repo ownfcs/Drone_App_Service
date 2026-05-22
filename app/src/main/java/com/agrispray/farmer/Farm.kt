@@ -7,4 +7,8 @@ data class Farm(
     val cropType: String = "",
     val userId: String   = "",
     val createdAt: Long  = 0L
-)
+) {
+    fun getLocalizedCrop(context: android.content.Context): String {
+        return Booking.localizeCrop(context, cropType)
+    }
+}

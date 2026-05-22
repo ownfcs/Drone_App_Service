@@ -44,7 +44,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Smart Drone Spraying for Every Farmer"
+            android:text="@string/app_tagline"
             android:textColor="#AAFFFFFF"
             android:textSize="14sp"
             android:layout_marginTop="8dp"/>
@@ -60,7 +60,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="by Superbee Aeronautics Pvt. Ltd."
+            android:text="@string/company_name"
             android:textColor="#66FFFFFF"
             android:textSize="12sp"
             android:layout_marginTop="12dp"/>

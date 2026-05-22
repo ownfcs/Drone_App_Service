@@ -22,7 +22,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="← BACK"
+                android:text="@string/back"
                 android:textColor="@android:color/white"
                 android:textSize="14sp"
                 android:layout_marginBottom="16dp"
@@ -31,12 +31,67 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Book Spray Service"
+                android:text="@string/book_spray"
                 android:textColor="@android:color/white"
                 android:textSize="18sp"
                 android:textStyle="bold"/>
 
         </LinearLayout>
+
+        <!-- ZONE STATUS SECTION -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/card_zone_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="12dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:id="@+id/layout_zone_bg"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:padding="12dp"
+                android:background="#E8F5E9">
+
+                <TextView
+                    android:id="@+id/tv_zone_icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🛡️"
+                    android:textSize="20sp"
+                    android:layout_marginEnd="12dp"/>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tv_zone_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Green Zone"
+                        android:textStyle="bold"
+                        android:textColor="#1B5E20"
+                        android:textSize="14sp"/>
+
+                    <TextView
+                        android:id="@+id/tv_zone_desc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Safe to book spray service in this region"
+                        android:textColor="#388E3C"
+                        android:textSize="12sp"/>
+
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
 
         <!-- Operator Details -->
         <LinearLayout
@@ -73,7 +128,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="📍 Location Details"
+            android:text="@string/location_details"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="#212121"
@@ -100,7 +155,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="🏠 Address Details *"
+                    android:text="@string/address_details_star"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     android:textColor="#212121"/>
@@ -109,7 +164,7 @@
                     android:id="@+id/btn_edit_address"
                     android:layout_width="wrap_content"
                     android:layout_height="32dp"
-                    android:text="✏️ Edit"
+                    android:text="@string/edit_btn"
                     android:textSize="11sp"
                     android:textColor="@android:color/white"
                     android:background="@drawable/bg_button_green"
@@ -201,7 +256,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="📍 Share Your Live Location"
+                    android:text="@string/share_live_location"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     android:textColor="#212121"/>
@@ -210,7 +265,7 @@
                     android:id="@+id/btn_get_live_location"
                     android:layout_width="wrap_content"
                     android:layout_height="36dp"
-                    android:text="📍 GET"
+                    android:text="@string/get_btn"
                     android:textSize="12sp"
                     android:textStyle="bold"
                     android:textColor="@android:color/white"
@@ -224,7 +279,7 @@
                 android:id="@+id/tv_live_location_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Not captured yet"
+                android:text="@string/not_captured_yet"
                 android:textSize="12sp"
                 android:textColor="#9E9E9E"/>
 
@@ -243,7 +298,7 @@
                 android:id="@+id/btn_pick_on_map"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:text="🗺️ PICK ON MAP"
+                android:text="@string/pick_on_map_btn"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="@android:color/white"
@@ -253,7 +308,7 @@
                 android:id="@+id/tv_map_location_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Not selected yet"
+                android:text="@string/not_selected_yet"
                 android:textSize="12sp"
                 android:textColor="#9E9E9E"
                 android:layout_marginTop="8dp"/>
@@ -272,7 +327,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Number of Acres *"
+                android:text="@string/num_acres_star"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="#212121"
@@ -292,7 +347,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Crop Type *"
+                android:text="@string/crop_type_star"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="#212121"
@@ -308,7 +363,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Chemical / Pesticide *"
+                android:text="@string/chemical_star"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="#212121"
@@ -328,7 +383,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Preferred Date *"
+                android:text="@string/pref_date_star"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="#212121"
@@ -348,7 +403,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Preferred Time Slot *"
+                android:text="@string/pref_time_star"
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="#212121"
@@ -375,7 +430,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Estimated Cost:"
+                    android:text="@string/est_cost_label_full"
                     android:textSize="14sp"
                     android:textColor="#212121"
                     android:textStyle="bold"/>
@@ -398,7 +453,7 @@
             android:id="@+id/btn_confirm_booking"
             android:layout_width="match_parent"
             android:layout_height="52dp"
-            android:text="✅ CONFIRM BOOKING"
+            android:text="@string/confirm_booking_btn"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="@android:color/white"

@@ -36,7 +36,7 @@ class DspListActivity : BaseActivity() {
     private var dspAdapter: DspAdapter? = null
 
     private var currentSearchQuery = ""
-    private var currentDistanceFilter = "All"
+    private var currentDistanceFilter = "Nearest"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -87,7 +87,14 @@ class DspListActivity : BaseActivity() {
     }
 
     private fun setupDistanceFilter() {
-        val options = arrayOf(">  All", "< 5 km", "< 10 km", "< 15 km", "< 20 km", "< 100 km")
+        val options = arrayOf(
+            "> " + getString(R.string.filter_nearest),
+            getString(R.string.filter_km_5),
+            getString(R.string.filter_km_10),
+            getString(R.string.filter_km_15),
+            getString(R.string.filter_km_20),
+            getString(R.string.filter_km_100)
+        )
         val spinner = findViewById<Spinner>(R.id.spinner_distance_filter)
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, options)
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
@@ -189,7 +196,7 @@ class DspListActivity : BaseActivity() {
                 val distStr = if (farmerLatitude != 0.0 && lat != 0.0) {
                     val results = FloatArray(1)
                     Location.distanceBetween(farmerLatitude, farmerLongitude, lat, lng, results)
-                    "%.1f km away".format(results[0] / 1000)
+                    getString(R.string.km_away, "%.1f".format(results[0] / 1000))
                 } else {
                     "N/A"
                 }

@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="time_slots_array">
+        <item>समय स्लॉट चुनें</item>
+        <item>सुबह 6:00 - सुबह 8:00</item>
+        <item>सुबह 8:00 - सुबह 10:00</item>
+        <item>सुबह 10:00 - दोपहर 12:00</item>
+        <item>दोपहर 2:00 - शाम 4:00</item>
+        <item>शाम 4:00 - शाम 6:00</item>
+    </string-array>
+
+    <string-array name="districts_telangana">
+        <item>ज़िला चुनें</item>
+        <item>आदिलाबाद</item>
+        <item>भद्राद्री कोठागुडेम</item>
+        <item>हैदराबाद</item>
+        <item>जगतियाल</item>
+        <item>जनगाँव</item>
+        <item>जयशंकर भूपलपल्ली</item>
+        <item>जोगुलांबा गडवाल</item>
+        <item>कामारेड्डी</item>
+        <item>करीमनगर</item>
+        <item>खम्मम</item>
+        <item>कुमुराम भीम</item>
+        <item>महबूबाबाद</item>
+        <item>महबूबनगर</item>
+        <item>मंचेरियल</item>
+        <item>मेडक</item>
+        <item>मेडल मलकजगिरि</item>
+        <item>मुलुगु</item>
+        <item>नागरकुरनूल</item>
+        <item>नलगोंडा</item>
+        <item>नारायणपेट</item>
+        <item>निर्मल</item>
+        <item>निज़ामाबाद</item>
+        <item>पेद्दापल्ली</item>
+        <item>राजन्ना सिरसिल्ला</item>
+        <item>रंगारेड्डी</item>
+        <item>संगारेड्डी</item>
+        <item>सिद्दीपेट</item>
+        <item>सूर्यापेट</item>
+        <item>विकाराबाद</item>
+        <item>वानपर्थी</item>
+        <item>वारंगल ग्रामीण</item>
+        <item>वारंगल शहरी</item>
+        <item>यदाद्री भुवनगिरी</item>
+    </string-array>
+
+    <string-array name="districts_andhra">
+        <item>ज़िला चुनें</item>
+        <item>अनकापल्ली</item>
+        <item>अनंतपुर</item>
+        <item>बापटला</item>
+        <item>चित्तूर</item>
+        <item>पूर्वी गोदावरी</item>
+        <item>एलुरु</item>
+        <item>गुंटूर</item>
+        <item>काकीनाडा</item>
+        <item>कोनसीमा</item>
+        <item>कृष्णा</item>
+        <item>कुरनूल</item>
+        <item>मन्यम</item>
+        <item>एन टी रामाराव</item>
+        <item>नंद्याल</item>
+        <item>नेल्लोर</item>
+        <item>पलनाडु</item>
+        <item>प्रकाशम</item>
+        <item>श्री बालाजी</item>
+        <item>श्री सत्य साई</item>
+        <item>श्रीकाकुलम</item>
+        <item>तिरुपति</item>
+        <item>विशाखापत्तनम</item>
+        <item>विजयनगरम</item>
+        <item>पश्चिम गोदावरी</item>
+        <item>वाईएसआर कडपा</item>
+    </string-array>
+
+    <string-array name="districts_karnataka">
+        <item>ज़िला चुनें</item>
+        <item>बागलकोट</item>
+        <item>बल्लारी</item>
+        <item>बेलगावी</item>
+        <item>बेंगलुरु ग्रामीण</item>
+        <item>बेंगलुरु शहरी</item>
+        <item>बीदर</item>
+        <item>चामराजनगर</item>
+        <item>चिकबल्लापुर</item>
+        <item>चिकमगलूर</item>
+        <item>चित्रदुर्ग</item>
+        <item>दक्षिण कन्नड़</item>
+        <item>दावणगेरे</item>
+        <item>धारवाड़</item>
+        <item>गदग</item>
+        <item>हसन</item>
+        <item>हावेरी</item>
+        <item>कलबुर्गी</item>
+        <item>कोडगु</item>
+        <item>कोलार</item>
+        <item>कोप्पल</item>
+        <item>मांड्या</item>
+        <item>मैसूरु</item>
+        <item>रायचूर</item>
+        <item>रामनगर</item>
+        <item>शिवमोगा</item>
+        <item>तुमकुरु</item>
+        <item>उडुपी</item>
+        <item>उत्तर कन्नड़</item>
+        <item>विजयपुरा</item>
+        <item>यादगीर</item>
+    </string-array>
+
+    <string-array name="districts_tamilnadu">
+        <item>ज़िला चुनें</item>
+        <item>अरियालूर</item>
+        <item>चेंगलपट्टू</item>
+        <item>चेन्नई</item>
+        <item>कोयंबटूर</item>
+        <item>कडलूर</item>
+        <item>धर्मपुरी</item>
+        <item>डिंडीगुल</item>
+        <item>इरोड</item>
+        <item>कल्लाकुरिची</item>
+        <item>कांचीपुरम</item>
+        <item>कन्याकुमारी</item>
+        <item>करूर</item>
+        <item>कृष्णगिरि</item>
+        <item>मदुरै</item>
+        <item>मयिलादुथुराई</item>
+        <item>नागापट्टिनम</item>
+        <item>नामक्कल</item>
+        <item>नीलगिरी</item>
+        <item>पेरम्बलूर</item>
+        <item>पुदुकोट्टई</item>
+        <item>रामनाथपुरम</item>
+        <item>रानीपेट</item>
+        <item>सेलम</item>
+        <item>शिवगंगा</item>
+        <item>तेनकासी</item>
+        <item>तंजावुर</item>
+        <item>थेनी</item>
+        <item>थूथुकुडी</item>
+        <item>तिरुचिरापल्ली</item>
+        <item>तिरुनेलवेली</item>
+        <item>तिरुपथुर</item>
+        <item>तिरुपूर</item>
+        <item>तिरुवल्लूर</item>
+        <item>तिरुवन्नामलई</item>
+        <item>तिरुवारूर</item>
+        <item>वेल्लोर</item>
+        <item>विलुप्पुरम</item>
+        <item>विरुधुनगर</item>
+    </string-array>
+
+    <string-array name="districts_maharashtra">
+        <item>ज़िला चुनें</item>
+        <item>अहमदनगर</item>
+        <item>अकोला</item>
+        <item>अमरावती</item>
+        <item>औरंगाबाद</item>
+        <item>बीड</item>
+        <item>भंडारा</item>
+        <item>बुलढाणा</item>
+        <item>चंद्रपुर</item>
+        <item>धुले</item>
+        <item>गढ़चिरौली</item>
+        <item>गोंदिया</item>
+        <item>हिंगोली</item>
+        <item>जलगांव</item>
+        <item>जालना</item>
+        <item>कोल्हापुर</item>
+        <item>लातूर</item>
+        <item>मुंबई शहर</item>
+        <item>मुंबई उपनगर</item>
+        <item>नागपुर</item>
+        <item>नांदेड़</item>
+        <item>नंदुरबार</item>
+        <item>नाशिक</item>
+        <item>उस्मानाबाद</item>
+        <item>पालघर</item>
+        <item>परभणी</item>
+        <item>पुणे</item>
+        <item>रायगढ़</item>
+        <item>रत्नागिरी</item>
+        <item>सांगली</item>
+        <item>सतारा</item>
+        <item>सिंधुदुर्ग</item>
+        <item>सोलापुर</item>
+        <item>ठाणे</item>
+        <item>वर्धा</item>
+        <item>वाशिम</item>
+        <item>यवतमाल</item>
+    </string-array>
+
+    <string-array name="districts_odisha">
+        <item>ज़िला चुनें</item>
+        <item>अंगुल</item>
+        <item>बलांगीर</item>
+        <item>बालासोर</item>
+        <item>गढ़</item>
+        <item>भद्रक</item>
+        <item>बौध</item>
+        <item>कटक</item>
+        <item>देवगढ़</item>
+        <item>ढेंकानाल</item>
+        <item>गजपति</item>
+        <item>गंजम</item>
+        <item>जगतसिंहपुर</item>
+        <item>जाजपुर</item>
+        <item>झारसुगुड़ा</item>
+        <item>कालाहांडी</item>
+        <item>कंधमाल</item>
+        <item>केंद्रपाड़ा</item>
+        <item>केंदुझर</item>
+        <item>खोरधा</item>
+        <item>कोरापुट</item>
+        <item>मलकानगिरी</item>
+        <item>मयूरभंज</item>
+        <item>नबरंगपुर</item>
+        <item>नयागढ़</item>
+        <item>नुआपाड़ा</item>
+        <item>पुरी</item>
+        <item>रायगढ़</item>
+        <item>संबलपुर</item>
+        <item>सुबरनपुर</item>
+        <item>सुंदरगढ़</item>
+    </string-array>
+</resources>

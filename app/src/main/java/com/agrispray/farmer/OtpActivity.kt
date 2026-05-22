@@ -31,13 +31,13 @@ class OtpActivity : BaseActivity() {
         // If verificationId is empty something went wrong
         if (verificationId.isEmpty()) {
             Toast.makeText(this,
-                "Session expired. Please try again.",
+                getString(R.string.session_expired),
                 Toast.LENGTH_SHORT).show()
             finish()
             return
         }
 
-        binding.tvPhone.text = "OTP sent to $phone"
+        binding.tvPhone.text = getString(R.string.otp_sent_to, phone)
 
         startCountdown()
 
@@ -45,13 +45,13 @@ class OtpActivity : BaseActivity() {
             val otp = binding.etOtp.text.toString().trim()
 
             if (otp.length != 6) {
-                binding.etOtp.error = "Enter 6-digit OTP"
+                binding.etOtp.error = getString(R.string.enter_otp)
                 return@setOnClickListener
             }
 
             // Disable button to prevent double click
             binding.btnVerify.isEnabled = false
-            binding.btnVerify.text      = "Verifying..."
+            binding.btnVerify.text      = getString(R.string.verifying_dots)
 
             verifyOtp(otp)
         }
@@ -70,9 +70,9 @@ class OtpActivity : BaseActivity() {
             signInWithCredential(credential)
         } catch (e: Exception) {
             binding.btnVerify.isEnabled = true
-            binding.btnVerify.text      = "Verify OTP"
+            binding.btnVerify.text      = getString(R.string.verify_otp)
             Toast.makeText(this,
-                "Invalid OTP format", Toast.LENGTH_SHORT).show()
+                getString(R.string.invalid_otp_format), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -81,7 +81,7 @@ class OtpActivity : BaseActivity() {
             .addOnSuccessListener {
                 // ✅ Correct OTP
                 Toast.makeText(this,
-                    "Login successful! ✅", Toast.LENGTH_SHORT).show()
+                    getString(R.string.login_success), Toast.LENGTH_SHORT).show()
 
                 // Save FCM token after login
                 saveFcmToken()
@@ -92,15 +92,15 @@ class OtpActivity : BaseActivity() {
             .addOnFailureListener { exception ->
                 // ❌ Wrong OTP
                 binding.btnVerify.isEnabled = true
-                binding.btnVerify.text      = "Verify OTP"
+                binding.btnVerify.text      = getString(R.string.verify_otp)
 
                 when (exception) {
                     is FirebaseAuthInvalidCredentialsException -> {
                         // This fires when OTP is wrong
-                        binding.etOtp.error = "Wrong OTP. Please try again."
+                        binding.etOtp.error = getString(R.string.wrong_otp)
                         binding.etOtp.text?.clear()
                         Toast.makeText(this,
-                            "❌ Wrong OTP! Please try again.",
+                            "❌ ${getString(R.string.wrong_otp)}",
                             Toast.LENGTH_LONG).show()
                     }
                     else -> {
@@ -130,10 +130,10 @@ class OtpActivity : BaseActivity() {
         object : CountDownTimer(60000, 1000) {
             override fun onTick(millisUntilFinished: Long) {
                 binding.tvResend.text =
-                    "Resend OTP in ${millisUntilFinished / 1000}s"
+                    getString(R.string.resend_in, (millisUntilFinished / 1000).toString())
             }
             override fun onFinish() {
-                binding.tvResend.text      = "← Go back to resend"
+                binding.tvResend.text      = getString(R.string.go_back_resend)
                 binding.tvResend.isEnabled = true
                 binding.tvResend.alpha     = 1.0f
             }

@@ -20,9 +20,21 @@ class BookingAdapter(
     ) : RecyclerView.ViewHolder(binding.root) {
 
         fun bind(booking: Booking) {
-            binding.tvDspName.text  = "🚁 ${booking.dspName}"
-            binding.tvFarmCrop.text = "${booking.farmName} • ${booking.cropType}"
-            binding.tvAcres.text    = "${booking.acres} acres"
+            val context = itemView.context
+            
+            // Transliterate/Localize DSP Name
+            val lang = LanguageUtils.getSavedLanguage(context)
+            binding.tvDspName.text = "🚁 ${LanguageUtils.localizeDynamicText(booking.dspName, lang)}"
+
+            // Localize Farm Name if it's the default "Farm" or empty
+            val localizedFarmName = if (booking.farmName.isEmpty() || booking.farmName.equals("Farm", ignoreCase = true)) {
+                context.getString(R.string.farm_label)
+            } else {
+                LanguageUtils.localizeDynamicText(booking.farmName, lang)
+            }
+
+            binding.tvFarmCrop.text = "$localizedFarmName • ${booking.getLocalizedCrop(context)}"
+            binding.tvAcres.text    = "${booking.acres} ${context.getString(R.string.acres_short)}"
             binding.tvAmount.text   = "₹${"%.0f".format(booking.estimate)}"
             binding.tvDate.text     = booking.date
 
@@ -76,24 +88,25 @@ class BookingAdapter(
         private fun getStatusStyle(
             status: String
         ): Triple<String, String, String> {
+            val context = itemView.context
             return when (status) {
                 "REQUESTED"   -> Triple(
-                    "⏳ Requested",   "#1565C0", "#E3F2FD"
+                    "⏳ ${context.getString(R.string.status_requested)}",   "#1565C0", "#E3F2FD"
                 )
                 "CONFIRMED"   -> Triple(
-                    "✅ Confirmed",   "#2E7D32", "#E8F5E9"
+                    "✅ ${context.getString(R.string.status_confirmed)}",   "#2E7D32", "#E8F5E9"
                 )
                 "ON THE WAY"  -> Triple(
-                    "🚗 On The Way",  "#6A1B9A", "#F3E5F5"
+                    "🚗 ${context.getString(R.string.status_on_way)}",  "#6A1B9A", "#F3E5F5"
                 )
                 "IN PROGRESS" -> Triple(
-                    "🚁 In Progress", "#E65100", "#FFF3E0"
+                    "🚁 ${context.getString(R.string.status_in_progress)}", "#E65100", "#FFF3E0"
                 )
                 "COMPLETED"   -> Triple(
-                    "🎉 Completed",   "#1B5E20", "#F1F8E9"
+                    "🎉 ${context.getString(R.string.status_completed)}",   "#1B5E20", "#F1F8E9"
                 )
                 "CANCELLED"   -> Triple(
-                    "❌ Cancelled",   "#B71C1C", "#FFEBEE"
+                    "❌ ${context.getString(R.string.status_cancelled)}",   "#B71C1C", "#FFEBEE"
                 )
                 else          -> Triple(
                     status,           "#757575", "#F5F5F5"

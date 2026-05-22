@@ -26,7 +26,7 @@
         android:theme="@style/Theme.AgriSpray">
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="API key 1"/>
+            android:value="AIzaSyBSnoRI6XD0ih1N0Y988IOgl5NktCXJinQ"/>
         <activity
             android:name=".MainActivity"
             android:exported="true">

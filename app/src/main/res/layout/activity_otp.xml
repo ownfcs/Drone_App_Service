@@ -80,7 +80,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="We sent a 6-digit code to your number"
+                android:text="@string/otp_sent_msg"
                 android:textColor="#757575"
                 android:textSize="13sp"
                 android:layout_marginTop="6dp"/>

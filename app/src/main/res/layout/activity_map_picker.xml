@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical">
@@ -77,12 +78,44 @@
 
     </LinearLayout>
 
-    <!-- Map -->
-    <org.osmdroid.views.MapView
-        android:id="@+id/map"
+    <!-- Map Area with Floating Toggle -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"/>
+        android:layout_weight="1">
+
+        <org.osmdroid.views.MapView
+            android:id="@+id/map"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"/>
+
+        <!-- Layer Toggle Button -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_layers"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="16dp"
+            android:src="@android:drawable/ic_menu_mapmode"
+            android:contentDescription="Switch View"
+            app:backgroundTint="@color/white"
+            app:fabSize="mini"
+            app:tint="@color/green_primary"/>
+
+        <!-- My Location Button -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fab_my_location"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="16dp"
+            android:src="@android:drawable/ic_menu_mylocation"
+            android:contentDescription="My Location"
+            app:backgroundTint="@color/white"
+            app:fabSize="mini"
+            app:tint="@color/green_primary"/>
+
+    </FrameLayout>
 
     <!-- Confirm Button -->
     <Button

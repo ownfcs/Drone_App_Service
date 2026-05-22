@@ -71,9 +71,9 @@ class HomeFragment : Fragment() {
         val hour = java.util.Calendar.getInstance()
             .get(java.util.Calendar.HOUR_OF_DAY)
         val greeting = when {
-            hour < 12 -> "Good Morning! ☀️"
-            hour < 17 -> "Good Afternoon! 🌤️"
-            else      -> "Good Evening! 🌙"
+            hour < 12 -> getString(R.string.good_morning)
+            hour < 17 -> getString(R.string.good_afternoon)
+            else      -> getString(R.string.good_evening)
         }
         binding.tvGreeting.text =
             "${getString(R.string.hello_farmer)}\n$greeting"

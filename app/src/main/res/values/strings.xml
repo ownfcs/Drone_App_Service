@@ -13,6 +13,7 @@
     <string name="no_bookings_yet">No Bookings Yet</string>
     <string name="tap_book_spray">Tap Book a Spray to get started!</string>
     <string name="home">Home</string>
+    <string name="weather">Weather</string>
     <string name="bookings">Bookings</string>
     <string name="profile">Profile</string>
     <string name="my_bookings">My Bookings ✈️</string>
@@ -72,6 +73,10 @@
     <string name="crop_wheat">Wheat</string>
     <string name="crop_sugarcane">Sugarcane</string>
     <string name="crop_maize">Maize</string>
+    <string name="crop_corn">Corn</string>
+    <string name="crop_pulses">Pulses</string>
+    <string name="crop_vegetables">Vegetables</string>
+    <string name="time_select">Select Time Slot</string>
     <string name="crop_soybean">Soybean</string>
     <string name="crop_groundnut">Groundnut</string>
     <string name="crop_chilli">Chilli</string>
@@ -82,6 +87,7 @@
     <string name="status_on_way">ON THE WAY</string>
     <string name="status_in_progress">IN PROGRESS</string>
     <string name="status_completed">COMPLETED</string>
+    <string name="status_cancelled">CANCELLED</string>
     <string name="booking_sent">Booking Sent!</string>
     <string name="request_sent">Your request has been sent to the operator</string>
 
@@ -111,4 +117,178 @@
     <string name="phone_label">Phone:</string>
     <string name="call_btn">☎️ Call</string>
     <string name="message_btn">💬 Message</string>
+    <string name="website_url">superbeeaeronautics.com</string>
+
+    <string name="weather_forecast">🌤️ Weather Forecast</string>
+    <string name="error_weather">❌ Error loading weather</string>
+    <string name="loading">📍 Loading...</string>
+    <string name="today">Today</string>
+    <string name="current">Current</string>
+    <string name="feels_like">Feels like %s</string>
+    <string name="high">H: </string>
+    <string name="low">L: </string>
+    <string name="checking_conditions">Checking conditions...</string>
+    <string name="book_spray_now">🚁 Book a Spray Now</string>
+    <string name="five_day_forecast">5-Day Forecast</string>
+
+    <string name="good_spray_conditions">✅ Good conditions for spraying now!</string>
+    <string name="bad_spray_conditions">⚠️ Not ideal for spraying right now</string>
+    <string name="humidity">💧 Humidity: %1$s%%</string>
+    <string name="wind_speed">🌬️ Wind: %1$s m/s</string>
+    <string name="temp_high_low">H: %1$s°C   L: %2$s°C</string>
+
+    <string name="green_zone">Green Zone</string>
+    <string name="yellow_zone">Yellow Zone</string>
+    <string name="orange_zone">Orange Zone</string>
+    <string name="red_zone">Red Zone</string>
+    <string name="green_zone_desc">Safe to book spray service in this region</string>
+    <string name="yellow_zone_desc">Limited availability in this region</string>
+    <string name="orange_zone_desc">Higher demand, expect some delay</string>
+    <string name="red_zone_desc">You cannot book in this region</string>
+    <string name="red_zone_error">You are in a Red Zone. You cannot book in this region. Please change the region and try again.</string>
+
+    <string name="operator_name_label">Operator: %1$s</string>
+    <string name="rate_label_val">Rate: ₹%1$s per acre</string>
+    <string name="location_details">📍 Location Details</string>
+    <string name="address_details_star">🏠 Address Details *</string>
+    <string name="edit_btn">✏️ Edit</string>
+    <string name="name_label">Name: %1$s</string>
+    <string name="state_label">State: %1$s</string>
+    <string name="district_label">District: %1$s</string>
+    <string name="mandal_label">Mandal: %1$s</string>
+    <string name="village_label_val">Village: %1$s</string>
+    <string name="share_live_location">📍 Share Your Live Location</string>
+    <string name="get_btn">📍 GET</string>
+    <string name="not_captured_yet">Not captured yet</string>
+    <string name="pick_on_map_btn">🗺️ PICK ON MAP</string>
+    <string name="not_selected_yet">Not selected yet</string>
+    <string name="num_acres_star">Number of Acres *</string>
+    <string name="crop_type_star">Crop Type *</string>
+    <string name="chemical_star">Chemical / Pesticide *</string>
+    <string name="pref_date_star">Preferred Date *</string>
+    <string name="pref_time_star">Preferred Time Slot *</string>
+    <string name="est_cost_label_full">Estimated Cost:</string>
+    <string name="confirm_booking_btn">✅ CONFIRM BOOKING</string>
+    <string name="booking_dots">Booking...</string>
+    <string name="please_fill_all">Please fill all required fields</string>
+    <string name="please_capture_location">Please capture location (Live or Map)</string>
+
+    <string name="app_tagline">Smart Drone Spraying for Every Farmer</string>
+    <string name="company_name">by Superbee Aeronautics Pvt. Ltd.</string>
+
+    <string name="skip">Skip</string>
+    <string name="next">Next →</string>
+    <string name="login_btn">Login</string>
+    <string name="otp_sent_msg">We sent a 6-digit code to your number</string>
+    <string name="verifying_dots">Verifying...</string>
+
+    <string name="otp_sent_to">OTP sent to %1$s</string>
+    <string name="resend_in">Resend OTP in %1$ss</string>
+    <string name="go_back_resend">← Go back to resend</string>
+    <string name="login_success">Login successful! ✅</string>
+    <string name="wrong_otp">Wrong OTP. Please try again.</string>
+    <string name="session_expired">Session expired. Please try again.</string>
+    <string name="invalid_otp_format">Invalid OTP format</string>
+
+    <string name="owner_label_val">Owner: %1$s</string>
+    <string name="drone_label_val">Drone: %1$s</string>
+    <string name="jobs_label_val">%1$s jobs</string>
+    <string name="rate_per_acre_val">₹%1$s/acre</string>
+    <string name="phone_not_available">Phone not available</string>
+    <string name="interest_msg">Hi, I\'m interested in your spray service</string>
+    <string name="distance_label">📍 Distance:</string>
+    <string name="call_upper">📞 CALL</string>
+    <string name="msg_upper">💬 MSG</string>
+    <string name="book_operator_btn">👉 BOOK THIS OPERATOR</string>
+    <string name="km_away">%1$s km away</string>
+
+    <string name="farm_name_hint">e.g. My North Field</string>
+    <string name="acres_hint">e.g. 2.5</string>
+
+    <string name="select_state_placeholder">Select State</string>
+    <string name="select_district_placeholder">Select District</string>
+    <string name="state_andhra">Andhra Pradesh</string>
+    <string name="state_telangana">Telangana</string>
+    <string name="state_karnataka">Karnataka</string>
+    <string name="state_tamilnadu">Tamil Nadu</string>
+    <string name="state_maharashtra">Maharashtra</string>
+    <string name="state_odisha">Odisha</string>
+    <string name="state_other">Other</string>
+
+    <string name="filter_nearest">Nearest</string>
+    <string name="filter_km_5">&lt; 5 km</string>
+    <string name="filter_km_10">&lt; 10 km</string>
+    <string name="filter_km_15">&lt; 15 km</string>
+    <string name="filter_km_20">&lt; 20 km</string>
+    <string name="filter_km_100">&lt; 100 km</string>
+
+    <string name="error_enter_name">Enter your name</string>
+    <string name="error_select_state">Please select state</string>
+    <string name="error_select_district">Please select district</string>
+    <string name="profile_saved_success">✅ Profile saved!</string>
+    <string name="saving_dots">Saving...</string>
+    <string name="get_started">Get Started</string>
+    <string name="onboard_title_1">Smart Spray.\nStronger Harvest.</string>
+    <string name="onboard_desc_1">Drone powered agri spray for\nhealthier crops &amp; higher yields.</string>
+    <string name="onboard_title_2">Advanced Technology\nfor Modern Farming</string>
+    <string name="onboard_desc_2">Precise spraying, reduced wastage\nand higher productivity.</string>
+    <string name="onboard_title_3">Better Spray.\nBetter Yield.</string>
+    <string name="onboard_desc_3">Cover more area in less time\nwith accurate &amp; efficient spraying.</string>
+
+    <string name="choose_pref_lang">Choose your preferred language</string>
+    <string name="apply_lang">✅ Apply Language</string>
+
+    <string name="latest_update">📸 Latest Update from Operator</string>
+    <string name="photo_sent_by">Photo sent by your drone operator</string>
+
+    <string name="filter_distance">📍 Filter by Distance:</string>
+    <string name="search_hint">🔍 Search by name...</string>
+    <string name="no_operators_found">No operators found</string>
+
+    <string name="bookings_desc">Track and manage your spray bookings</string>
+    <string name="filter_all">All</string>
+    <string name="filter_active">Active</string>
+    <string name="filter_done">Done</string>
+    <string name="filter_cancelled">Cancelled</string>
+
+    <string name="no_active_bookings">No active bookings</string>
+    <string name="no_completed_bookings">No completed bookings yet</string>
+    <string name="no_cancelled_bookings">No cancelled bookings</string>
+
+    <string name="edit_profile">✏️ Edit Profile</string>
+    <string name="full_name">Full Name *</string>
+    <string name="state_star">State *</string>
+    <string name="district_star">District *</string>
+    <string name="mandal">Mandal</string>
+    <string name="village_label">Village</string>
+    <string name="save_profile">💾 Save Profile</string>
+    <string name="select_language_btn">🌐 Select Language</string>
+    <string name="logout_btn">🚪 Logout</string>
+    <string name="full_name_hint">Enter your full name</string>
+    <string name="mandal_hint">Enter your mandal</string>
+    <string name="village_hint">Enter your village</string>
+    <string name="farmer">Farmer</string>
+    <string name="farm_label">Farm</string>
+
+    <string name="stat_acres_sprayed">Acres Sprayed</string>
+    <string name="stat_happy_farmers">Happy Farmers</string>
+    <string name="stat_satisfaction">Satisfaction</string>
+    <string name="stat_districts">Districts</string>
+    <string name="why_superbee">Why Choose Superbee?</string>
+    <string name="feature_precision_title">High Precision</string>
+    <string name="feature_precision_desc">99% efficiency</string>
+    <string name="feature_fast_title">Fast Operation</string>
+    <string name="feature_fast_desc">More area, less time</string>
+    <string name="feature_eco_title">Eco Friendly</string>
+    <string name="feature_eco_desc">Safe for crops</string>
+    <string name="feature_support_title">Expert Support</string>
+    <string name="feature_support_desc">Team here to help</string>
+    <string name="cancel_order">❌ Cancel Order</string>
+    <string name="book_again">🔄 Book Again</string>
+
+    <string name="good_morning">Good Morning! ☀️</string>
+    <string name="good_afternoon">Good Afternoon! 🌤️</string>
+    <string name="good_evening">Good Evening! 🌙</string>
+    <string name="satellite_view">Satellite View</string>
+    <string name="street_view">Street View</string>
 </resources>

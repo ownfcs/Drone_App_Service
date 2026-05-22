@@ -15,11 +15,14 @@ import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import org.osmdroid.config.Configuration
 import org.osmdroid.events.MapEventsReceiver
+import org.osmdroid.tileprovider.tilesource.OnlineTileSourceBase
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
+import org.osmdroid.util.MapTileIndex
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.MapEventsOverlay
 import org.osmdroid.views.overlay.Marker
+import com.google.android.material.floatingactionbutton.FloatingActionButton
 import java.util.Locale
 
 class MapPickerActivity : AppCompatActivity() {
@@ -32,13 +35,30 @@ class MapPickerActivity : AppCompatActivity() {
     private lateinit var btnConfirm: Button
     private lateinit var etSearch: EditText
     private lateinit var btnSearch: Button
+    private lateinit var fabLayers: FloatingActionButton
+    private lateinit var fabMyLocation: FloatingActionButton
+    private var isSatellite = false
     private var currentMarker: Marker? = null
+
+    // Google Satellite Source
+    private val googleSatellite = object : OnlineTileSourceBase(
+        "Google-Hybrid",
+        0, 20, 256, ".png",
+        arrayOf("https://mt0.google.com", "https://mt1.google.com", "https://mt2.google.com", "https://mt3.google.com")
+    ) {
+        override fun getTileURLString(pTileIndex: Long): String {
+            return baseUrl + "/vt/lyrs=y&x=" + MapTileIndex.getX(pTileIndex) + "&y=" + MapTileIndex.getY(pTileIndex) + "&z=" + MapTileIndex.getZoom(pTileIndex)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         // OSMDroid configuration
-        Configuration.getInstance().load(this, PreferenceManager.getDefaultSharedPreferences(this))
+        val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+        Configuration.getInstance().load(this, prefs)
+        // Using a standard browser User-Agent to avoid being blocked by tile servers
+        Configuration.getInstance().userAgentValue = "Mozilla/5.0 (Android; Mobile; rv:115.0) Gecko/115.0 Firefox/115.0"
 
         setContentView(R.layout.activity_map_picker)
 
@@ -47,10 +67,28 @@ class MapPickerActivity : AppCompatActivity() {
         btnConfirm = findViewById(R.id.btn_confirm_location)
         etSearch = findViewById(R.id.et_search_location)
         btnSearch = findViewById(R.id.btn_search)
+        fabLayers = findViewById(R.id.fab_layers)
+        fabMyLocation = findViewById(R.id.fab_my_location)
         map = findViewById(R.id.map)
 
         setupMap()
         setupSearch()
+
+        fabLayers.setOnClickListener {
+            isSatellite = !isSatellite
+            if (isSatellite) {
+                map.setTileSource(googleSatellite)
+                Toast.makeText(this, getString(R.string.satellite_view), Toast.LENGTH_SHORT).show()
+            } else {
+                map.setTileSource(TileSourceFactory.MAPNIK)
+                Toast.makeText(this, getString(R.string.street_view), Toast.LENGTH_SHORT).show()
+            }
+            map.invalidate() // Force redraw
+        }
+
+        fabMyLocation.setOnClickListener {
+            centerOnCurrentLocation()
+        }
 
         btnConfirm.setOnClickListener {
             if (selectedLat == 0.0 && selectedLng == 0.0) {
@@ -118,8 +156,16 @@ class MapPickerActivity : AppCompatActivity() {
     private fun setupMap() {
         map.setTileSource(TileSourceFactory.MAPNIK)
         map.setMultiTouchControls(true)
+        map.setUseDataConnection(true)
+        map.isVerticalMapRepetitionEnabled = false
+        map.isHorizontalMapRepetitionEnabled = false
+        map.setScrollableAreaLimitLatitude(85.0, -85.0, 0)
+        
         val mapController = map.controller
         mapController.setZoom(5.0)
+        map.minZoomLevel = 3.0
+        map.maxZoomLevel = 20.0
+
         val startPoint = GeoPoint(20.5937, 78.9629) // India
         mapController.setCenter(startPoint)
 

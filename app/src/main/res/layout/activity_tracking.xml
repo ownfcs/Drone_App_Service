@@ -247,7 +247,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="📸 Latest Update from Operator"
+                    android:text="@string/latest_update"
                     android:textStyle="bold"
                     android:textSize="15sp"
                     android:textColor="#212121"/>
@@ -264,7 +264,7 @@
                     android:id="@+id/tv_photo_label"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Photo sent by your drone operator"
+                    android:text="@string/photo_sent_by"
                     android:textColor="#9E9E9E"
                     android:textSize="12sp"
                     android:layout_marginTop="4dp"/>

@@ -4,21 +4,21 @@
     <item
         android:id="@+id/homeFragment"
         android:icon="@android:drawable/ic_menu_today"
-        android:title="Home"/>
+        android:title="@string/home"/>
 
     <item
         android:id="@+id/weatherFragment"
         android:icon="@android:drawable/ic_menu_compass"
-        android:title="Weather"/>
+        android:title="@string/weather"/>
 
     <item
         android:id="@+id/bookingsFragment"
         android:icon="@android:drawable/ic_menu_agenda"
-        android:title="Bookings"/>
+        android:title="@string/bookings"/>
 
     <item
         android:id="@+id/profileFragment"
         android:icon="@android:drawable/ic_menu_myplaces"
-        android:title="Profile"/>
+        android:title="@string/profile"/>
 
 </menu>

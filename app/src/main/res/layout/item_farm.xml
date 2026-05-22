@@ -67,7 +67,7 @@
         android:layout_width="match_parent"
         android:layout_height="44dp"
         android:layout_marginTop="10dp"
-        android:text="🚁 Book a Spray for this Farm"
+        android:text="@string/book_spray_now"
         android:textSize="13sp"
         android:textStyle="bold"
         android:textColor="@android:color/white"

@@ -34,12 +34,13 @@ class DspAdapter(
         private val btnMessage: Button = itemView.findViewById(R.id.btn_message)
 
         fun bind(dsp: DspItem) {
-            tvName.text = dsp.name
-            tvOwner.text = "Owner: ${dsp.ownerName}"
-            tvDrone.text = "Drone: ${dsp.droneModel}"
-            tvJobs.text = "${dsp.jobsCompleted} jobs"
+            val lang = LanguageUtils.getSavedLanguage(context)
+            tvName.text = LanguageUtils.localizeDynamicText(dsp.name, lang)
+            tvOwner.text = context.getString(R.string.owner_label_val, dsp.ownerName)
+            tvDrone.text = context.getString(R.string.drone_label_val, dsp.droneModel)
+            tvJobs.text = context.getString(R.string.jobs_label_val, dsp.jobsCompleted.toString())
             tvRating.text = "⭐ ${dsp.rating}"
-            tvRate.text = "₹${dsp.ratePerAcre}/acre"
+            tvRate.text = context.getString(R.string.rate_per_acre_val, dsp.ratePerAcre.toString())
 
             // Use the distance passed from the Activity
             if (dsp.distance != "N/A") {
@@ -83,7 +84,7 @@ class DspAdapter(
                         context.startActivity(intent)
                     } else {
                         Toast.makeText(context,
-                            "Phone not available",
+                            context.getString(R.string.phone_not_available),
                             Toast.LENGTH_SHORT).show()
                     }
                 }
@@ -100,12 +101,12 @@ class DspAdapter(
                         val intent = Intent(Intent.ACTION_VIEW).apply {
                             data = Uri.parse("sms:$phone")
                             putExtra("sms_body", 
-                                "Hi, I'm interested in your spray service")
+                                context.getString(R.string.interest_msg))
                         }
                         context.startActivity(intent)
                     } else {
                         Toast.makeText(context,
-                            "Phone not available",
+                            context.getString(R.string.phone_not_available),
                             Toast.LENGTH_SHORT).show()
                     }
                 }

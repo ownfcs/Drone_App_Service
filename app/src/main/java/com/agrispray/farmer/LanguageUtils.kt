@@ -37,4 +37,65 @@ object LanguageUtils {
 
         return context.createConfigurationContext(config)
     }
+
+    fun localizeDynamicText(text: String, languageCode: String): String {
+        if (languageCode == "en") return text
+
+        var localized = text
+
+        val translations = mapOf(
+            "hi" to mapOf(
+                "drones" to "ड्रोन्स",
+                "drone" to "ड्रोन",
+                "service" to "सेवा",
+                "services" to "सेवाएं",
+                "farm" to "खेत",
+                "mandal" to "मंडल",
+                "village" to "गाँव",
+                "district" to "ज़िला",
+                "state" to "राज्य"
+            ),
+            "te" to mapOf(
+                "drones" to "డ్రోన్స్",
+                "drone" to "డ్రోన్",
+                "service" to "సేవ",
+                "services" to "సేవలు",
+                "farm" to "పొలం",
+                "mandal" to "మండలం",
+                "village" to "గ్రామం",
+                "district" to "జిల్లా",
+                "state" to "రాష్ట్రం"
+            ),
+            "ta" to mapOf(
+                "drones" to "ட்ரோன்கள்",
+                "drone" to "ட்ரோன்",
+                "service" to "சேவை",
+                "services" to "சேவைகள்",
+                "farm" to "நிலம்",
+                "mandal" to "மண்டலம்",
+                "village" to "கிராமம்",
+                "district" to "மாவட்டம்",
+                "state" to "மாநிலம்"
+            ),
+            "or" to mapOf(
+                "drones" to "ଡ୍ରୋନ୍",
+                "drone" to "ଡ୍ରୋନ୍",
+                "service" to "ସେବା",
+                "services" to "ସେବା",
+                "farm" to "ଜମି",
+                "mandal" to "ମଣ୍ଡଳ",
+                "village" to "ଗ୍ରାମ",
+                "district" to "ଜିଲ୍ଲା",
+                "state" to "ରାଜ୍ୟ"
+            )
+        )
+
+        val langMap = translations[languageCode] ?: return text
+
+        langMap.forEach { (eng, loc) ->
+            localized = localized.replace(Regex("(?i)\\b$eng\\b"), loc)
+        }
+
+        return localized
+    }
 }

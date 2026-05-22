@@ -1,21 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">AgriSpray</string>
-    <string name="hello_farmer">ନମସ୍କାର, କୃଷକ</string>
+    <string name="hello_farmer">ନମସ୍କାର, କୃଷକ 👨‍🌾</string>
     <string name="what_today">ଆଜି ଆପଣ କଣ କରିବାକୁ ଚାହୁଛନ୍ତି?</string>
     <string name="book_spray">ସ୍ପ୍ରେ ବୁକ୍ କରନ୍ତୁ</string>
     <string name="my_farms">ମୋ ଜମି</string>
     <string name="recent_bookings">ସାମ୍ପ୍ରତିକ ବୁକିଂ</string>
+    <string name="see_all">ସବୁ ଦେଖନ୍ତୁ →</string>
     <string name="no_bookings">ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବୁକିଂ ନାହିଁ। ସ୍ପ୍ରେ ବୁକ୍ କରନ୍ତୁ!</string>
     <string name="home">ହୋମ୍</string>
+    <string name="weather">ପାଣିପାଗ</string>
     <string name="bookings">ବୁକିଂ</string>
     <string name="profile">ପ୍ରୋଫାଇଲ୍</string>
     <string name="my_bookings">ମୋ ବୁକିଂ</string>
     <string name="tap_booking">ସ୍ଥିତି ଦେଖିବାକୁ ବୁକିଂ ଉପରେ ଟ୍ୟାପ୍ କରନ୍ତୁ</string>
     <string name="welcome">ସ୍ୱାଗତ!</string>
+    <string name="farmer_app">କୃଷକ ଆପ୍</string>
+    <string name="welcome_farmer">ସ୍ୱାଗତ, କୃଷକ! 👋</string>
     <string name="enter_mobile">ଜାରି ରଖିବାକୁ ମୋବାଇଲ୍ ନମ୍ବର ଦିଅନ୍ତୁ</string>
     <string name="send_otp">OTP ପଠାନ୍ତୁ</string>
+    <string name="secured_by">🔒 ଫାୟାରବେସ୍ ଦ୍ୱାରା ସୁରକ୍ଷିତ</string>
     <string name="otp_verification">OTP ଯାଞ୍ଚ</string>
+    <string name="enter_otp">୬ ଅଙ୍କ ବିଶିଷ୍ଟ OTP ଦିଅନ୍ତୁ</string>
     <string name="verify_otp">OTP ଯାଞ୍ଚ କରନ୍ତୁ</string>
     <string name="add_new_farm">ନୂଆ ଜମି ଯୋଡ଼ନ୍ତୁ</string>
     <string name="farm_name">ଜମିର ନାମ</string>
@@ -63,6 +69,10 @@
     <string name="crop_wheat">ଗହମ</string>
     <string name="crop_sugarcane">ଆଖୁ</string>
     <string name="crop_maize">ମକା</string>
+    <string name="crop_corn">ମକା</string>
+    <string name="crop_pulses">ଡାଲି ଜାତୀୟ</string>
+    <string name="crop_vegetables">ପନିପରିବା</string>
+    <string name="time_select">ସମୟ ସ୍ଲଟ୍ ବାଛନ୍ତୁ</string>
     <string name="crop_soybean">ସୋୟାବିନ</string>
     <string name="crop_groundnut">ଚିନାବାଦାମ</string>
     <string name="crop_chilli">ଲଙ୍କା</string>
@@ -73,6 +83,7 @@
     <string name="status_on_way">ରାସ୍ତାରେ</string>
     <string name="status_in_progress">ଚାଲୁଅଛି</string>
     <string name="status_completed">ସମ୍ପୂର୍ଣ</string>
+    <string name="status_cancelled">ବାତିଲ</string>
     <string name="booking_sent">ବୁକିଂ ପଠାଗଲା!</string>
     <string name="request_sent">ଆପଣଙ୍କ ଅନୁରୋଧ ଅପରେଟରଙ୍କୁ ପଠାଗଲା</string>
 
@@ -94,4 +105,180 @@
     <string name="booking_confirmed_title">ବୁକିଂ ପଠାଗଲା!</string>
     <string name="select_operator">ଅପରେଟର୍ ବାଛନ୍ତୁ</string>
     <string name="jobs_completed">କାର୍ଯ୍ୟ ସମାପ୍ତ</string>
+    <string name="website_url">superbeeaeronautics.com</string>
+
+    <string name="weather_forecast">🌤️ ପାଣିପାଗ ପୂର୍ବାନୁମାନ</string>
+    <string name="error_weather">❌ ପାଣିପାଗ ଲୋଡ୍ କରିବାରେ ତ୍ରୁଟି</string>
+    <string name="loading">📍 ଲୋଡ୍ ହେଉଛି...</string>
+    <string name="today">ଆଜି</string>
+    <string name="current">ବର୍ତ୍ତମାନ</string>
+    <string name="feels_like">%s ପରି ଅନୁଭବ ହେଉଛି</string>
+    <string name="high">ସର୍ବାଧିକ: </string>
+    <string name="low">ସର୍ବନିମ୍ନ: </string>
+    <string name="checking_conditions">ସ୍ଥିତି ଯାଞ୍ଚ କରାଯାଉଛି...</string>
+    <string name="book_spray_now">🚁 ଏବେ ସ୍ପ୍ରେ ବୁକ୍ କରନ୍ତୁ</string>
+    <string name="five_day_forecast">୫-ଦିନର ପୂର୍ବାନୁମାନ</string>
+
+    <string name="good_spray_conditions">✅ ଏବେ ସ୍ପ୍ରେ କରିବା ପାଇଁ ଭଲ ସ୍ଥିତି ଅଛି!</string>
+    <string name="bad_spray_conditions">⚠️ ଏବେ ସ୍ପ୍ରେ କରିବା ପାଇଁ ଅନୁକୂଳ ନୁହେଁ</string>
+    <string name="humidity">💧 ଆର୍ଦ୍ରତା: %1$s%%</string>
+    <string name="wind_speed">🌬️ ପବନ: %1$s m/s</string>
+    <string name="temp_high_low">ସର୍ବାଧିକ: %1$s°C   ସର୍ବନିମ୍ନ: %2$s°C</string>
+
+    <string name="green_zone">ଗ୍ରୀନ୍ ଜୋନ୍</string>
+    <string name="yellow_zone">ୟେଲୋ ଜୋନ୍</string>
+    <string name="orange_zone">ଅରେଞ୍ଜ ଜୋନ୍</string>
+    <string name="red_zone">ରେଡ୍ ଜୋନ୍</string>
+    <string name="green_zone_desc">ଏହି ଅଞ୍ଚଳରେ ସ୍ପ୍ରେ ସେବା ବୁକ୍ କରିବା ସୁରକ୍ଷିତ</string>
+    <string name="yellow_zone_desc">ଏହି ଅଞ୍ଚଳରେ ସୀମିତ ଉପଲବ୍ଧତା</string>
+    <string name="orange_zone_desc">ଅଧିକ ଚାହିଦା, କିଛି ବିଳମ୍ବ ଆଶା କରନ୍ତୁ</string>
+    <string name="red_zone_desc">ଆପଣ ଏହି ଅଞ୍ଚଳରେ ବୁକ୍ କରିପାରିବେ ନାହିଁ</string>
+    <string name="red_zone_error">ଆପଣ ରେଡ୍ ଜୋନ୍‌ରେ ଅଛନ୍ତି | ଆପଣ ଏହି ଅଞ୍ଚଳରେ ବୁକ୍ କରିପାରିବେ ନାହିଁ | ଦୟାକରି ଅଞ୍ଚଳ ପରିବର୍ତ୍ତନ କରନ୍ତୁ ଏବଂ ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ |</string>
+
+    <string name="operator_name_label">ଅପରେଟର: %1$s</string>
+    <string name="rate_label_val">ଦର: ଏକର ପିଛା ₹%1$s</string>
+    <string name="location_details">📍 ସ୍ଥାନ ବିବରଣୀ</string>
+    <string name="address_details_star">🏠 ଠିକଣା ବିବରଣୀ *</string>
+    <string name="edit_btn">✏️ ସଂଶୋଧନ</string>
+    <string name="name_label">ନାମ: %1$s</string>
+    <string name="state_label">ରାଜ୍ୟ: %1$s</string>
+    <string name="district_label">ଜିଲ୍ଲା: %1$s</string>
+    <string name="mandal_label">ମଣ୍ଡଳ: %1$s</string>
+    <string name="village_label_val">ଗ୍ରାମ: %1$s</string>
+    <string name="share_live_location">📍 ଆପଣଙ୍କର ଲାଇଭ୍ ସ୍ଥାନ ସେୟାର କରନ୍ତୁ</string>
+    <string name="get_btn">📍 ପାଆନ୍ତୁ</string>
+    <string name="not_captured_yet">ଏପର୍ଯ୍ୟନ୍ତ ମିଳିନାହିଁ</string>
+    <string name="pick_on_map_btn">🗺️ ମାନଚିତ୍ରରେ ବାଛନ୍ତୁ</string>
+    <string name="not_selected_yet">ଏପର୍ଯ୍ୟନ୍ତ ବଛାଯାଇ ନାହିଁ</string>
+    <string name="num_acres_star">ଏକର ସଂଖ୍ୟା *</string>
+    <string name="crop_type_star">ଫସଲ ପ୍ରକାର *</string>
+    <string name="chemical_star">ରାସାୟନିକ / କୀଟନାଶକ *</string>
+    <string name="pref_date_star">ପସନ୍ଦିତ ତାରିଖ *</string>
+    <string name="pref_time_star">ପସନ୍ଦିତ ସମୟ ସ୍ଲଟ୍ *</string>
+    <string name="est_cost_label_full">ଅନୁମାନିତ ମୂଲ୍ୟ:</string>
+    <string name="confirm_booking_btn">✅ ବୁକିଂ ନିଶ୍ଚିତ କରନ୍ତୁ</string>
+    <string name="booking_dots">ବୁକିଂ ହେଉଛି...</string>
+    <string name="please_fill_all">ଦୟାକରି ସମସ୍ତ ଆବଶ୍ୟକୀୟ କ୍ଷେତ୍ର ପୂରଣ କରନ୍ତୁ</string>
+    <string name="please_capture_location">ଦୟାକରି ସ୍ଥାନ ଚିହ୍ନଟ କରନ୍ତୁ (ଲାଇଭ୍ କିମ୍ବା ମାନଚିତ୍ର)</string>
+
+    <string name="app_tagline">ପ୍ରତ୍ୟେକ କୃଷକଙ୍କ ପାଇଁ ସ୍ମାର୍ଟ ଡ୍ରୋନ୍ ସ୍ପ୍ରେୟିଂ</string>
+    <string name="company_name">ସୁପରବି ଏରୋନେଟିକ୍ସ ପ୍ରାଇଭେଟ ଲିମିଟେଡ୍ ଦ୍ୱାରା</string>
+
+    <string name="skip">ଛାଡ଼ନ୍ତୁ</string>
+    <string name="next">ଆଗକୁ →</string>
+    <string name="login_btn">ଲଗଇନ୍</string>
+    <string name="otp_sent_msg">ଆମେ ଆପଣଙ୍କ ନମ୍ବରକୁ ୬ ଅଙ୍କ ବିଶିଷ୍ଟ କୋଡ୍ ପଠାଇଛୁ</string>
+    <string name="verifying_dots">ଯାଞ୍ଚ କରାଯାଉଛି...</string>
+    <string name="get_started">ଆରମ୍ଭ କରନ୍ତୁ</string>
+    <string name="onboard_title_1">ସ୍ମାର୍ଟ ସ୍ପ୍ରେ |\nଶକ୍ତିଶାଳୀ ଅମଳ |</string>
+    <string name="onboard_desc_1">ସ୍ୱାସ୍ଥ୍ୟକର ଫସଲ ଏବଂ ଅଧିକ ଅମଳ ପାଇଁ\nଡ୍ରୋନ୍ ଚାଳିତ କୃଷି ସ୍ପ୍ରେ |</string>
+    <string name="onboard_title_2">ଆଧୁନିକ ଚାଷ ପାଇଁ\nଉନ୍ନତ ଜ୍ଞାନକୌଶଳ</string>
+    <string name="onboard_desc_2">ସଠିକ୍ ସ୍ପ୍ରେ, କମ୍ ଅପଚୟ\nଏବଂ ଅଧିକ ଉତ୍ପାଦନଶୀଳତା |</string>
+    <string name="onboard_title_3">ଉତ୍ତମ ସ୍ପ୍ରେ |\nଉତ୍ତମ ଅମଳ |</string>
+    <string name="onboard_desc_3">ସଠିକ୍ ଏବଂ ଦକ୍ଷ ସ୍ପ୍ରେ ସହିତ\nକମ୍ ସମୟ ମଧ୍ୟରେ ଅଧିକ ଅଞ୍ଚଳ କଭର୍ କରନ୍ତୁ |</string>
+
+    <string name="choose_pref_lang">ଆପଣଙ୍କର ପସନ୍ଦିତ ଭାଷା ବାଛନ୍ତୁ</string>
+    <string name="apply_lang">✅ ଭାଷା ପ୍ରୟୋଗ କରନ୍ତୁ</string>
+
+    <string name="latest_update">📸 ଅପରେଟରଙ୍କ ଠାରୁ ସର୍ବଶେଷ ଅପଡେଟ୍</string>
+    <string name="photo_sent_by">ଆପଣଙ୍କର ଡ୍ରୋନ୍ ଅପରେଟରଙ୍କ ଦ୍ୱାରା ପଠାଯାଇଥିବା ଫଟୋ</string>
+
+    <string name="filter_distance">📍 ଦୂରତା ଅନୁଯାୟୀ ଫିଲ୍ଟର୍ କରନ୍ତୁ:</string>
+    <string name="search_hint">🔍 ନାମ ଦ୍ୱାରା ଖୋଜନ୍ତୁ...</string>
+    <string name="no_operators_found">କୌଣସି ଅପରେଟର ମିଳିଲା ନାହିଁ</string>
+
+    <string name="bookings_desc">ଆପଣଙ୍କର ସ୍ପ୍ରେ ବୁକିଂ ଟ୍ରାକ୍ ଏବଂ ପରିଚାଳନା କରନ୍ତୁ</string>
+    <string name="filter_all">ସବୁ</string>
+    <string name="filter_active">ସକ୍ରିୟ</string>
+    <string name="filter_done">ସମ୍ପୂର୍ଣ</string>
+    <string name="filter_cancelled">ବାତିଲ</string>
+
+    <string name="no_active_bookings">କୌଣସି ସକ୍ରିୟ ବୁକିଂ ନାହିଁ</string>
+    <string name="no_completed_bookings">ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସମ୍ପୂର୍ଣ ବୁକିଂ ହୋଇନାହିଁ</string>
+    <string name="no_cancelled_bookings">କୌଣସି ବାତିଲ ବୁକିଂ ନାହିଁ</string>
+
+    <string name="edit_profile">✏️ ପ୍ରୋଫାଇଲ୍ ସଂଶୋଧନ କରନ୍ତୁ</string>
+    <string name="full_name">ପୁରା ନାମ *</string>
+    <string name="state_star">ରାଜ୍ୟ *</string>
+    <string name="district_star">ଜିଲ୍ଲା *</string>
+    <string name="mandal">ମଣ୍ଡଳ</string>
+    <string name="village_label">ଗ୍ରାମ</string>
+    <string name="save_profile">💾 ପ୍ରୋଫାଇଲ୍ ସଞ୍ୟୟ କରନ୍ତୁ</string>
+    <string name="select_language_btn">🌐 ଭାଷା ବାଛନ୍ତୁ</string>
+    <string name="logout_btn">🚪 ଲଗ୍ ଆଉଟ୍</string>
+    <string name="full_name_hint">ଆପଣଙ୍କର ପୁରା ନାମ ଦିଅନ୍ତୁ</string>
+    <string name="mandal_hint">ଆପଣଙ୍କର ମଣ୍ଡଳ ଦିଅନ୍ତୁ</string>
+    <string name="village_hint">ଆପଣଙ୍କର ଗ୍ରାମ ଦିଅନ୍ତୁ</string>
+    <string name="farmer">କୃଷକ</string>
+    <string name="farm_label">ଜମି</string>
+
+    <string name="book_spray_desc">ସ୍ଥାନୀୟ ଡ୍ରୋନ୍ ଅପରେଟର ଖୋଜନ୍ତୁ</string>
+    <string name="my_farms_desc">ଆପଣଙ୍କର ଜମି ସ୍ଥାନଗୁଡିକ ପରିଚାଳନା କରନ୍ତୁ</string>
+    <string name="stat_acres_sprayed">ଏକର ସ୍ପ୍ରେ କରାଯାଇଛି</string>
+    <string name="stat_happy_farmers">ଖୁସି କୃଷକ</string>
+    <string name="stat_satisfaction">ସନ୍ତୋଷଜନକ</string>
+    <string name="stat_districts">ଜିଲ୍ଲା</string>
+    <string name="why_superbee">ସୁପରବି କାହିଁକି ବାଛିବେ?</string>
+    <string name="feature_precision_title">ଉଚ୍ଚ ସଠିକତା</string>
+    <string name="feature_precision_desc">୯୯% ଦକ୍ଷତା</string>
+    <string name="feature_fast_title">ଦ୍ରୁତ କାର୍ଯ୍ୟ</string>
+    <string name="feature_fast_desc">ଅଧିକ ଅଞ୍ଚଳ, କମ୍ ସମୟ</string>
+    <string name="feature_eco_title">ପରିବେଶ ଅନୁକୂଳ</string>
+    <string name="feature_eco_desc">ଫସଲ ପାଇଁ ସୁରକ୍ଷିତ</string>
+    <string name="feature_support_title">ବିଶେଷଜ୍ଞ ସହାୟତା</string>
+    <string name="feature_support_desc">ସାହାଯ୍ୟ ପାଇଁ ଟିମ୍ ଏଠାରେ ଅଛନ୍ତି</string>
+    <string name="cancel_order">❌ ଅର୍ଡର ବାତିଲ କରନ୍ତୁ</string>
+    <string name="book_again">🔄 ପୁଣି ବୁକ୍ କରନ୍ତୁ</string>
+
+    <string name="good_morning">ଶୁଭ ସକାଳ! ☀️</string>
+    <string name="good_afternoon">ଶୁଭ ଅପରାହ୍ନ! 🌤️</string>
+    <string name="good_evening">ଶୁଭ ସନ୍ଧ୍ୟା! 🌙</string>
+
+    <string name="otp_sent_to">%1$s କୁ OTP ପଠାଗଲା</string>
+    <string name="resend_in">%1$ss ରେ OTP ପୁଣି ପଠାନ୍ତୁ</string>
+    <string name="go_back_resend">← ପୁଣି ପଠାଇବା ପାଇଁ ଫେରିଯାଆନ୍ତୁ</string>
+    <string name="login_success">ଲଗଇନ୍ ସଫଳ! ✅</string>
+    <string name="wrong_otp">ଭୁଲ୍ OTP | ଦୟାକରି ପୁଣି ଚେଷ୍տա କରନ୍ତୁ |</string>
+    <string name="session_expired">ଅଧିବେଶନ ସମାପ୍ତ ହୋଇଛି | ଦୟาକରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ |</string>
+    <string name="invalid_otp_format">ଅବୈଧ OTP ଫର୍ମାଟ୍</string>
+
+    <string name="owner_label_val">ମାଲିକ: %1$s</string>
+    <string name="drone_label_val">ଡ୍ରୋନ୍: %1$s</string>
+    <string name="jobs_label_val">%1$s କାର୍ଯ୍ୟ</string>
+    <string name="rate_per_acre_val">₹%1$s/ଏକର</string>
+    <string name="phone_not_available">ଫୋନ୍ ଉପଲବ୍ଧ ନାହିଁ</string>
+    <string name="interest_msg">ନମସ୍କାର, ମୁଁ ଆପଣଙ୍କର ସ୍ପ୍ରେ ସେବା ପାଇଁ ଆଗ୍ରହୀ</string>
+    <string name="distance_label">📍 ଦୂରତା:</string>
+    <string name="call_upper">📞 କଲ୍</string>
+    <string name="msg_upper">💬 ମେସେଜ୍</string>
+    <string name="book_operator_btn">👉 ଏହି ଅପରେଟରଙ୍କୁ ବୁକ୍ କରନ୍ତୁ</string>
+    <string name="km_away">%1$s କିମି ଦୂର</string>
+
+    <string name="farm_name_hint">ଯେମିତି: ମୋର ଉତ୍ତର ଜମି</string>
+    <string name="acres_hint">ଯେମିତି: ୨.୫</string>
+
+    <string name="select_state_placeholder">ରାଜ୍ୟ ବାଛନ୍ତୁ</string>
+    <string name="select_district_placeholder">ଜିଲ୍ଲା ବାଛନ୍ତୁ</string>
+    <string name="state_andhra">ଆନ୍ଧ୍ର ପ୍ରଦେش</string>
+    <string name="state_telangana">ତେଲେଙ୍ଗାନା</string>
+    <string name="state_karnataka">କର୍ଣ୍ଣାଟକ</string>
+    <string name="state_tamilnadu">ତାମିଲନାଡୁ</string>
+    <string name="state_maharashtra">ମହାରାଷ୍ଟ୍ର</string>
+    <string name="state_odisha">ଓଡ଼ିଶା</string>
+    <string name="state_other">ଅନ୍ୟାନ୍ୟ</string>
+
+    <string name="filter_nearest">ନିକଟତମ</string>
+    <string name="filter_km_5">&lt; ୫ କିମି</string>
+    <string name="filter_km_10">&lt; ୧୦ କିମି</string>
+    <string name="filter_km_15">&lt; ୧୫ କିମି</string>
+    <string name="filter_km_20">&lt; ୨୦ କିମି</string>
+    <string name="filter_km_100">&lt; ୧୦୦ କିମି</string>
+
+    <string name="error_enter_name">ଆପଣଙ୍କ ନାମ ଦିଅନ୍ତୁ</string>
+    <string name="error_select_state">ଦୟାକରି ରାଜ୍ୟ ବାଛନ୍ତୁ</string>
+    <string name="error_select_district">ଦୟାକରି ଜିଲ୍ଲା ବାଛନ୍ତୁ</string>
+    <string name="profile_saved_success">✅ ପ୍ରୋଫାଇଲ୍ ସଞ୍ଚୟ ହେଲା!</string>
+    <string name="saving_dots">ସଞ୍ଚୟ ହେଉଛି...</string>
+    <string name="satellite_view">ଉପଗ୍ରହ ଦୃଶ୍ୟ</string>
+    <string name="street_view">ରାସ୍ତା ଦୃଶ୍ୟ</string>
 </resources>

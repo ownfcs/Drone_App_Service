@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="time_slots_array">
+        <item>సమయ స్లాట్‌ను ఎంచుకోండి</item>
+        <item>ఉదయం 6:00 - ఉదయం 8:00</item>
+        <item>ఉదయం 8:00 - ఉదయం 10:00</item>
+        <item>ఉదయం 10:00 - మధ్యాహ్నం 12:00</item>
+        <item>మధ్యాహ్నం 2:00 - సాయంత్రం 4:00</item>
+        <item>సాయంత్రం 4:00 - సాయంత్రం 6:00</item>
+    </string-array>
+
+    <string-array name="districts_telangana">
+        <item>జిల్లాను ఎంచుకోండి</item>
+        <item>ఆదిలాబాద్</item>
+        <item>భద్రాద్రి కొత్తగూడెం</item>
+        <item>హైదరాబాద్</item>
+        <item>జగిత్యాల</item>
+        <item>జనగాం</item>
+        <item>జయశంకర్ భూపాలపల్లి</item>
+        <item>జోగులాంబ గద్వాల్</item>
+        <item>కామారెడ్డి</item>
+        <item>కరీంనగర్</item>
+        <item>ఖమ్మం</item>
+        <item>కుమురం భీమ్</item>
+        <item>మహబూబాబాద్</item>
+        <item>మహబూబ్‌నగర్</item>
+        <item>మంచిర్యాల</item>
+        <item>మెదక్</item>
+        <item>మేడ్చల్ మల్కాజిగిరి</item>
+        <item>ములుగు</item>
+        <item>నాగర్‌కర్నూల్</item>
+        <item>నల్గొండ</item>
+        <item>నారాయణపేట</item>
+        <item>నిర్మల్</item>
+        <item>నిజామాబాద్</item>
+        <item>పెద్దపల్లి</item>
+        <item>రాజన్న సిరిసిల్ల</item>
+        <item>రంగారెడ్డి</item>
+        <item>సంగారెడ్డి</item>
+        <item>సిద్దిపేట</item>
+        <item>సూర్యాపేట</item>
+        <item>వికారాబాద్</item>
+        <item>వనపర్తి</item>
+        <item>వరంగల్ రూరల్</item>
+        <item>వరంగల్ అర్బన్</item>
+        <item>యాదాద్రి భువనగిరి</item>
+    </string-array>
+
+    <string-array name="districts_andhra">
+        <item>జిల్లాను ఎంచుకోండి</item>
+        <item>అనకాపల్లి</item>
+        <item>అనంతపురం</item>
+        <item>బాపట్ల</item>
+        <item>చిత్తూరు</item>
+        <item>తూర్పు గోదావరి</item>
+        <item>ఏలూరు</item>
+        <item>గుంటూరు</item>
+        <item>కాకినాడ</item>
+        <item>కోనసీమ</item>
+        <item>కృష్ణ</item>
+        <item>కర్నూలు</item>
+        <item>మన్యం</item>
+        <item>ఎన్ టి రామారావు</item>
+        <item>నంద్యాల</item>
+        <item>నెల్లూరు</item>
+        <item>పల్నాడు</item>
+        <item>ప్రకాశం</item>
+        <item>శ్రీ బాలాజీ</item>
+        <item>శ్రీ సత్యసాయి</item>
+        <item>శ్రీకాకుళం</item>
+        <item>తిరుపతి</item>
+        <item>విశాఖపట్నం</item>
+        <item>విజయనగరం</item>
+        <item>పశ్చిమ గోదావరి</item>
+        <item>వైఎస్ఆర్ కడప</item>
+    </string-array>
+
+    <string-array name="districts_karnataka">
+        <item>జిల్లాను ఎంచుకోండి</item>
+        <item>బాగల్‌కోట్</item>
+        <item>బళ్లారి</item>
+        <item>బెల్గాం</item>
+        <item>బెంగళూరు గ్రామీణ</item>
+        <item>బెంగళూరు అర్బన్</item>
+        <item>బీదర్</item>
+        <item>చామరాజనగర్</item>
+        <item>చిక్కబల్లాపూర్</item>
+        <item>చిక్కమగళూరు</item>
+        <item>చిత్రదుర్గ</item>
+        <item>దక్షిణ కన్నడ</item>
+        <item>దావణగెరె</item>
+        <item>ధార్వాడ్</item>
+        <item>గడగ్</item>
+        <item>హాసన్</item>
+        <item>హావేరి</item>
+        <item>కలబురగి</item>
+        <item>కొడగు</item>
+        <item>కోలార్</item>
+        <item>కొప్పల్</item>
+        <item>మండ్య</item>
+        <item>మైసూర్</item>
+        <item>రాయచూర్</item>
+        <item>రామనగర</item>
+        <item>శివమొగ్గ</item>
+        <item>తుమకూరు</item>
+        <item>ఉడిపి</item>
+        <item>ఉత్తర కన్నడ</item>
+        <item>విజయపుర</item>
+        <item>యాద్గిర్</item>
+    </string-array>
+
+    <string-array name="districts_tamilnadu">
+        <item>జిల్లాను ఎంచుకోండి</item>
+        <item>అరియలూర్</item>
+        <item>చెంగల్పట్టు</item>
+        <item>చెన్నై</item>
+        <item>కోయంబత్తూరు</item>
+        <item>కడలూరు</item>
+        <item>ధర్మపురి</item>
+        <item>దిండిగల్</item>
+        <item>ఈరోడ్</item>
+        <item>కల్లకురిచి</item>
+        <item>కాంచీపురం</item>
+        <item>కన్యాకుమారి</item>
+        <item>కరూర్</item>
+        <item>కృష్ణగిరి</item>
+        <item>మదురై</item>
+        <item>మయిలాడుతురై</item>
+        <item>నాగపట్నం</item>
+        <item>నామక్కల్</item>
+        <item>నీలగిరి</item>
+        <item>పెరంబలూర్</item>
+        <item>పుదుకోట్టై</item>
+        <item>రామనాథపురం</item>
+        <item>రాణిపేట్</item>
+        <item>సేలం</item>
+        <item>శివగంగ</item>
+        <item>తెంకాసి</item>
+        <item>తంజావూరు</item>
+        <item>తేని</item>
+        <item>తూత్తుకుడి</item>
+        <item>తిరుచిరాపల్లి</item>
+        <item>తిరునెల్వేలి</item>
+        <item>తిరుపత్తూరు</item>
+        <item>తిరుప్పూర్</item>
+        <item>తిరువళ్లూరు</item>
+        <item>తిరువణ్ణామలై</item>
+        <item>తిరువారూర్</item>
+        <item>వెల్లూరు</item>
+        <item>విలుప్పురం</item>
+        <item>విరుదునగర్</item>
+    </string-array>
+
+    <string-array name="districts_maharashtra">
+        <item>జిల్లాను ఎంచుకోండి</item>
+        <item>అహ్మద్ నగర్</item>
+        <item>అకోలా</item>
+        <item>అమరావతి</item>
+        <item>ఔరంగబాద్</item>
+        <item>బీడ్</item>
+        <item>భండారా</item>
+        <item>బుల్దానా</item>
+        <item>చంద్రాపూర్</item>
+        <item>ధూలే</item>
+        <item>గడ్చిరోలి</item>
+        <item>గోండియా</item>
+        <item>హింగోలి</item>
+        <item>జల్గావ్</item>
+        <item>జల్నా</item>
+        <item>కొల్హాపూర్</item>
+        <item>లాతూర్</item>
+        <item>ముంబై సిటీ</item>
+        <item>ముంబై సబర్బన్</item>
+        <item>నాగ్‌పూర్</item>
+        <item>నాందేడ్</item>
+        <item>నందుర్బార్</item>
+        <item>నాసిక్</item>
+        <item>ఉస్మానాబాద్</item>
+        <item>పాల్ఘర్</item>
+        <item>పర్భాని</item>
+        <item>పూణే</item>
+        <item>రాయగడ్</item>
+        <item>రత్నగిరి</item>
+        <item>సాంగ్లీ</item>
+        <item>సతారా</item>
+        <item>సింధుదుర్గ్</item>
+        <item>సోలాపూర్</item>
+        <item>థానే</item>
+        <item>వార్ధా</item>
+        <item>వాషిమ్</item>
+        <item>యావత్మల్</item>
+    </string-array>
+
+    <string-array name="districts_odisha">
+        <item>జిల్లాను ఎంచుకోండి</item>
+        <item>అంగుల్</item>
+        <item>బలంగీర్</item>
+        <item>బాలాసోర్</item>
+        <item>బర్గఢ్</item>
+        <item>భద్రక్</item>
+        <item>బౌద్</item>
+        <item>కటక్</item>
+        <item>దేవ్‌ఘర్</item>
+        <item>ధేంకనల్</item>
+        <item>గజపతి</item>
+        <item>గంజాం</item>
+        <item>జగత్‌సింగ్‌పూర్</item>
+        <item>జాజ్‌పూర్</item>
+        <item>ఝార్సుగూడ</item>
+        <item>కలహండి</item>
+        <item>కంధమాల్</item>
+        <item>కేంద్రపారా</item>
+        <item>కెందుఝర్</item>
+        <item>ఖుర్దా</item>
+        <item>కోరాపుట్</item>
+        <item>మల్కనగిరి</item>
+        <item>మయూర్ భంజ్</item>
+        <item>నబరంగ్‌పూర్</item>
+        <item>నయాగర్</item>
+        <item>నువాపడా</item>
+        <item>పూరీ</item>
+        <item>రాయగడ</item>
+        <item>సంబల్పూర్</item>
+        <item>సుబర్ణపూర్</item>
+        <item>సుందర్‌గఢ్</item>
+    </string-array>
+</resources>

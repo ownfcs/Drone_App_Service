@@ -22,9 +22,9 @@ object ProfileCheckUtil {
                     // Profile is complete if name + state + district filled
                     val isComplete = name.isNotEmpty() &&
                             state.isNotEmpty() &&
-                            state != "Select State" &&
+                            !state.contains("Select", ignoreCase = true) &&
                             district.isNotEmpty() &&
-                            district != "Select District"
+                            !district.contains("Select", ignoreCase = true)
                     onResult(isComplete)
                 } else {
                     // No profile document = not complete

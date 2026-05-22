@@ -1,6 +1,5 @@
 package com.agrispray.farmer
 
-import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Bundle
@@ -31,11 +30,14 @@ class ProfileFragment : Fragment() {
     private lateinit var db: FirebaseFirestore
     private lateinit var auth: FirebaseAuth
     private lateinit var fusedLocationClient: FusedLocationProviderClient
+    /*
     private var currentLat  = 0.0
     private var currentLng  = 0.0
+    */
     private var savedState    = ""
     private var savedDistrict = ""
 
+    /*
     // Location permission launcher
     private val locationPermLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -46,6 +48,7 @@ class ProfileFragment : Fragment() {
             Toast.makeText(requireContext(), "Permission denied", Toast.LENGTH_SHORT).show()
         }
     }
+    */
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -72,9 +75,11 @@ class ProfileFragment : Fragment() {
         setupStateSpinner()
         loadProfile(uid)
 
+        /*
         binding.btnGetLocation.setOnClickListener {
             checkLocationPermission()
         }
+        */
 
         binding.btnSaveProfile.setOnClickListener {
             saveProfile(uid)
@@ -98,11 +103,14 @@ class ProfileFragment : Fragment() {
 
     private fun setupStateSpinner() {
         val states = listOf(
-            "Select State", "Andhra Pradesh", "Telangana",
-            "Karnataka", "Tamil Nadu", "Maharashtra",
-            "Odisha", "Chhattisgarh", "Madhya Pradesh",
-            "Gujarat", "Rajasthan", "Uttar Pradesh",
-            "Punjab", "Haryana", "Bihar", "West Bengal", "Other"
+            getString(R.string.select_state_placeholder),
+            getString(R.string.state_andhra),
+            getString(R.string.state_telangana),
+            getString(R.string.state_karnataka),
+            getString(R.string.state_tamilnadu),
+            getString(R.string.state_maharashtra),
+            getString(R.string.state_odisha),
+            getString(R.string.state_other)
         )
         setSpinnerData(binding.spinnerState, states)
 
@@ -125,6 +133,8 @@ class ProfileFragment : Fragment() {
 
         // Restore saved district
         if (savedDistrict.isNotEmpty()) {
+            // Find by exact match or localized match if possible
+            // For now, since district names are stored in English in DB, we use them as key
             val idx = districts.indexOf(savedDistrict)
             if (idx >= 0) {
                 binding.spinnerDistrict.setSelection(idx)
@@ -151,95 +161,22 @@ class ProfileFragment : Fragment() {
     // ── Districts ─────────────────────────────────────────────
 
     private fun getDistrictsForState(state: String): List<String> {
-        return when (state) {
-            "Telangana" -> listOf(
-                "Select District",
-                "Adilabad", "Bhadradri Kothagudem", "Hyderabad",
-                "Jagtial", "Jangaon", "Jayashankar Bhupalpally",
-                "Jogulamba Gadwal", "Kamareddy", "Karimnagar",
-                "Khammam", "Kumuram Bheem", "Mahabubabad",
-                "Mahabubnagar", "Mancherial", "Medak",
-                "Medchal Malkajgiri", "Mulugu", "Nagarkurnool",
-                "Nalgonda", "Narayanpet", "Nirmal", "Nizamabad",
-                "Peddapalli", "Rajanna Sircilla", "Rangareddy",
-                "Sangareddy", "Siddipet", "Suryapet",
-                "Vikarabad", "Wanaparthy", "Warangal Rural",
-                "Warangal Urban", "Yadadri Bhuvanagiri"
-            )
-            "Andhra Pradesh" -> listOf(
-                "Select District",
-                "Anakapalli", "Anantapur", "Bapatla", "Chittoor",
-                "East Godavari", "Eluru", "Guntur", "Kakinada",
-                "Konaseema", "Krishna", "Kurnool", "Manyam",
-                "N T Rama Rao", "Nandyal", "Nellore", "Palnadu",
-                "Prakasam", "Sri Balaji", "Sri Sathya Sai",
-                "Srikakulam", "Tirupati", "Visakhapatnam",
-                "Vizianagaram", "West Godavari", "YSR Kadapa"
-            )
-            "Karnataka" -> listOf(
-                "Select District",
-                "Bagalkot", "Ballari", "Belagavi", "Bengaluru Rural",
-                "Bengaluru Urban", "Bidar", "Chamarajanagar",
-                "Chikballapur", "Chikmagalur", "Chitradurga",
-                "Dakshina Kannada", "Davanagere", "Dharwad",
-                "Gadag", "Hassan", "Haveri", "Kalaburagi",
-                "Kodagu", "Kolar", "Koppal", "Mandya", "Mysuru",
-                "Raichur", "Ramanagara", "Shivamogga", "Tumakuru",
-                "Udupi", "Uttara Kannada", "Vijayapura", "Yadgir"
-            )
-            "Tamil Nadu" -> listOf(
-                "Select District",
-                "Ariyalur", "Chengalpattu", "Chennai", "Coimbatore",
-                "Cuddalore", "Dharmapuri", "Dindigul", "Erode",
-                "Kallakurichi", "Kancheepuram", "Kanyakumari",
-                "Karur", "Krishnagiri", "Madurai", "Mayiladuthurai",
-                "Nagapattinam", "Namakkal", "Nilgiris", "Perambalur",
-                "Pudukkottai", "Ramanathapuram", "Ranipet", "Salem",
-                "Sivaganga", "Tenkasi", "Thanjavur", "Theni",
-                "Thoothukudi", "Tiruchirappalli", "Tirunelveli",
-                "Tirupathur", "Tiruppur", "Tiruvallur",
-                "Tiruvannamalai", "Tiruvarur", "Vellore",
-                "Viluppuram", "Virudhunagar"
-            )
-            "Maharashtra" -> listOf(
-                "Select District",
-                "Ahmednagar", "Akola", "Amravati", "Aurangabad",
-                "Beed", "Bhandara", "Buldhana", "Chandrapur",
-                "Dhule", "Gadchiroli", "Gondia", "Hingoli",
-                "Jalgaon", "Jalna", "Kolhapur", "Latur",
-                "Mumbai City", "Mumbai Suburban", "Nagpur",
-                "Nanded", "Nandurbar", "Nashik", "Osmanabad",
-                "Palghar", "Parbhani", "Pune", "Raigad",
-                "Ratnagiri", "Sangli", "Satara", "Sindhudurg",
-                "Solapur", "Thane", "Wardha", "Washim", "Yavatmal"
-            )
-            "Odisha" -> listOf(
-                "Select District",
-                "Angul", "Balangir", "Balasore", "Bargarh",
-                "Bhadrak", "Boudh", "Cuttack", "Deogarh",
-                "Dhenkanal", "Gajapati", "Ganjam", "Jagatsinghpur",
-                "Jajpur", "Jharsuguda", "Kalahandi", "Kandhamal",
-                "Kendrapara", "Kendujhar", "Khordha", "Koraput",
-                "Malkangiri", "Mayurbhanj", "Nabarangpur",
-                "Nayagarh", "Nuapada", "Puri", "Rayagada",
-                "Sambalpur", "Subarnapur", "Sundargarh"
-            )
-            "Madhya Pradesh" -> listOf(
-                "Select District",
-                "Agar Malwa", "Alirajpur", "Anuppur", "Ashoknagar",
-                "Balaghat", "Barwani", "Betul", "Bhind", "Bhopal",
-                "Burhanpur", "Chhatarpur", "Chhindwara", "Damoh",
-                "Datia", "Dewas", "Dhar", "Dindori", "Guna",
-                "Gwalior", "Harda", "Hoshangabad", "Indore",
-                "Jabalpur", "Jhabua", "Katni", "Khandwa",
-                "Khargone", "Mandla", "Mandsaur", "Morena",
-                "Narsinghpur", "Neemuch", "Niwari", "Panna",
-                "Raisen", "Rajgarh", "Ratlam", "Rewa", "Sagar",
-                "Satna", "Sehore", "Seoni", "Shahdol", "Shajapur",
-                "Sheopur", "Shivpuri", "Sidhi", "Singrauli",
-                "Tikamgarh", "Ujjain", "Umaria", "Vidisha"
-            )
-            else -> listOf("Select District", "Other")
+        val placeholder = getString(R.string.select_district_placeholder)
+        
+        val arrayResId = when (state) {
+            getString(R.string.state_telangana), "Telangana" -> R.array.districts_telangana
+            getString(R.string.state_andhra), "Andhra Pradesh" -> R.array.districts_andhra
+            getString(R.string.state_karnataka), "Karnataka" -> R.array.districts_karnataka
+            getString(R.string.state_tamilnadu), "Tamil Nadu" -> R.array.districts_tamilnadu
+            getString(R.string.state_maharashtra), "Maharashtra" -> R.array.districts_maharashtra
+            getString(R.string.state_odisha), "Odisha" -> R.array.districts_odisha
+            else -> 0
+        }
+
+        return if (arrayResId != 0) {
+            resources.getStringArray(arrayResId).toList()
+        } else {
+            listOf(placeholder, "Other")
         }
     }
 
@@ -256,8 +193,10 @@ class ProfileFragment : Fragment() {
                         val mandal   = doc.getString("mandal")   ?: ""
                         val district = doc.getString("district") ?: ""
                         val state    = doc.getString("state")    ?: ""
+                        /*
                         val lat      = doc.getDouble("latitude")  ?: 0.0
                         val lng      = doc.getDouble("longitude") ?: 0.0
+                        */
 
                         b.etName.setText(name)
                         b.etMandal.setText(mandal)
@@ -276,6 +215,7 @@ class ProfileFragment : Fragment() {
                             } ?: 0
                         b.spinnerState.setSelection(stateIdx)
 
+                        /*
                         // Show saved location
                         if (lat != 0.0 && lng != 0.0) {
                             currentLat = lat
@@ -283,11 +223,13 @@ class ProfileFragment : Fragment() {
                             b.tvLocation.text =
                                 "%.4f, %.4f".format(lat, lng)
                         }
+                        */
                     }
                 }
             }
     }
 
+    /*
     // ── Location — gets FRESH GPS not cached ─────────────────
 
     private fun checkLocationPermission() {
@@ -346,6 +288,7 @@ class ProfileFragment : Fragment() {
                 "Permission denied", Toast.LENGTH_SHORT).show()
         }
     }
+    */
 
     // ── Save Profile ──────────────────────────────────────────
 
@@ -358,19 +301,19 @@ class ProfileFragment : Fragment() {
         val phone    = auth.currentUser?.phoneNumber ?: ""
 
         if (name.isEmpty()) {
-            binding.etName.error = "Enter your name"; return
+            binding.etName.error = getString(R.string.error_enter_name); return
         }
-        if (state == "Select State") {
+        if (state == getString(R.string.select_state_placeholder)) {
             Toast.makeText(requireContext(),
-                "Please select state", Toast.LENGTH_SHORT).show(); return
+                getString(R.string.error_select_state), Toast.LENGTH_SHORT).show(); return
         }
-        if (district == "Select District") {
+        if (district == getString(R.string.select_district_placeholder)) {
             Toast.makeText(requireContext(),
-                "Please select district", Toast.LENGTH_SHORT).show(); return
+                getString(R.string.error_select_district), Toast.LENGTH_SHORT).show(); return
         }
 
         binding.btnSaveProfile.isEnabled = false
-        binding.btnSaveProfile.text      = "Saving..."
+        binding.btnSaveProfile.text      = getString(R.string.saving_dots)
 
         val data = hashMapOf(
             "uid"       to uid,
@@ -379,20 +322,22 @@ class ProfileFragment : Fragment() {
             "district"  to district,
             "mandal"    to mandal,
             "village"   to village,
-            "phone"     to phone,
+            "phone"     to phone
+            /*
             "latitude"  to currentLat,
             "longitude" to currentLng
+            */
         )
 
         db.collection("users").document(uid)
             .set(data)
             .addOnSuccessListener {
                 binding.btnSaveProfile.isEnabled = true
-                binding.btnSaveProfile.text      = "💾 Save Profile"
+                binding.btnSaveProfile.text      = getString(R.string.save_profile)
                 binding.tvName.text              = name
 
                 Toast.makeText(requireContext(),
-                    "✅ Profile saved!", Toast.LENGTH_SHORT).show()
+                    getString(R.string.profile_saved_success), Toast.LENGTH_SHORT).show()
 
                 // ← ADD THIS: Unlock all tabs after profile complete
                 val homeActivity = activity as? HomeActivity

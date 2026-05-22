@@ -190,10 +190,10 @@ class BookingsFragment : Fragment() {
                     binding.containerEmpty.visibility = View.VISIBLE
                     binding.rvBookings.visibility     = View.GONE
                     binding.tvEmpty.text = when (currentFilter) {
-                        "ACTIVE"    -> "No active bookings"
-                        "COMPLETED" -> "No completed bookings yet"
-                        "CANCELLED" -> "No cancelled bookings"
-                        else        -> "No bookings yet\nTap Book a Spray!"
+                        "ACTIVE"    -> getString(R.string.no_active_bookings)
+                        "COMPLETED" -> getString(R.string.no_completed_bookings)
+                        "CANCELLED" -> getString(R.string.no_cancelled_bookings)
+                        else        -> getString(R.string.no_bookings)
                     }
                 } else {
                     binding.containerEmpty.visibility = View.GONE

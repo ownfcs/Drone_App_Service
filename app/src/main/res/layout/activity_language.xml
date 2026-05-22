@@ -19,7 +19,7 @@
             android:id="@+id/btn_back"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="← Back"
+            android:text="@string/back"
             android:textColor="@android:color/white"
             android:background="@android:color/transparent"/>
 
@@ -27,7 +27,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Select Language"
+            android:text="@string/select_language"
             android:textColor="@android:color/white"
             android:textSize="20sp"
             android:textStyle="bold"
@@ -47,7 +47,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Choose your preferred language"
+            android:text="@string/choose_pref_lang"
             android:textColor="#757575"
             android:textSize="14sp"
             android:layout_marginBottom="16dp"/>
@@ -106,7 +106,7 @@
             android:id="@+id/btn_apply_language"
             android:layout_width="match_parent"
             android:layout_height="56dp"
-            android:text="✅ Apply Language"
+            android:text="@string/apply_lang"
             android:textSize="16sp"
             android:textStyle="bold"
             android:textColor="@android:color/white"

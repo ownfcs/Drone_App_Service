@@ -86,9 +86,10 @@ class BookingConfirmActivity : BaseActivity() {
         timeSlot: String,
         estimate: Double
     ) {
+        val localizedCrop = Booking.localizeCrop(this, crop)
         binding.tvSummary.text = """
 ${getString(R.string.operator_label)}$dspName
-${getString(R.string.crop_label)}$crop
+${getString(R.string.crop_label)}$localizedCrop
 ${getString(R.string.acres_label)}$acres
 ${getString(R.string.chemical_label)}$chemical
 ${getString(R.string.date_label)}$date
