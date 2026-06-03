@@ -14,13 +14,13 @@ import android.widget.Spinner
 import android.widget.Toast
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.lifecycle.lifecycleScope
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
-import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.launch
 
 class DspListActivity : BaseActivity() {
 
-    private lateinit var db: FirebaseFirestore
     private lateinit var fusedLocationClient: FusedLocationProviderClient
 
     private var farmId = ""
@@ -42,7 +42,6 @@ class DspListActivity : BaseActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_dsp_list)
 
-        db = FirebaseFirestore.getInstance()
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
 
         farmId = intent.getStringExtra("farmId") ?: ""
@@ -65,7 +64,7 @@ class DspListActivity : BaseActivity() {
             if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
                 if (checkSelfPermission(android.Manifest.permission.ACCESS_FINE_LOCATION)
                     != android.content.pm.PackageManager.PERMISSION_GRANTED) {
-                    loadDspsFromFirestore()
+                    loadDspsFromPostgres()
                     return
                 }
             }
@@ -76,13 +75,13 @@ class DspListActivity : BaseActivity() {
                         farmerLatitude = location.latitude
                         farmerLongitude = location.longitude
                     }
-                    loadDspsFromFirestore()
+                    loadDspsFromPostgres()
                 }
                 .addOnFailureListener {
-                    loadDspsFromFirestore()
+                    loadDspsFromPostgres()
                 }
         } catch (e: Exception) {
-            loadDspsFromFirestore()
+            loadDspsFromPostgres()
         }
     }
 
@@ -182,46 +181,53 @@ class DspListActivity : BaseActivity() {
         }
     }
 
-    private fun loadDspsFromFirestore() {
+    private fun loadDspsFromPostgres() {
         findViewById<ProgressBar>(R.id.progress_dsps)?.visibility = View.VISIBLE
-        
-        db.collection("dsps").get().addOnSuccessListener { docs ->
-            findViewById<ProgressBar>(R.id.progress_dsps)?.visibility = View.GONE
-            allDspList.clear()
-            
-            for (doc in docs) {
-                val lat = doc.getDouble("operatorLatitude") ?: 0.0
-                val lng = doc.getDouble("operatorLongitude") ?: 0.0
-                
-                val distStr = if (farmerLatitude != 0.0 && lat != 0.0) {
-                    val results = FloatArray(1)
-                    Location.distanceBetween(farmerLatitude, farmerLongitude, lat, lng, results)
-                    getString(R.string.km_away, "%.1f".format(results[0] / 1000))
-                } else {
-                    "N/A"
-                }
 
-                allDspList.add(DspItem(
-                    id = doc.id,
-                    name = doc.getString("dspName") ?: "Unknown",
-                    ownerName = doc.getString("ownerName") ?: "",
-                    rating = (doc.getDouble("rating") ?: 0.0).toFloat(),
-                    jobsCompleted = doc.getLong("jobsCompleted")?.toInt() ?: 0,
-                    droneModel = doc.getString("droneModel") ?: "",
-                    ratePerAcre = doc.getDouble("ratePerAcre") ?: 0.0,
-                    latitude = lat,
-                    longitude = lng,
-                    distance = distStr
-                ))
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.getAllDsps()
+                findViewById<ProgressBar>(R.id.progress_dsps)?.visibility = View.GONE
+                
+                if (response.isSuccessful) {
+                    val dsps = response.body() ?: emptyList()
+                    allDspList.clear()
+                    
+                    for (dsp in dsps) {
+                        val lat = dsp.latitude ?: 0.0
+                        val lng = dsp.longitude ?: 0.0
+                        
+                        val distStr = if (farmerLatitude != 0.0 && lat != 0.0) {
+                            val results = FloatArray(1)
+                            Location.distanceBetween(farmerLatitude, farmerLongitude, lat, lng, results)
+                            getString(R.string.km_away, "%.1f".format(results[0] / 1000))
+                        } else {
+                            "N/A"
+                        }
+
+                        allDspList.add(DspItem(
+                            id = dsp.id,
+                            name = dsp.dspName ?: "Unknown",
+                            ownerName = dsp.ownerName ?: "",
+                            phone = dsp.phone ?: "",
+                            rating = dsp.rating ?: 0.0f,
+                            jobsCompleted = dsp.jobsCompleted ?: 0,
+                            droneModel = dsp.droneModel ?: "",
+                            ratePerAcre = dsp.ratePerAcre ?: 0.0,
+                            latitude = lat,
+                            longitude = lng,
+                            distance = distStr
+                        ))
+                    }
+                    
+                    // Sort by distance
+                    allDspList.sortBy { it.distance.split(" ")[0].toDoubleOrNull() ?: Double.MAX_VALUE }
+                    applyFilters()
+                }
+            } catch (e: Exception) {
+                findViewById<ProgressBar>(R.id.progress_dsps)?.visibility = View.GONE
+                Toast.makeText(this@DspListActivity, "Failed to load operators: ${e.message}", Toast.LENGTH_SHORT).show()
             }
-            
-            // Sort by distance
-            allDspList.sortBy { it.distance.split(" ")[0].toDoubleOrNull() ?: Double.MAX_VALUE }
-            
-            applyFilters()
-        }.addOnFailureListener {
-            findViewById<ProgressBar>(R.id.progress_dsps)?.visibility = View.GONE
-            Toast.makeText(this, "Failed to load operators", Toast.LENGTH_SHORT).show()
         }
     }
 }

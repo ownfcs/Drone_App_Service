@@ -281,4 +281,12 @@
     <string name="saving_dots">సేవ్ చేయబడుతోంది...</string>
     <string name="satellite_view">శాటిలైట్ వ్యూ</string>
     <string name="street_view">వీధి వ్యూ</string>
+    <string name="pick_farm_location">పొలం లొకేషన్ ఎంచుకోండి</string>
+    <string name="tap_map_instruction">👆 మీ పొలం లొకేషన్‌ను గుర్తించడానికి మ్యాప్‌పై నొక్కండి</string>
+    <string name="search_area_hint">గ్రామం లేదా ప్రాంతం కోసం వెతకండి...</string>
+    <string name="search_btn">వెతకండి</string>
+    <string name="confirm_location_btn">ఈ లొకేషన్‌ను నిర్ధారించండి</string>
+    <string name="selected_location_format">📍 ఎంపిక చేయబడింది: %1$.4f, %2$.4f\nసేవ్ చేయడానికి నిర్ధారించండిపై నొక్కండి</string>
+    <string name="location_not_found">లొకేషన్ కనుగొనబడలేదు. మరింత నిర్దిష్టమైన పేరుతో ప్రయత్నించండి.</string>
+    <string name="please_tap_map">లొకేషన్‌ను ఎంచుకోవడానికి దయచేసి మ్యాప్‌పై నొక్కండి</string>
 </resources>

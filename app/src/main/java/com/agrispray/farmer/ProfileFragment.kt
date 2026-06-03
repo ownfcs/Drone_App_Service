@@ -13,6 +13,7 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import com.agrispray.farmer.databinding.FragmentProfileBinding
 import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationCallback
@@ -27,7 +28,6 @@ class ProfileFragment : Fragment() {
 
     private var _binding: FragmentProfileBinding? = null
     private val binding get() = _binding!!
-    private lateinit var db: FirebaseFirestore
     private lateinit var auth: FirebaseAuth
     private lateinit var fusedLocationClient: FusedLocationProviderClient
     /*
@@ -63,7 +63,6 @@ class ProfileFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         auth                = FirebaseAuth.getInstance()
-        db                  = FirebaseFirestore.getInstance()
         fusedLocationClient = LocationServices.getFusedLocationProviderClient(
             requireActivity()
         )
@@ -183,112 +182,40 @@ class ProfileFragment : Fragment() {
     // ── Load Profile ─────────────────────────────────────────
 
     private fun loadProfile(uid: String) {
-        db.collection("users").document(uid)
-            .get()
-            .addOnSuccessListener { doc ->
-                _binding?.let { b ->
-                    if (doc != null && doc.exists()) {
-                        val name     = doc.getString("name")     ?: ""
-                        val village  = doc.getString("village")  ?: ""
-                        val mandal   = doc.getString("mandal")   ?: ""
-                        val district = doc.getString("district") ?: ""
-                        val state    = doc.getString("state")    ?: ""
-                        /*
-                        val lat      = doc.getDouble("latitude")  ?: 0.0
-                        val lng      = doc.getDouble("longitude") ?: 0.0
-                        */
+        lifecycleScope.launchWhenStarted {
+            try {
+                val response = RetrofitClient.api.getProfile(uid)
+                if (response.isSuccessful) {
+                    val user = response.body()
+                    _binding?.let { b ->
+                        if (user != null) {
+                            val name = user.name ?: ""
+                            val village = user.village ?: ""
+                            val mandal = user.mandal ?: ""
+                            val district = user.district ?: ""
+                            val state = user.state ?: ""
 
-                        b.etName.setText(name)
-                        b.etMandal.setText(mandal)
-                        b.etVillage.setText(village)
-                        b.tvName.text = name.ifEmpty { "Farmer" }
+                            b.etName.setText(name)
+                            b.etMandal.setText(mandal)
+                            b.etVillage.setText(village)
+                            b.tvName.text = name.ifEmpty { getString(R.string.farmer) }
 
-                        // Save to restore after spinner triggers
-                        savedDistrict = district
+                            // Save to restore after spinner triggers
+                            savedDistrict = district
 
-                        // Set state → triggers district update
-                        val stateAdapter = b.spinnerState.adapter
-                                as? ArrayAdapter<String>
-                        val stateIdx = (0 until (stateAdapter?.count ?: 0))
-                            .firstOrNull {
-                                stateAdapter?.getItem(it) == state
-                            } ?: 0
-                        b.spinnerState.setSelection(stateIdx)
-
-                        /*
-                        // Show saved location
-                        if (lat != 0.0 && lng != 0.0) {
-                            currentLat = lat
-                            currentLng = lng
-                            b.tvLocation.text =
-                                "%.4f, %.4f".format(lat, lng)
+                            // Set state → triggers district update
+                            val stateAdapter = b.spinnerState.adapter as? ArrayAdapter<String>
+                            val stateIdx = (0 until (stateAdapter?.count ?: 0))
+                                .firstOrNull { stateAdapter?.getItem(it) == state } ?: 0
+                            b.spinnerState.setSelection(stateIdx)
                         }
-                        */
                     }
                 }
+            } catch (e: Exception) {
+                android.util.Log.e("PROFILE", "Error loading profile from Postgres: ${e.message}")
             }
-    }
-
-    /*
-    // ── Location — gets FRESH GPS not cached ─────────────────
-
-    private fun checkLocationPermission() {
-        when {
-            ContextCompat.checkSelfPermission(
-                requireContext(),
-                Manifest.permission.ACCESS_FINE_LOCATION
-            ) == PackageManager.PERMISSION_GRANTED -> getFreshLocation()
-            else -> locationPermLauncher.launch(
-                Manifest.permission.ACCESS_FINE_LOCATION
-            )
         }
     }
-
-    private fun getFreshLocation() {
-        binding.btnGetLocation.isEnabled = false
-        binding.btnGetLocation.text      = "Getting..."
-        binding.tvLocation.text          = "Getting fresh location..."
-
-        try {
-            // Request fresh location — not cached
-            val locationRequest = LocationRequest.Builder(
-                Priority.PRIORITY_HIGH_ACCURACY, 1000
-            ).setMaxUpdates(1).build()
-
-            val locationCallback = object : LocationCallback() {
-                override fun onLocationResult(result: LocationResult) {
-                    val location = result.lastLocation
-                    if (location != null) {
-                        currentLat = location.latitude
-                        currentLng = location.longitude
-                        binding.tvLocation.text =
-                            "📍 %.6f, %.6f".format(currentLat, currentLng)
-                        binding.btnGetLocation.isEnabled = true
-                        binding.btnGetLocation.text      = "📍 Get"
-                        Toast.makeText(requireContext(),
-                            "✅ Fresh location captured!",
-                            Toast.LENGTH_SHORT).show()
-
-                        // Stop updates after getting location
-                        fusedLocationClient.removeLocationUpdates(this)
-                    }
-                }
-            }
-
-            fusedLocationClient.requestLocationUpdates(
-                locationRequest,
-                locationCallback,
-                Looper.getMainLooper()
-            )
-
-        } catch (e: SecurityException) {
-            binding.btnGetLocation.isEnabled = true
-            binding.btnGetLocation.text      = "📍 Get"
-            Toast.makeText(requireContext(),
-                "Permission denied", Toast.LENGTH_SHORT).show()
-        }
-    }
-    */
 
     // ── Save Profile ──────────────────────────────────────────
 
@@ -315,34 +242,38 @@ class ProfileFragment : Fragment() {
         binding.btnSaveProfile.isEnabled = false
         binding.btnSaveProfile.text      = getString(R.string.saving_dots)
 
-        val data = hashMapOf(
-            "uid"       to uid,
-            "name"      to name,
-            "state"     to state,
-            "district"  to district,
-            "mandal"    to mandal,
-            "village"   to village,
-            "phone"     to phone
-            /*
-            "latitude"  to currentLat,
-            "longitude" to currentLng
-            */
-        )
+        lifecycleScope.launchWhenStarted {
+            try {
+                val request = UserRequest(
+                    uid = uid,
+                    name = name,
+                    phone = phone,
+                    state = state,
+                    district = district,
+                    mandal = mandal,
+                    village = village,
+                    fcmToken = null // Token is handled during Login/OTP
+                )
 
-        db.collection("users").document(uid)
-            .set(data)
-            .addOnSuccessListener {
+                val response = RetrofitClient.api.saveProfile(request)
+                if (response.isSuccessful) {
+                    binding.btnSaveProfile.isEnabled = true
+                    binding.btnSaveProfile.text = getString(R.string.save_profile)
+                    binding.tvName.text = name
+
+                    Toast.makeText(requireContext(), getString(R.string.profile_saved_success), Toast.LENGTH_SHORT).show()
+
+                    val homeActivity = activity as? HomeActivity
+                    homeActivity?.onProfileCompleted()
+                } else {
+                    throw Exception("API Error: ${response.code()}")
+                }
+            } catch (e: Exception) {
                 binding.btnSaveProfile.isEnabled = true
-                binding.btnSaveProfile.text      = getString(R.string.save_profile)
-                binding.tvName.text              = name
-
-                Toast.makeText(requireContext(),
-                    getString(R.string.profile_saved_success), Toast.LENGTH_SHORT).show()
-
-                // ← ADD THIS: Unlock all tabs after profile complete
-                val homeActivity = activity as? HomeActivity
-                homeActivity?.onProfileCompleted()
+                binding.btnSaveProfile.text = getString(R.string.save_profile)
+                Toast.makeText(requireContext(), "Error saving to PostgreSQL: ${e.message}", Toast.LENGTH_SHORT).show()
             }
+        }
     }
 
     override fun onDestroyView() {

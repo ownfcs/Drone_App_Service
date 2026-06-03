@@ -5,25 +5,22 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.agrispray.farmer.databinding.ActivityTrackingBinding
-import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.launch
 
 class TrackingActivity : BaseActivity() {
 
     private lateinit var binding: ActivityTrackingBinding
-    private lateinit var db: FirebaseFirestore
     private var bookingId = ""
     private var operatorPhone = ""
     private var currentBooking: Booking? = null
-    private var bookingListener: com.google.firebase.firestore.ListenerRegistration? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityTrackingBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        db = FirebaseFirestore.getInstance()
         bookingId = intent.getStringExtra("bookingId") ?: ""
 
         binding.btnBack.setOnClickListener { finish() }
@@ -42,38 +39,32 @@ class TrackingActivity : BaseActivity() {
     private fun startTrackingBooking() {
         binding.progressTracking.visibility = View.VISIBLE
 
-        bookingListener = db.collection("bookings")
-            .document(bookingId)
-            .addSnapshotListener { snapshot, e ->
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.getBookingDetails(bookingId)
                 binding.progressTracking.visibility = View.GONE
-
-                if (e != null) {
-                    android.util.Log.e("TRACKING", "Listen failed.", e)
-                    return@addSnapshotListener
-                }
-
-                if (snapshot != null && snapshot.exists()) {
-                    // Manual parsing to be safe with data types
-                    try {
-                        val booking = Booking.fromSnapshot(snapshot)
-                        
+                
+                if (response.isSuccessful) {
+                    val booking = response.body()
+                    if (booking != null) {
                         currentBooking = booking
                         displayBookingDetails(booking)
                         
                         // Only fetch operator details once
                         if (operatorPhone.isEmpty()) {
-                            fetchOperatorDetails(booking.dspId)
+                            fetchOperatorDetails(booking.dspId ?: "")
                         }
-                    } catch (ex: Exception) {
-                        android.util.Log.e("TRACKING", "Error parsing booking: ${ex.message}")
                     }
                 }
+            } catch (e: Exception) {
+                binding.progressTracking.visibility = View.GONE
+                android.util.Log.e("TRACKING", "Error loading booking details: ${e.message}")
             }
+        }
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        bookingListener?.remove()
     }
 
     private fun displayBookingDetails(booking: Booking) {
@@ -81,7 +72,7 @@ class TrackingActivity : BaseActivity() {
         binding.tvCropType.text = "${getString(R.string.crop_label)}${booking.cropType}"
         binding.tvAcres.text = "${getString(R.string.acres_label)}${booking.acres}"
         binding.tvEstimate.text = "${getString(R.string.est_cost_label)}${"%.0f".format(booking.estimate)}"
-        binding.tvDate.text = "${getString(R.string.date_label)}${booking.date}"
+        binding.tvDate.text = "${getString(R.string.date_label)}${booking.bookingDate}"
 
         val statusSteps = listOf("REQUESTED", "CONFIRMED", "ON THE WAY", "IN PROGRESS", "COMPLETED")
         val currentIndex = statusSteps.indexOf(booking.status)
@@ -148,26 +139,24 @@ class TrackingActivity : BaseActivity() {
 
     // ← NEW FUNCTION
     private fun fetchOperatorDetails(dspId: String) {
-        db.collection("dsps")
-            .document(dspId)
-            .get()
-            .addOnSuccessListener { doc ->
-                if (doc.exists()) {
-                    val operatorName = doc.getString("dspName") ?: "Operator"
-                    val phone = doc.getString("phone") ?: ""
-                    
-                    binding.tvOperatorNameContact.text = operatorName
-                    binding.tvOperatorPhone.text = phone
-                    operatorPhone = phone
-
-                    android.util.Log.d("OPERATOR_CONTACT",
-                        "Fetched operator: $operatorName, Phone: $phone")
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.getDspDetails(dspId)
+                if (response.isSuccessful) {
+                    val dsp = response.body()
+                    if (dsp != null) {
+                        val operatorName = dsp.dspName ?: "Operator"
+                        val phone = dsp.phone ?: ""
+                        
+                        binding.tvOperatorNameContact.text = operatorName
+                        binding.tvOperatorPhone.text = phone
+                        operatorPhone = phone
+                    }
                 }
+            } catch (e: Exception) {
+                android.util.Log.e("OPERATOR_CONTACT", "Error fetching operator: ${e.message}")
             }
-            .addOnFailureListener { e ->
-                android.util.Log.e("OPERATOR_CONTACT",
-                    "Error fetching operator: ${e.message}")
-            }
+        }
     }
 
     // ← NEW FUNCTION
@@ -215,27 +204,29 @@ class TrackingActivity : BaseActivity() {
     }
 
     private fun checkPaymentBeforeViewingReport() {
-        db.collection("bookings")
-            .document(bookingId)
-            .get()
-            .addOnSuccessListener { doc ->
-                val paymentStatus = doc?.getString("paymentStatus") ?: "PENDING"
-
-                if (paymentStatus == "PAID") {
-                    val intent = Intent(this, SprayReportActivity::class.java)
-                    intent.putExtra("bookingId", bookingId)
-                    startActivity(intent)
-                } else {
-                    Toast.makeText(this,
-                        "Complete payment to view report",
-                        Toast.LENGTH_SHORT).show()
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.getBookingDetails(bookingId)
+                if (response.isSuccessful) {
+                    val paymentStatus = response.body()?.paymentStatus ?: "PENDING"
+                    if (paymentStatus == "PAID") {
+                        val intent = Intent(this@TrackingActivity, SprayReportActivity::class.java)
+                        intent.putExtra("bookingId", bookingId)
+                        startActivity(intent)
+                    } else {
+                        Toast.makeText(this@TrackingActivity, "Complete payment to view report", Toast.LENGTH_SHORT).show()
+                    }
                 }
+            } catch (e: Exception) {
+                Toast.makeText(this@TrackingActivity, "Error checking payment: ${e.message}", Toast.LENGTH_SHORT).show()
             }
+        }
     }
 
     private fun rateService() {
         val intent = Intent(this, RatingActivity::class.java)
         intent.putExtra("bookingId", bookingId)
+        intent.putExtra("dspId", currentBooking?.dspId)
         startActivity(intent)
     }
 }

@@ -281,4 +281,12 @@
     <string name="saving_dots">சேமிக்கப்படுகிறது...</string>
     <string name="satellite_view">செயற்கைக்கோள் காட்சி</string>
     <string name="street_view">தெருக் காட்சி</string>
+    <string name="pick_farm_location">நிலத்தின் இருப்பிடத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="tap_map_instruction">👆 உங்கள் நிலத்தின் இருப்பிடத்தைக் குறிக்க வரைபடத்தில் தட்டவும்</string>
+    <string name="search_area_hint">கிராமம் அல்லது பகுதியைத் தேடுங்கள்...</string>
+    <string name="search_btn">தேடு</string>
+    <string name="confirm_location_btn">இந்த இருப்பிடத்தை உறுதிப்படுத்தவும்</string>
+    <string name="selected_location_format">📍 தேர்ந்தெடுக்கப்பட்டது: %1$.4f, %2$.4f\nசேமிக்க உறுதிப்படுத்து என்பதைத் தட்டவும்</string>
+    <string name="location_not_found">இருப்பிடம் கிடைக்கவில்லை. இன்னும் குறிப்பிட்ட பெயரை முயற்சிக்கவும்.</string>
+    <string name="please_tap_map">இருப்பிடத்தைத் தேர்ந்தெடுக்க வரைபடத்தில் தட்டவும்</string>
 </resources>

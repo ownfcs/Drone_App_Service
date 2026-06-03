@@ -8,7 +8,7 @@ object NotificationHelper {
 
     // Call this when DSP updates status
     // This uses Firebase Cloud Functions to send FCM
-    fun sendStatusNotification(
+    suspend fun sendStatusNotification(
         fcmToken : String,
         status   : String,
         dspName  : String,
@@ -27,7 +27,7 @@ object NotificationHelper {
     }
 
     // Call this when Farmer books a new order
-    fun sendNewBookingNotification(
+    suspend fun sendNewBookingNotification(
         fcmToken : String,
         farmerName: String,
         crop: String,

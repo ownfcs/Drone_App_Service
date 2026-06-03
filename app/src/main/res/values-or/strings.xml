@@ -281,4 +281,12 @@
     <string name="saving_dots">ସଞ୍ଚୟ ହେଉଛି...</string>
     <string name="satellite_view">ଉପଗ୍ରହ ଦୃଶ୍ୟ</string>
     <string name="street_view">ରାସ୍ତା ଦୃଶ୍ୟ</string>
+    <string name="pick_farm_location">ଜମିର ଅବସ୍ଥିତି ବାଛନ୍ତୁ</string>
+    <string name="tap_map_instruction">👆 ଆପଣଙ୍କ ଜମିର ଅବସ୍ଥିତି ଚିହ୍ନଟ କରିବାକୁ ମାନଚିତ୍ରରେ ଟ୍ୟାପ୍ କରନ୍ତୁ</string>
+    <string name="search_area_hint">ଗ୍ରାମ କିମ୍ବା ଅଞ୍ଚଳ ଖୋଜନ୍ତୁ...</string>
+    <string name="search_btn">ଖୋଜନ୍ତୁ</string>
+    <string name="confirm_location_btn">ଏହି ଅବସ୍ଥିତିକୁ ନିଶ୍ଚିତ କରନ୍ତୁ</string>
+    <string name="selected_location_format">📍 ଚୟନ କରାଯାଇଛି: %1$.4f, %2$.4f\nସଞ୍ଚୟ କରିବାକୁ ନିଶ୍ଚିତ କରନ୍ତୁ ଉପରେ ଟ୍ୟାପ୍ କରନ୍ତୁ</string>
+    <string name="location_not_found">ଅବସ୍ଥିତି ମିଳିଲା ନାହିଁ। ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ନାମ ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="please_tap_map">ଅବସ୍ଥିତି ବାଛିବା ପାଇଁ ଦୟାକରି ମାନଚିତ୍ରରେ ଟ୍ୟାପ୍ କରନ୍ତୁ</string>
 </resources>

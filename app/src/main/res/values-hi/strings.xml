@@ -280,4 +280,12 @@
     <string name="good_evening">शुभ संध्या! 🌙</string>
     <string name="satellite_view">सैटेलाइट व्यू</string>
     <string name="street_view">स्ट्रीट व्यू</string>
+    <string name="pick_farm_location">खेत का स्थान चुनें</string>
+    <string name="tap_map_instruction">👆 अपने खेत के स्थान को चिह्नित करने के लिए मानचित्र पर टैप करें</string>
+    <string name="search_area_hint">गाँव या क्षेत्र खोजें...</string>
+    <string name="search_btn">खोजें</string>
+    <string name="confirm_location_btn">इस स्थान की पुष्टि करें</string>
+    <string name="selected_location_format">📍 चयनित: %1$.4f, %2$.4f\nसहेजने के लिए पुष्टि पर टैप करें</string>
+    <string name="location_not_found">स्थान नहीं मिला। अधिक विशिष्ट नाम का प्रयास करें।</string>
+    <string name="please_tap_map">स्थान चुनने के लिए कृपया मानचित्र पर टैप करें</string>
 </resources>

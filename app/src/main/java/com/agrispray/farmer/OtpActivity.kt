@@ -5,12 +5,12 @@ import android.os.Bundle
 import android.os.CountDownTimer
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.agrispray.farmer.databinding.ActivityOtpBinding
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
 import com.google.firebase.auth.PhoneAuthCredential
 import com.google.firebase.auth.PhoneAuthProvider
-import com.google.firebase.firestore.FirebaseFirestore
 
 class OtpActivity : BaseActivity() {
 
@@ -118,10 +118,14 @@ class OtpActivity : BaseActivity() {
         com.google.firebase.messaging.FirebaseMessaging
             .getInstance().token
             .addOnSuccessListener { token ->
-                FirebaseFirestore.getInstance()
-                    .collection("users")
-                    .document(uid)
-                    .update("fcmToken", token)
+                lifecycleScope.launchWhenStarted {
+                    try {
+                        RetrofitClient.api.updateFcmToken(uid, token)
+                        android.util.Log.d("FCM_TOKEN", "✅ Token saved to Postgres!")
+                    } catch (e: Exception) {
+                        android.util.Log.e("FCM_TOKEN", "❌ Error saving token: ${e.message}")
+                    }
+                }
             }
     }
     private fun startCountdown() {

@@ -4,6 +4,7 @@ data class DspItem(
     val id: String,
     val name: String,
     val ownerName: String,
+    val phone: String = "",
     val rating: Float,
     val jobsCompleted: Int,
     val droneModel: String,

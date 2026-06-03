@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F5F5F5">
@@ -168,6 +169,7 @@
                     android:textSize="11sp"
                     android:textColor="@android:color/white"
                     android:background="@drawable/bg_button_green"
+                    app:backgroundTint="@null"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"/>
 
@@ -270,6 +272,7 @@
                     android:textStyle="bold"
                     android:textColor="@android:color/white"
                     android:background="@drawable/bg_button_green"
+                    app:backgroundTint="@null"
                     android:paddingStart="16dp"
                     android:paddingEnd="16dp"/>
 
@@ -302,7 +305,8 @@
                 android:textSize="14sp"
                 android:textStyle="bold"
                 android:textColor="@android:color/white"
-                android:background="@drawable/bg_button_green"/>
+                android:background="@drawable/bg_button_green"
+                app:backgroundTint="@null"/>
 
             <TextView
                 android:id="@+id/tv_map_location_status"
@@ -393,11 +397,14 @@
                 android:id="@+id/et_date"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
-                android:hint="e.g. 2024-06-15"
+                android:hint="@string/select_date"
                 android:inputType="date"
                 android:background="@drawable/bg_edittext"
                 android:paddingStart="12dp"
                 android:paddingEnd="12dp"
+                android:drawableEnd="@android:drawable/ic_menu_my_calendar"
+                android:drawablePadding="8dp"
+                android:drawableTint="@color/green_primary"
                 android:layout_marginBottom="16dp"/>
 
             <TextView
@@ -458,6 +465,7 @@
             android:textStyle="bold"
             android:textColor="@android:color/white"
             android:background="@drawable/bg_button_green"
+            app:backgroundTint="@null"
             android:layout_marginBottom="24dp"/>
 
     </LinearLayout>

@@ -24,35 +24,37 @@ class BookingAdapter(
             
             // Transliterate/Localize DSP Name
             val lang = LanguageUtils.getSavedLanguage(context)
-            binding.tvDspName.text = "🚁 ${LanguageUtils.localizeDynamicText(booking.dspName, lang)}"
+            binding.tvDspName.text = "🚁 ${LanguageUtils.localizeDynamicText(booking.dspName ?: "", lang)}"
 
             // Localize Farm Name if it's the default "Farm" or empty
-            val localizedFarmName = if (booking.farmName.isEmpty() || booking.farmName.equals("Farm", ignoreCase = true)) {
+            val bFarmName = booking.farmName ?: ""
+            val localizedFarmName = if (bFarmName.isEmpty() || bFarmName.equals("Farm", ignoreCase = true)) {
                 context.getString(R.string.farm_label)
             } else {
-                LanguageUtils.localizeDynamicText(booking.farmName, lang)
+                LanguageUtils.localizeDynamicText(bFarmName, lang)
             }
 
             binding.tvFarmCrop.text = "$localizedFarmName • ${booking.getLocalizedCrop(context)}"
-            binding.tvAcres.text    = "${booking.acres} ${context.getString(R.string.acres_short)}"
-            binding.tvAmount.text   = "₹${"%.0f".format(booking.estimate)}"
-            binding.tvDate.text     = booking.date
+            binding.tvAcres.text    = "${booking.acres ?: 0.0} ${context.getString(R.string.acres_short)}"
+            binding.tvAmount.text   = "₹${"%.0f".format(booking.estimate ?: 0.0)}"
+            binding.tvDate.text     = booking.bookingDate ?: ""
 
             val (statusText, statusColor, statusBg) =
-                getStatusStyle(booking.status)
+                getStatusStyle(booking.status ?: "REQUESTED")
             binding.tvStatus.text = statusText
             binding.tvStatus.setTextColor(Color.parseColor(statusColor))
             binding.tvStatus.setBackgroundColor(
                 Color.parseColor(statusBg))
 
             // Show action buttons based on status
-            if (booking.status == "REQUESTED") {
+            val bStatus = booking.status ?: "REQUESTED"
+            if (bStatus == "REQUESTED") {
                 // Show Cancel button for REQUESTED orders
                 binding.btnRebook.visibility = View.GONE
                 binding.btnDelete.visibility = View.GONE
                 binding.btnCancel.visibility = View.VISIBLE  // ← NEW
-            } else if (booking.status == "COMPLETED" ||
-                booking.status == "CANCELLED") {
+            } else if (bStatus == "COMPLETED" ||
+                bStatus == "CANCELLED") {
                 // Show Rebook and Delete for completed/cancelled
                 binding.btnRebook.visibility = View.VISIBLE
                 binding.btnDelete.visibility = View.VISIBLE

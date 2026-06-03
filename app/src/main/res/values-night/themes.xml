@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.AgriSpray" parent="Theme.AppCompat.Light.NoActionBar">
+    <!-- Force Light theme even when phone is in Dark Mode -->
+    <style name="Theme.AgriSpray" parent="Theme.MaterialComponents.Light.NoActionBar.Bridge">
         <item name="colorPrimary">#2E7D32</item>
         <item name="colorPrimaryDark">#1B5E20</item>
         <item name="colorAccent">#FF6F00</item>

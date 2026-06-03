@@ -19,7 +19,7 @@
             android:id="@+id/btn_cancel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="← Back"
+            android:text="@string/back"
             android:textColor="@android:color/white"
             android:background="@android:color/transparent"/>
 
@@ -27,7 +27,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="📍 Pick Farm Location"
+            android:text="@string/pick_farm_location"
             android:textColor="@android:color/white"
             android:textSize="18sp"
             android:textStyle="bold"
@@ -40,7 +40,7 @@
         android:id="@+id/tv_instruction"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="👆 Tap on the map to mark your farm location"
+        android:text="@string/tap_map_instruction"
         android:textColor="#212121"
         android:textSize="14sp"
         android:gravity="center"
@@ -60,7 +60,7 @@
             android:layout_width="0dp"
             android:layout_height="48dp"
             android:layout_weight="1"
-            android:hint="Search village or area..."
+            android:hint="@string/search_area_hint"
             android:background="@drawable/bg_edittext"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
@@ -71,9 +71,10 @@
             android:id="@+id/btn_search"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
-            android:text="Search"
+            android:text="@string/search_btn"
             android:layout_marginStart="8dp"
             android:background="@drawable/bg_button_green"
+            app:backgroundTint="@null"
             android:textColor="@android:color/white"/>
 
     </LinearLayout>
@@ -122,11 +123,12 @@
         android:id="@+id/btn_confirm_location"
         android:layout_width="match_parent"
         android:layout_height="56dp"
-        android:text="✅ Confirm This Location"
+        android:text="@string/confirm_location_btn"
         android:textSize="16sp"
         android:textStyle="bold"
         android:textColor="@android:color/white"
         android:background="@drawable/bg_button_green"
+        app:backgroundTint="@null"
         android:enabled="false"
         android:alpha="0.6"/>
 

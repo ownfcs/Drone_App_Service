@@ -7,6 +7,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
+import androidx.lifecycle.lifecycleScope
 import com.agrispray.farmer.databinding.ActivityHomeBinding
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
@@ -117,20 +118,14 @@ class HomeActivity : BaseActivity() {
                     "Token: ${token.take(30)}..."
                 )
 
-                com.google.firebase.firestore.FirebaseFirestore
-                    .getInstance()
-                    .collection("users")
-                    .document(uid)
-                    .set(
-                        mapOf("fcmToken" to token),
-                        com.google.firebase.firestore.SetOptions.merge()
-                    )
-                    .addOnSuccessListener {
-                        android.util.Log.d(
-                            "FCM_TOKEN",
-                            "✅ Token saved!"
-                        )
+                lifecycleScope.launchWhenStarted {
+                    try {
+                        RetrofitClient.api.updateFcmToken(uid, token)
+                        android.util.Log.d("FCM_TOKEN", "✅ Token saved to Postgres!")
+                    } catch (e: Exception) {
+                        android.util.Log.e("FCM_TOKEN", "❌ Error saving token: ${e.message}")
                     }
+                }
             }
             .addOnFailureListener {
                 // Token expired — delete and get new one

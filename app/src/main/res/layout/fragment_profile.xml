@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView
     xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F5F5F5">
@@ -213,7 +214,8 @@
                 android:textSize="16sp"
                 android:textStyle="bold"
                 android:textColor="@android:color/white"
-                android:background="@drawable/bg_button_green"/>
+                android:background="@drawable/bg_button_green"
+                app:backgroundTint="@null"/>
 
         </LinearLayout>
 
@@ -236,6 +238,7 @@
                 android:textSize="15sp"
                 android:textColor="#212121"
                 android:background="@drawable/bg_card_white"
+                app:backgroundTint="@null"
                 android:gravity="start|center_vertical"
                 android:paddingStart="16dp"/>
 
@@ -252,6 +255,7 @@
                 android:textSize="15sp"
                 android:textColor="#D32F2F"
                 android:background="@drawable/bg_card_white"
+                app:backgroundTint="@null"
                 android:gravity="start|center_vertical"
                 android:paddingStart="16dp"/>
 

@@ -92,7 +92,7 @@ class MapPickerActivity : AppCompatActivity() {
 
         btnConfirm.setOnClickListener {
             if (selectedLat == 0.0 && selectedLng == 0.0) {
-                Toast.makeText(this, "Please tap on the map to select location", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.please_tap_map), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
             val result = Intent()
@@ -140,13 +140,13 @@ class MapPickerActivity : AppCompatActivity() {
                 
                 btnConfirm.isEnabled = true
                 btnConfirm.alpha = 1.0f
-                tvInstruction.text = "📍 Selected: %.4f, %.4f\nTap confirm to save".format(selectedLat, selectedLng)
+                tvInstruction.text = getString(R.string.selected_location_format, selectedLat, selectedLng)
                 
                 // Hide keyboard
                 val imm = getSystemService(android.content.Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager
                 imm.hideSoftInputFromWindow(etSearch.windowToken, 0)
             } else {
-                Toast.makeText(this, "Location not found. Try a more specific name.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.location_not_found), Toast.LENGTH_SHORT).show()
             }
         } catch (e: Exception) {
             Toast.makeText(this, "Search error: ${e.message}", Toast.LENGTH_SHORT).show()
@@ -177,7 +177,7 @@ class MapPickerActivity : AppCompatActivity() {
                     updateMarker(p)
                     btnConfirm.isEnabled = true
                     btnConfirm.alpha = 1.0f
-                    tvInstruction.text = "📍 Selected: %.4f, %.4f\nTap confirm to save".format(selectedLat, selectedLng)
+                    tvInstruction.text = getString(R.string.selected_location_format, selectedLat, selectedLng)
                 }
                 return true
             }

@@ -5,18 +5,19 @@ import android.os.Bundle
 import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.agrispray.farmer.databinding.ActivityFarmSetupBinding
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
+import java.util.UUID
 
 class FarmSetupActivity : BaseActivity() {
 
     private lateinit var binding: ActivityFarmSetupBinding
-    private lateinit var db: FirebaseFirestore
     private lateinit var auth: FirebaseAuth
     private lateinit var farmAdapter: FarmAdapter
+    private val farmList = mutableListOf<Farm>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,7 +28,6 @@ class FarmSetupActivity : BaseActivity() {
             android.view.WindowManager.LayoutParams.SOFT_INPUT_ADJUST_PAN
         )
 
-        db   = FirebaseFirestore.getInstance()
         auth = FirebaseAuth.getInstance()
 
         binding.btnBack.setOnClickListener { finish() }
@@ -56,14 +56,15 @@ class FarmSetupActivity : BaseActivity() {
 
         // Setup RecyclerView
         farmAdapter = FarmAdapter(
-            mutableListOf(),
+            farmList,
             onDeleteClick = { farm -> deleteFarm(farm) },
             onFarmClick   = { farm ->
                 val intent = Intent(this, FarmDetailActivity::class.java)
-                intent.putExtra("farmId",   farm.farmId)
-                intent.putExtra("farmName", farm.farmName)
-                intent.putExtra("acres",    farm.acres)
-                intent.putExtra("cropType", farm.cropType)
+                intent.putExtra("farmId",    farm.farmId)
+                intent.putExtra("farmName",  farm.farmName)
+                intent.putExtra("acres",     farm.acres)
+                intent.putExtra("cropType",  farm.cropType)
+                intent.putExtra("createdAt", farm.createdAt)
                 startActivity(intent)
             },
             onBookSprayClick = { farm ->
@@ -108,15 +109,10 @@ class FarmSetupActivity : BaseActivity() {
         val uid = auth.currentUser?.uid ?: return
 
         binding.btnSaveFarm.isEnabled = false
-        binding.btnSaveFarm.text      = "Saving..."
-
-        val farmRef = db.collection("users")
-            .document(uid)
-            .collection("farms")
-            .document()
+        binding.btnSaveFarm.text      = getString(R.string.saving_dots)
 
         val farm = Farm(
-            farmId    = farmRef.id,
+            farmId    = UUID.randomUUID().toString(),
             farmName  = farmName,
             acres     = acres,
             cropType  = crop,
@@ -124,30 +120,23 @@ class FarmSetupActivity : BaseActivity() {
             createdAt = System.currentTimeMillis()
         )
 
-        farmRef.set(farm)
-            .addOnSuccessListener {
-                // ✅ Re-enable immediately
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.saveFarm(farm)
                 binding.btnSaveFarm.isEnabled = true
                 binding.btnSaveFarm.text      = getString(R.string.save_farm)
 
-                // ✅ Clear form immediately
-                clearForm()
-
-                // ✅ Add to list directly without reloading
-                farmAdapter.addFarm(farm)
-                binding.tvNoFarms.visibility = View.GONE
-
-                Toast.makeText(this,
-                    "✅ ${farmName} saved!",
-                    Toast.LENGTH_SHORT).show()
-            }
-            .addOnFailureListener { e ->
+                if (response.isSuccessful) {
+                    clearForm()
+                    loadFarms()
+                    Toast.makeText(this@FarmSetupActivity, "✅ Farm Saved!", Toast.LENGTH_SHORT).show()
+                }
+            } catch (e: Exception) {
                 binding.btnSaveFarm.isEnabled = true
                 binding.btnSaveFarm.text      = getString(R.string.save_farm)
-                Toast.makeText(this,
-                    "Error: ${e.message}",
-                    Toast.LENGTH_LONG).show()
+                Toast.makeText(this@FarmSetupActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
             }
+        }
     }
 
     private fun loadFarms() {
@@ -156,44 +145,41 @@ class FarmSetupActivity : BaseActivity() {
         binding.progressFarms.visibility = View.VISIBLE
         binding.tvNoFarms.visibility     = View.GONE
 
-        db.collection("users")
-            .document(uid)
-            .collection("farms")
-            .get()
-            .addOnSuccessListener { documents ->
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.getMyFarms(uid)
                 binding.progressFarms.visibility = View.GONE
+                if (response.isSuccessful) {
+                    val newList = response.body() ?: emptyList()
+                    farmList.clear()
+                    farmList.addAll(newList)
+                    farmAdapter.notifyDataSetChanged()
 
-                val newList = mutableListOf<Farm>()
-                for (doc in documents) {
-                    val farm = doc.toObject(Farm::class.java)
-                    newList.add(farm)
+                    if (newList.isEmpty()) {
+                        binding.tvNoFarms.visibility = View.VISIBLE
+                    } else {
+                        binding.tvNoFarms.visibility = View.GONE
+                    }
                 }
-
-                farmAdapter.setFarms(newList)
-
-                if (newList.isEmpty()) {
-                    binding.tvNoFarms.visibility = View.VISIBLE
-                } else {
-                    binding.tvNoFarms.visibility = View.GONE
-                }
-            }
-            .addOnFailureListener { e ->
+            } catch (e: Exception) {
                 binding.progressFarms.visibility = View.GONE
-                Toast.makeText(this,
-                    "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@FarmSetupActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
             }
+        }
     }
 
     private fun deleteFarm(farm: Farm) {
-        val uid = auth.currentUser?.uid ?: return
-        db.collection("users").document(uid)
-            .collection("farms").document(farm.farmId)
-            .delete()
-            .addOnSuccessListener {
-                Toast.makeText(this,
-                    "Farm deleted", Toast.LENGTH_SHORT).show()
-                loadFarms()
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.deleteFarm(farm.farmId)
+                if (response.isSuccessful) {
+                    Toast.makeText(this@FarmSetupActivity, "Farm deleted", Toast.LENGTH_SHORT).show()
+                    loadFarms()
+                }
+            } catch (e: Exception) {
+                Toast.makeText(this@FarmSetupActivity, "Delete failed: ${e.message}", Toast.LENGTH_SHORT).show()
             }
+        }
     }
 
     private fun clearForm() {

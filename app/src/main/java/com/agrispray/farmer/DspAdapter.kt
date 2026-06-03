@@ -17,8 +17,6 @@ class DspAdapter(
     private val context: android.content.Context
 ) : RecyclerView.Adapter<DspAdapter.ViewHolder>() {
 
-    private val db = FirebaseFirestore.getInstance()
-
     inner class ViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
 
@@ -57,12 +55,12 @@ class DspAdapter(
 
             // Call button
             btnCall.setOnClickListener {
-                callOperator(dsp.id)
+                callOperator(dsp.phone)
             }
 
             // Message button
             btnMessage.setOnClickListener {
-                messageOperator(dsp.id)
+                messageOperator(dsp.phone)
             }
 
             itemView.setOnClickListener {
@@ -70,46 +68,32 @@ class DspAdapter(
             }
         }
 
-        private fun callOperator(dspId: String) {
-            db.collection("dsps")
-                .document(dspId)
-                .get()
-                .addOnSuccessListener { doc ->
-                    val phone = doc.getString("phone") ?: ""
-                    
-                    if (phone.isNotEmpty()) {
-                        val intent = Intent(Intent.ACTION_DIAL).apply {
-                            data = Uri.parse("tel:$phone")
-                        }
-                        context.startActivity(intent)
-                    } else {
-                        Toast.makeText(context,
-                            context.getString(R.string.phone_not_available),
-                            Toast.LENGTH_SHORT).show()
-                    }
+        private fun callOperator(phone: String) {
+            if (phone.isNotEmpty()) {
+                val intent = Intent(Intent.ACTION_DIAL).apply {
+                    data = Uri.parse("tel:$phone")
                 }
+                context.startActivity(intent)
+            } else {
+                Toast.makeText(context,
+                    context.getString(R.string.phone_not_available),
+                    Toast.LENGTH_SHORT).show()
+            }
         }
 
-        private fun messageOperator(dspId: String) {
-            db.collection("dsps")
-                .document(dspId)
-                .get()
-                .addOnSuccessListener { doc ->
-                    val phone = doc.getString("phone") ?: ""
-                    
-                    if (phone.isNotEmpty()) {
-                        val intent = Intent(Intent.ACTION_VIEW).apply {
-                            data = Uri.parse("sms:$phone")
-                            putExtra("sms_body", 
-                                context.getString(R.string.interest_msg))
-                        }
-                        context.startActivity(intent)
-                    } else {
-                        Toast.makeText(context,
-                            context.getString(R.string.phone_not_available),
-                            Toast.LENGTH_SHORT).show()
-                    }
+        private fun messageOperator(phone: String) {
+            if (phone.isNotEmpty()) {
+                val intent = Intent(Intent.ACTION_VIEW).apply {
+                    data = Uri.parse("sms:$phone")
+                    putExtra("sms_body", 
+                        context.getString(R.string.interest_msg))
                 }
+                context.startActivity(intent)
+            } else {
+                Toast.makeText(context,
+                    context.getString(R.string.phone_not_available),
+                    Toast.LENGTH_SHORT).show()
+            }
         }
     }
 

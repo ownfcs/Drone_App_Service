@@ -172,6 +172,7 @@
     <string name="booking_dots">Booking...</string>
     <string name="please_fill_all">Please fill all required fields</string>
     <string name="please_capture_location">Please capture location (Live or Map)</string>
+    <string name="select_date">Select Date</string>
 
     <string name="app_tagline">Smart Drone Spraying for Every Farmer</string>
     <string name="company_name">by Superbee Aeronautics Pvt. Ltd.</string>
@@ -291,4 +292,12 @@
     <string name="good_evening">Good Evening! 🌙</string>
     <string name="satellite_view">Satellite View</string>
     <string name="street_view">Street View</string>
+    <string name="pick_farm_location">Pick Farm Location</string>
+    <string name="tap_map_instruction">👆 Tap on the map to mark your farm location</string>
+    <string name="search_area_hint">Search village or area...</string>
+    <string name="search_btn">SEARCH</string>
+    <string name="confirm_location_btn">CONFIRM THIS LOCATION</string>
+    <string name="selected_location_format">📍 Selected: %1$.4f, %2$.4f\nTap confirm to save</string>
+    <string name="location_not_found">Location not found. Try a more specific name.</string>
+    <string name="please_tap_map">Please tap on the map to select location</string>
 </resources>

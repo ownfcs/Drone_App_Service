@@ -9,15 +9,14 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.agrispray.farmer.databinding.FragmentBookingsBinding
+import androidx.lifecycle.lifecycleScope
 import com.google.firebase.auth.FirebaseAuth
-import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.Query
+import kotlinx.coroutines.launch
 
 class BookingsFragment : Fragment() {
 
     private var _binding: FragmentBookingsBinding? = null
     private val binding get() = _binding!!
-    private lateinit var db: FirebaseFirestore
     private lateinit var auth: FirebaseAuth
     private lateinit var bookingAdapter: BookingAdapter
     private val bookingList = mutableListOf<Booking>()
@@ -35,7 +34,6 @@ class BookingsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        db   = FirebaseFirestore.getInstance()
         auth = FirebaseAuth.getInstance()
 
         setupAdapter()
@@ -59,7 +57,7 @@ class BookingsFragment : Fragment() {
                 intent.putExtra("dspName",   booking.dspName)
                 intent.putExtra("crop",      booking.cropType)
                 intent.putExtra("acres",     booking.acres)
-                intent.putExtra("date",      booking.date)
+                intent.putExtra("date",      booking.bookingDate)
                 intent.putExtra("estimate",  booking.estimate)
                 startActivity(intent)
             },
@@ -146,66 +144,47 @@ class BookingsFragment : Fragment() {
         binding.containerEmpty.visibility   = View.GONE
         binding.rvBookings.visibility       = View.GONE
 
-        val query = when (currentFilter) {
-            "ACTIVE" -> db.collection("bookings")
-                .whereEqualTo("farmerId", uid)
-                .whereIn("status", listOf(
-                    "REQUESTED", "CONFIRMED",
-                    "ON THE WAY", "IN PROGRESS"
-                ))
-                .orderBy("createdAt", Query.Direction.DESCENDING)
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.getMyBookings(uid)
+                binding.progressBookings.visibility = View.GONE
+                
+                if (response.isSuccessful) {
+                    val allBookings = response.body() ?: emptyList()
+                    
+                    // Filter locally
+                    val filteredList = when (currentFilter) {
+                        "ACTIVE" -> allBookings.filter { 
+                            it.status in listOf("REQUESTED", "CONFIRMED", "ON THE WAY", "IN PROGRESS") 
+                        }
+                        "COMPLETED" -> allBookings.filter { it.status == "COMPLETED" }
+                        "CANCELLED" -> allBookings.filter { it.status == "CANCELLED" }
+                        else -> allBookings
+                    }
 
-            "COMPLETED" -> db.collection("bookings")
-                .whereEqualTo("farmerId", uid)
-                .whereEqualTo("status", "COMPLETED")
-                .orderBy("createdAt", Query.Direction.DESCENDING)
+                    bookingList.clear()
+                    bookingList.addAll(filteredList)
+                    bookingAdapter.notifyDataSetChanged()
 
-            "CANCELLED" -> db.collection("bookings")
-                .whereEqualTo("farmerId", uid)
-                .whereEqualTo("status", "CANCELLED")
-                .orderBy("createdAt", Query.Direction.DESCENDING)
-
-            else -> db.collection("bookings")
-                .whereEqualTo("farmerId", uid)
-                .orderBy("createdAt", Query.Direction.DESCENDING)
+                    if (filteredList.isEmpty()) {
+                        binding.containerEmpty.visibility = View.VISIBLE
+                        binding.rvBookings.visibility     = View.GONE
+                        binding.tvEmpty.text = when (currentFilter) {
+                            "ACTIVE"    -> getString(R.string.no_active_bookings)
+                            "COMPLETED" -> getString(R.string.no_completed_bookings)
+                            "CANCELLED" -> getString(R.string.no_cancelled_bookings)
+                            else        -> getString(R.string.no_bookings)
+                        }
+                    } else {
+                        binding.containerEmpty.visibility = View.GONE
+                        binding.rvBookings.visibility     = View.VISIBLE
+                    }
+                }
+            } catch (e: Exception) {
+                binding.progressBookings.visibility = View.GONE
+                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
         }
-
-        query.get()
-            .addOnSuccessListener { documents ->
-                binding.progressBookings.visibility = View.GONE
-
-                val newList = mutableListOf<Booking>()
-                for (doc in documents) {
-                    try {
-                        val booking = Booking.fromSnapshot(doc)
-                        newList.add(booking)
-                    } catch (e: Exception) {
-                        android.util.Log.e("BOOKINGS_FRAGMENT", "Error parsing booking: ${e.message}")
-                    }
-                }
-
-                bookingAdapter.setBookings(newList)
-
-                if (newList.isEmpty()) {
-                    binding.containerEmpty.visibility = View.VISIBLE
-                    binding.rvBookings.visibility     = View.GONE
-                    binding.tvEmpty.text = when (currentFilter) {
-                        "ACTIVE"    -> getString(R.string.no_active_bookings)
-                        "COMPLETED" -> getString(R.string.no_completed_bookings)
-                        "CANCELLED" -> getString(R.string.no_cancelled_bookings)
-                        else        -> getString(R.string.no_bookings)
-                    }
-                } else {
-                    binding.containerEmpty.visibility = View.GONE
-                    binding.rvBookings.visibility     = View.VISIBLE
-                }
-            }
-            .addOnFailureListener { e ->
-                binding.progressBookings.visibility = View.GONE
-                Toast.makeText(requireContext(),
-                    "Error: ${e.message}",
-                    Toast.LENGTH_SHORT).show()
-            }
     }
 
     private fun showDeleteDialog(booking: Booking) {
@@ -220,33 +199,33 @@ class BookingsFragment : Fragment() {
     }
 
     private fun deleteBooking(booking: Booking) {
-        db.collection("bookings")
-            .document(booking.bookingId)
-            .delete()
-            .addOnSuccessListener {
-                bookingAdapter.removeBooking(booking)
-                Toast.makeText(requireContext(),
-                    "🗑 Booking deleted",
-                    Toast.LENGTH_SHORT).show()
+        val bookingId = booking.bookingId ?: return
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.deleteBooking(bookingId)
+                if (response.isSuccessful) {
+                    bookingAdapter.removeBooking(booking)
+                    Toast.makeText(requireContext(), "🗑 Booking deleted", Toast.LENGTH_SHORT).show()
+                }
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
             }
+        }
     }
 
     private fun cancelBooking(booking: Booking) {
-        db.collection("bookings")
-            .document(booking.bookingId)
-            .update("status", "CANCELLED")
-            .addOnSuccessListener {
-                bookingAdapter.notifyDataSetChanged()
-                Toast.makeText(requireContext(),
-                    "❌ Order cancelled",
-                    Toast.LENGTH_SHORT).show()
-                loadBookings()
+        val bookingId = booking.bookingId ?: return
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.updateBookingStatus(bookingId, "CANCELLED")
+                if (response.isSuccessful) {
+                    Toast.makeText(requireContext(), "❌ Order cancelled", Toast.LENGTH_SHORT).show()
+                    loadBookings()
+                }
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
             }
-            .addOnFailureListener { e ->
-                Toast.makeText(requireContext(),
-                    "Error: ${e.message}",
-                    Toast.LENGTH_SHORT).show()
-            }
+        }
     }
 
     private fun rebookFarm(booking: Booking) {

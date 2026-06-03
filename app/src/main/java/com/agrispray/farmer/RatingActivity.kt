@@ -4,17 +4,25 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.agrispray.farmer.databinding.ActivityRatingBinding
+import com.google.firebase.auth.FirebaseAuth
+import kotlinx.coroutines.launch
 
 class RatingActivity : BaseActivity() {
 
     private lateinit var binding: ActivityRatingBinding
     private var selectedStars = 0
+    private var bookingId = ""
+    private var dspId = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityRatingBinding.inflate(layoutInflater)
         setContentView(binding.root)
+
+        bookingId = intent.getStringExtra("bookingId") ?: ""
+        dspId = intent.getStringExtra("dspId") ?: ""
 
         binding.btnBack.setOnClickListener { finish() }
 
@@ -45,19 +53,40 @@ class RatingActivity : BaseActivity() {
         // Submit rating
         binding.btnSubmitRating.setOnClickListener {
             if (selectedStars == 0) {
-                Toast.makeText(this,
-                    "Please select a star rating", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, "Please select a star rating", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
             val feedback = binding.etFeedback.text.toString().trim()
+            val farmerId = FirebaseAuth.getInstance().currentUser?.uid ?: return@setOnClickListener
 
-            // Firebase save comes in Step 9
-            Toast.makeText(this,
-                "Thank you for your $selectedStars⭐ rating!", Toast.LENGTH_LONG).show()
+            binding.btnSubmitRating.isEnabled = false
+            binding.btnSubmitRating.text = "Submitting..."
 
-            startActivity(Intent(this, HomeActivity::class.java))
-            finishAffinity()
+            lifecycleScope.launch {
+                try {
+                    val request = RatingRequest(
+                        bookingId = bookingId,
+                        dspId = dspId,
+                        farmerId = farmerId,
+                        stars = selectedStars,
+                        feedback = feedback
+                    )
+
+                    val response = RetrofitClient.api.submitRating(request)
+                    if (response.isSuccessful) {
+                        Toast.makeText(this@RatingActivity, "✅ Thank you for your feedback!", Toast.LENGTH_LONG).show()
+                        startActivity(Intent(this@RatingActivity, HomeActivity::class.java))
+                        finishAffinity()
+                    } else {
+                        throw Exception("API Error: ${response.code()}")
+                    }
+                } catch (e: Exception) {
+                    binding.btnSubmitRating.isEnabled = true
+                    binding.btnSubmitRating.text = "SUBMIT RATING"
+                    Toast.makeText(this@RatingActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                }
+            }
         }
     }
 

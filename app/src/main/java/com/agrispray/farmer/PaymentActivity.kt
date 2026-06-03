@@ -11,10 +11,13 @@ import com.razorpay.Checkout
 import com.razorpay.PaymentResultListener
 import org.json.JSONObject
 
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
+import java.util.UUID
+
 class PaymentActivity : BaseActivity(), PaymentResultListener {
 
     private lateinit var binding: ActivityPaymentBinding
-    private lateinit var db: FirebaseFirestore
     private lateinit var auth: FirebaseAuth
 
     private var bookingId   = ""
@@ -36,14 +39,16 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
         binding = ActivityPaymentBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        db   = FirebaseFirestore.getInstance()
         auth = FirebaseAuth.getInstance()
 
         bookingId = intent.getStringExtra("bookingId")  ?: ""
         dspName   = intent.getStringExtra("dspName")    ?: ""
         amount    = intent.getDoubleExtra("estimate",    0.0)
         cropType  = intent.getStringExtra("crop")       ?: ""
-        acres     = intent.getStringExtra("acres")      ?: ""
+        
+        // Correctly get acres as double and convert to string
+        val acresVal = intent.getDoubleExtra("acres", 0.0)
+        acres = if (acresVal > 0) acresVal.toString() else ""
 
         binding.btnBack.setOnClickListener { finish() }
 
@@ -59,19 +64,23 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
 
     private fun loadBookingAndSetupUI() {
         binding.progressPayment.visibility = View.VISIBLE
-        db.collection("bookings").document(bookingId).get()
-            .addOnSuccessListener { doc ->
-                if (doc.exists()) {
-                    dspName  = doc.getString("dspName")   ?: ""
-                    amount   = doc.getDouble("estimate")  ?: 0.0
-                    cropType = doc.getString("cropType")  ?: ""
-                    acres    = doc.getString("acres")     ?: ""
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.getBookingDetails(bookingId)
+                if (response.isSuccessful) {
+                    val booking = response.body()
+                    if (booking != null) {
+                        dspName = booking.dspName ?: ""
+                        amount = booking.estimate ?: 0.0
+                        cropType = booking.cropType ?: ""
+                        acres = (booking.acres ?: 0.0).toString()
+                    }
                 }
                 loadFarmerAndSetupUI()
-            }
-            .addOnFailureListener {
+            } catch (e: Exception) {
                 loadFarmerAndSetupUI()
             }
+        }
     }
 
     private fun loadFarmerAndSetupUI() {
@@ -80,19 +89,22 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
             return
         }
 
-        db.collection("users").document(uid)
-            .get()
-            .addOnSuccessListener { doc ->
-                farmerName  = doc?.getString("name")     ?: ""
-                farmerPhone = doc?.getString("phone")    ?: ""
-                village     = doc?.getString("village")  ?: ""
-                district    = doc?.getString("district") ?: ""
-                state       = doc?.getString("state")    ?: ""
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.getProfile(uid)
+                if (response.isSuccessful) {
+                    val user = response.body()
+                    farmerName = user?.name ?: ""
+                    farmerPhone = user?.phone ?: ""
+                    village = user?.village ?: ""
+                    district = user?.district ?: ""
+                    state = user?.state ?: ""
+                }
+                setupUI()
+            } catch (e: Exception) {
                 setupUI()
             }
-            .addOnFailureListener {
-                setupUI()
-            }
+        }
     }
 
     private fun setupUI() {
@@ -243,71 +255,45 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
 
         binding.progressPayment.visibility = View.VISIBLE
 
-        val paymentRef = db.collection("payments").document()
-
         val payment = Payment(
-            paymentId   = paymentRef.id,
-            bookingId   = bookingId,
-            farmerId    = uid,
-            dspName     = dspName,
-            amount      = amount,
-            method      = paymentMethod,
-            status      = status,
-            razorpayId  = razorpayId,
-            cropType    = cropType,
-            acres       = acres,
-            farmerName  = farmerName,
+            paymentId = UUID.randomUUID().toString(),
+            bookingId = bookingId,
+            farmerId = uid,
+            dspName = dspName,
+            amount = amount,
+            method = paymentMethod,
+            status = status,
+            razorpayId = razorpayId,
+            cropType = cropType,
+            acres = acres,
+            farmerName = farmerName,
             farmerPhone = farmerPhone,
-            village     = village,
-            district    = district,
-            state       = state,
-            createdAt   = System.currentTimeMillis()
+            village = village,
+            district = district,
+            state = state,
+            createdAt = System.currentTimeMillis()
         )
 
-        paymentRef.set(payment)
-            .addOnSuccessListener {
-                // UPDATE booking with payment status
-                val bookingUpdates = if (paymentMethod == "Online") {
-                    mapOf(
-                        "paymentStatus" to "PAID",
-                        "paymentMethod" to paymentMethod,
-                        "paymentId"     to paymentRef.id
-                    )
-                } else {
-                    mapOf(
-                        "paymentStatus" to status,
-                        "paymentMethod" to paymentMethod,
-                        "paymentId"     to paymentRef.id
-                    )
-                }
-
-                db.collection("bookings")
-                    .document(bookingId)
-                    .update(bookingUpdates)
-                    .addOnSuccessListener {
-                        binding.progressPayment.visibility = View.GONE
-                        
-                        android.util.Log.d("PAYMENT", "Payment marked as PAID")
-                        
-                        Toast.makeText(this, "✅ Payment successful!", Toast.LENGTH_SHORT).show()
-
-                        // Go to Home and Clear Task
-                        val intent = Intent(this, HomeActivity::class.java)
-                        startActivity(intent)
-                        finishAffinity()
-                    }
-                    .addOnFailureListener { e ->
-                        binding.progressPayment.visibility = View.GONE
-                        Toast.makeText(this,
-                            "Error: ${e.message}",
-                            Toast.LENGTH_SHORT).show()
-                    }
-            }
-            .addOnFailureListener { e ->
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.savePayment(payment)
                 binding.progressPayment.visibility = View.GONE
-                Toast.makeText(this,
-                    "Error saving payment: ${e.message}",
-                    Toast.LENGTH_SHORT).show()
+
+                if (response.isSuccessful) {
+                    android.util.Log.d("PAYMENT", "Payment saved in Postgres")
+                    Toast.makeText(this@PaymentActivity, "✅ Payment successful!", Toast.LENGTH_SHORT).show()
+
+                    // Go to Home and Clear Task
+                    val intent = Intent(this@PaymentActivity, HomeActivity::class.java)
+                    startActivity(intent)
+                    finishAffinity()
+                } else {
+                    throw Exception("API Error: ${response.code()}")
+                }
+            } catch (e: Exception) {
+                binding.progressPayment.visibility = View.GONE
+                Toast.makeText(this@PaymentActivity, "Error saving payment: ${e.message}", Toast.LENGTH_SHORT).show()
             }
+        }
     }
 }

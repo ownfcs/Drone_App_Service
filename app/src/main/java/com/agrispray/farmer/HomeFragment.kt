@@ -9,16 +9,17 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.agrispray.farmer.databinding.FragmentHomeBinding
+import androidx.lifecycle.lifecycleScope
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
-import com.google.firebase.firestore.Query
+import kotlinx.coroutines.launch
 
 class HomeFragment : Fragment() {
 
     private var _binding: FragmentHomeBinding? = null
     private val binding get() = _binding!!
-    private lateinit var db: FirebaseFirestore
     private lateinit var auth: FirebaseAuth
+    private lateinit var db: FirebaseFirestore
     private lateinit var bookingAdapter: BookingAdapter
     private val bookingList = mutableListOf<Booking>()
 
@@ -29,13 +30,12 @@ class HomeFragment : Fragment() {
     ): View {
         _binding = FragmentHomeBinding.inflate(inflater, container, false)
         return binding.root
-    }
-
+   }
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        db   = FirebaseFirestore.getInstance()
         auth = FirebaseAuth.getInstance()
+        db = FirebaseFirestore.getInstance()
 
         setupGreeting()
         setupCards()
@@ -44,19 +44,22 @@ class HomeFragment : Fragment() {
         // Check profile
         val uid = auth.currentUser?.uid ?: return
         ProfileCheckUtil.isProfileComplete(uid) { isComplete ->
+            if (!isAdded) return@isProfileComplete
             activity?.runOnUiThread {
-                if (!isComplete) {
-                    binding.cardBookSpray.isEnabled  = false
-                    binding.cardBookSpray.alpha      = 0.4f
-                    binding.cardMyFarms.isEnabled    = false
-                    binding.cardMyFarms.alpha        = 0.4f
-                    binding.tvProfileWarning.visibility = View.VISIBLE
-                } else {
-                    binding.cardBookSpray.isEnabled  = true
-                    binding.cardBookSpray.alpha      = 1.0f
-                    binding.cardMyFarms.isEnabled    = true
-                    binding.cardMyFarms.alpha        = 1.0f
-                    binding.tvProfileWarning.visibility = View.GONE
+                _binding?.let { b ->
+                    if (!isComplete) {
+                        b.cardBookSpray.isEnabled = false
+                        b.cardBookSpray.alpha = 0.4f
+                        b.cardMyFarms.isEnabled = false
+                        b.cardMyFarms.alpha = 0.4f
+                        b.tvProfileWarning.visibility = View.VISIBLE
+                    } else {
+                        b.cardBookSpray.isEnabled = true
+                        b.cardBookSpray.alpha = 1.0f
+                        b.cardMyFarms.isEnabled = true
+                        b.cardMyFarms.alpha = 1.0f
+                        b.tvProfileWarning.visibility = View.GONE
+                    }
                 }
             }
         }
@@ -105,7 +108,7 @@ class HomeFragment : Fragment() {
                 intent.putExtra("dspName",   booking.dspName)
                 intent.putExtra("crop",      booking.cropType)
                 intent.putExtra("acres",     booking.acres)
-                intent.putExtra("date",      booking.date)
+                intent.putExtra("date",      booking.bookingDate)
                 intent.putExtra("estimate",  booking.estimate)
                 startActivity(intent)
             },
@@ -114,8 +117,9 @@ class HomeFragment : Fragment() {
                     .setTitle("Delete Booking")
                     .setMessage("Remove from history?")
                     .setPositiveButton("Delete") { _, _ ->
+                        val bid = booking.bookingId ?: return@setPositiveButton
                         db.collection("bookings")
-                            .document(booking.bookingId)
+                            .document(bid)
                             .delete()
                             .addOnSuccessListener {
                                 bookingAdapter.removeBooking(booking)
@@ -158,57 +162,48 @@ class HomeFragment : Fragment() {
     }
 
     private fun cancelBooking(booking: Booking) {
-        db.collection("bookings")
-            .document(booking.bookingId)
-            .update("status", "CANCELLED")
-            .addOnSuccessListener {
-                bookingAdapter.notifyDataSetChanged()
-                Toast.makeText(requireContext(),
-                    "❌ Order cancelled",
-                    Toast.LENGTH_SHORT).show()
-                loadRecentBookings()
+        val bookingId = booking.bookingId ?: return
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.updateBookingStatus(bookingId, "CANCELLED")
+                if (response.isSuccessful) {
+                    Toast.makeText(requireContext(), "❌ Order cancelled", Toast.LENGTH_SHORT).show()
+                    loadRecentBookings()
+                }
+            } catch (e: Exception) {
+                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
             }
-            .addOnFailureListener { e ->
-                Toast.makeText(requireContext(),
-                    "Error: ${e.message}",
-                    Toast.LENGTH_SHORT).show()
-            }
+        }
     }
 
     private fun loadRecentBookings() {
         val uid = auth.currentUser?.uid ?: return
 
-        db.collection("bookings")
-            .whereEqualTo("farmerId", uid)
-            .orderBy("createdAt", Query.Direction.DESCENDING)
-            .limit(5)  // Show only last 5 on home
-            .get()
-            .addOnSuccessListener { documents ->
-                val newList = mutableListOf<Booking>()
-                for (doc in documents) {
-                    try {
-                        val booking = Booking.fromSnapshot(doc)
-                        newList.add(booking)
-                    } catch (e: Exception) {
-                        android.util.Log.e("HOME_FRAGMENT", "Error parsing booking: ${e.message}")
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.getMyBookings(uid)
+                if (response.isSuccessful) {
+                    val allBookings = response.body() ?: emptyList()
+                    val newList = allBookings.take(5) // Only last 5
+
+                    // SAFETY CHECK: Only update UI if fragment is still attached
+                    if (!isAdded) return@launch
+                    
+                    _binding?.let { b ->
+                        bookingAdapter.setBookings(newList)
+                        if (newList.isEmpty()) {
+                            b.tvNoBookings.visibility = View.VISIBLE
+                            b.rvRecentBookings.visibility = View.GONE
+                        } else {
+                            b.tvNoBookings.visibility = View.GONE
+                            b.rvRecentBookings.visibility = View.VISIBLE
+                        }
                     }
                 }
-
-                bookingAdapter.setBookings(newList)
-
-                if (newList.isEmpty()) {
-                    binding.tvNoBookings.visibility = View.VISIBLE
-                    binding.rvRecentBookings.visibility = View.GONE
-                } else {
-                    binding.tvNoBookings.visibility = View.GONE
-                    binding.rvRecentBookings.visibility = View.VISIBLE
-                }
+            } catch (e: Exception) {
+                android.util.Log.e("HOME_FRAGMENT", "Error loading bookings: ${e.message}")
             }
-            .addOnFailureListener { e ->
-                Toast.makeText(requireContext(),
-                    "Error: ${e.message}",
-                    Toast.LENGTH_SHORT).show()
-            }
+        }
     }
 
     override fun onDestroyView() {

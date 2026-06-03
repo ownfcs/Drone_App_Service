@@ -5,6 +5,7 @@ import android.util.Log
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -54,66 +55,77 @@ object FcmHelper {
 
     private val client = OkHttpClient()
 
-    fun sendNotification(
+    suspend fun sendNotification(
         toToken  : String,
         title    : String,
         body     : String,
         bookingId: String = "",
         type     : String = ""
-    ) {
+    ) = withContext(Dispatchers.IO) {
         if (toToken.isEmpty()) {
-            Log.e("FCM", "Token is empty!")
-            return
+            Log.e("FCM_SEND", "Token is empty!")
+            return@withContext
         }
 
-        CoroutineScope(Dispatchers.IO).launch {
-            try {
-                val accessToken = getAccessToken()
-                if (accessToken.isEmpty()) {
-                    Log.e("FCM", "Could not get access token")
-                    return@launch
-                }
+        try {
+            Log.d("FCM_SEND", "Preparing to send notification to: ${toToken.take(10)}...")
+            val accessToken = getAccessToken()
+            if (accessToken.isEmpty()) {
+                Log.e("FCM_SEND", "Could not get access token, aborting send.")
+                return@withContext
+            }
 
-                val payload = JSONObject().apply {
-                    put("message", JSONObject().apply {
-                        put("token", toToken)
+            val payload = JSONObject().apply {
+                put("message", JSONObject().apply {
+                    put("token", toToken)
+                    put("notification", JSONObject().apply {
+                        put("title", title)
+                        put("body",  body)
+                    })
+                    put("data", JSONObject().apply {
+                        put("bookingId", bookingId)
+                        put("type",      type)
+                        put("click_action", "OPEN_BOOKING")
+                    })
+                    put("android", JSONObject().apply {
+                        put("priority", "high")
                         put("notification", JSONObject().apply {
-                            put("title", title)
-                            put("body",  body)
-                        })
-                        put("data", JSONObject().apply {
-                            put("bookingId", bookingId)
-                            put("type",      type)
-                        })
-                        put("android", JSONObject().apply {
-                            put("priority", "high")
-                            put("notification", JSONObject().apply {
-                                put("channel_id", "agrispray_channel")
-                                put("sound",      "default")
-                            })
+                            put("channel_id", "agrispray_channel")
+                            put("sound",      "default")
+                            put("notification_priority", "PRIORITY_MAX")
+                            put("visibility", "PUBLIC")
                         })
                     })
-                }
-
-                val request = Request.Builder()
-                    .url(FCM_URL)
-                    .post(
-                        payload.toString()
-                            .toRequestBody("application/json".toMediaType())
-                    )
-                    .addHeader("Authorization", "Bearer $accessToken")
-                    .addHeader("Content-Type",  "application/json")
-                    .build()
-
-                val response     = client.newCall(request).execute()
-                val responseBody = response.body?.string()
-                Log.d("FCM", "Code: ${response.code}")
-                Log.d("FCM", "Body: $responseBody")
-                response.close()
-
-            } catch (e: Exception) {
-                Log.e("FCM", "Send error: ${e.message}")
+                })
             }
+
+            Log.d("FCM_SEND", "Payload created: ${payload.toString(2)}")
+
+            val request = Request.Builder()
+                .url(FCM_URL)
+                .post(
+                    payload.toString()
+                        .toRequestBody("application/json".toMediaType())
+                )
+                .addHeader("Authorization", "Bearer $accessToken")
+                .addHeader("Content-Type",  "application/json")
+                .build()
+
+            val response = client.newCall(request).execute()
+            val responseBody = response.body?.string()
+
+            if (response.isSuccessful) {
+                Log.d("FCM_SEND", "✅ SUCCESS! Notification sent.")
+                Log.d("FCM_SEND", "Response: $responseBody")
+            } else {
+                Log.e("FCM_SEND", "❌ FAILED with code: ${response.code}")
+                Log.e("FCM_SEND", "Error Body: $responseBody")
+            }
+            response.close()
+
+        } catch (e: Exception) {
+            Log.e("FCM_SEND", "❌ CRITICAL ERROR during send: ${e.message}")
+            e.printStackTrace()
         }
     }
 

@@ -5,18 +5,16 @@ import android.os.Bundle
 import android.os.Environment
 import android.view.View
 import android.widget.Toast
-import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.lifecycleScope
 import com.agrispray.farmer.databinding.ActivitySprayReportBinding
 import com.bumptech.glide.Glide
-import com.google.firebase.firestore.FirebaseFirestore
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
+import java.util.*
 
 class SprayReportActivity : BaseActivity() {
 
     private lateinit var binding: ActivitySprayReportBinding
-    private lateinit var db: FirebaseFirestore
     private var bookingId = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -24,7 +22,6 @@ class SprayReportActivity : BaseActivity() {
         binding = ActivitySprayReportBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        db = FirebaseFirestore.getInstance()
         bookingId = intent.getStringExtra("bookingId") ?: ""
 
         binding.btnBack.setOnClickListener { finish() }
@@ -42,46 +39,44 @@ class SprayReportActivity : BaseActivity() {
     private fun loadSprayReport() {
         binding.progressReport.visibility = View.VISIBLE
 
-        db.collection("bookings")
-            .document(bookingId)
-            .get()
-            .addOnSuccessListener { doc ->
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.getBookingDetails(bookingId)
                 binding.progressReport.visibility = View.GONE
-
-                if (doc.exists()) {
-                    val booking = doc.toObject(Booking::class.java)
-                        ?: return@addOnSuccessListener
-
-                    displayReportDetails(booking)
+                if (response.isSuccessful) {
+                    val booking = response.body()
+                    if (booking != null) {
+                        displayReportDetails(booking)
+                    }
+                } else {
+                    Toast.makeText(this@SprayReportActivity, "Error loading report: ${response.code()}", Toast.LENGTH_SHORT).show()
                 }
-            }
-            .addOnFailureListener { e ->
+            } catch (e: Exception) {
                 binding.progressReport.visibility = View.GONE
-                Toast.makeText(this,
-                    "Error loading report: ${e.message}",
-                    Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@SprayReportActivity, "Error loading report: ${e.message}", Toast.LENGTH_SHORT).show()
             }
+        }
     }
 
     private fun displayReportDetails(booking: Booking) {
         // Operator info
         binding.tvReportDspName.text = "🚁 ${booking.dspName}"
-        binding.tvReportFarmer.text = "👨‍🌾 Farmer"
-        binding.tvReportFarmName.text = "🌾 ${booking.farmName}"
-        binding.tvReportLocation.text = "📍 Village, Mandal, District"
+        binding.tvReportFarmer.text = "👨‍🌾 ${booking.farmerName}"
+        binding.tvReportFarmName.text = "🌾 ${(booking.farmName ?: "").ifEmpty { "Farm" }}"
+        binding.tvReportLocation.text = "📍 ${(booking.farmerAddress ?: "").ifEmpty { "N/A" }}"
 
         // Report details
         binding.tvReportCrop.text = booking.cropType
         binding.tvReportAcres.text = "${booking.acres} acres"
-        binding.tvReportChemical.text = booking.chemical.ifEmpty { "N/A" }
-        binding.tvReportDate.text = booking.date
-        binding.tvReportTime.text = "09:00 AM - 02:00 PM"
+        binding.tvReportChemical.text = (booking.chemical ?: "").ifEmpty { "N/A" }
+        binding.tvReportDate.text = booking.bookingDate
+        binding.tvReportTime.text = (booking.timeSlot ?: "").ifEmpty { "N/A" }
         binding.tvReportWeather.text = "☀️ Sunny, 28°C"
         binding.tvReportAmount.text = "₹${"%.0f".format(booking.estimate)}"
         binding.tvReportStatus.text = "✅ ${booking.status}"
 
         // Load photo from DSP if available
-        if (booking.photoUrl.isNotEmpty()) {
+        if (!booking.photoUrl.isNullOrEmpty()) {
             binding.ivSprayPhoto.visibility = View.VISIBLE
             binding.tvPhotoLabel.visibility = View.VISIBLE
 
@@ -95,7 +90,7 @@ class SprayReportActivity : BaseActivity() {
         }
 
         // Crop-specific recommendations
-        val recommendation = when (booking.cropType.toLowerCase(Locale.getDefault())) {
+        val recommendation = when ((booking.cropType ?: "").lowercase(Locale.getDefault())) {
             "rice" -> "✅ Spray was successful. Water your fields within 24 hours for best results. Avoid entry to fields for 48 hours."
             "cotton" -> "✅ Cotton spray completed successfully. Avoid irrigation for 48 hours. Monitor pest activity for 7 days."
             "wheat" -> "✅ Wheat spray done. Monitor for pest activity for 5-7 days. Apply second round if needed after 15 days."
@@ -110,39 +105,34 @@ class SprayReportActivity : BaseActivity() {
         binding.btnDownloadReport.isEnabled = false
         binding.btnDownloadReport.text = "Generating..."
 
-        db.collection("bookings")
-            .document(bookingId)
-            .get()
-            .addOnSuccessListener { doc ->
-                val booking = doc.toObject(Booking::class.java)
-                    ?: return@addOnSuccessListener
-
-                generateAndDownloadReport(booking)
-            }
-            .addOnFailureListener { e ->
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.getBookingDetails(bookingId)
+                if (response.isSuccessful) {
+                    response.body()?.let { generateAndDownloadReport(it) }
+                } else {
+                    binding.btnDownloadReport.isEnabled = true
+                    binding.btnDownloadReport.text = "📥 Download Report"
+                }
+            } catch (e: Exception) {
                 binding.btnDownloadReport.isEnabled = true
                 binding.btnDownloadReport.text = "📥 Download Report"
-                Toast.makeText(this,
-                    "Error: ${e.message}",
-                    Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@SprayReportActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
             }
+        }
     }
-    // ← NEW FUNCTION
-    private fun shareReport() {
-        db.collection("bookings")
-            .document(bookingId)
-            .get()
-            .addOnSuccessListener { doc ->
-                val booking = doc.toObject(Booking::class.java)
-                    ?: return@addOnSuccessListener
 
-                generateAndShareReport(booking)
+    private fun shareReport() {
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.getBookingDetails(bookingId)
+                if (response.isSuccessful) {
+                    response.body()?.let { generateAndShareReport(it) }
+                }
+            } catch (e: Exception) {
+                Toast.makeText(this@SprayReportActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
             }
-            .addOnFailureListener { e ->
-                Toast.makeText(this,
-                    "Error: ${e.message}",
-                    Toast.LENGTH_SHORT).show()
-            }
+        }
     }
 
     // ← NEW FUNCTION
@@ -165,8 +155,8 @@ class SprayReportActivity : BaseActivity() {
             🚁 SPRAY OPERATION DETAILS
             ═══════════════════════════════════════════════════════
             Operator Name:       ${booking.dspName}
-            Date of Spray:       ${booking.date}
-            Chemical Used:       ${booking.chemical.ifEmpty { "N/A" }}
+            Date of Spray:       ${booking.bookingDate}
+            Chemical Used:       ${(booking.chemical ?: "").ifEmpty { "N/A" }}
             
             ═══════════════════════════════════════════════════════
             💰 PAYMENT & STATUS
@@ -231,9 +221,9 @@ class SprayReportActivity : BaseActivity() {
                 ═══════════════════════════════════════════════════════
                 Operator Name:       ${booking.dspName}
                 Drone Model:         [Drone Model]
-                Date of Spray:       ${booking.date}
+                Date of Spray:       ${booking.bookingDate}
                 Time of Spray:       09:00 AM - 02:00 PM
-                Chemical Used:       ${booking.chemical.ifEmpty { "N/A" }}
+                Chemical Used:       ${(booking.chemical ?: "").ifEmpty { "N/A" }}
                 Quantity Applied:    [X Liters]
                 Weather Condition:   ☀️ Sunny, 28°C
                 Wind Speed:          Calm (< 5 km/h)
@@ -244,7 +234,7 @@ class SprayReportActivity : BaseActivity() {
                 ═══════════════════════════════════════════════════════
                 Amount Paid:         ₹${"%.0f".format(booking.estimate)}
                 Payment Status:      ✅ PAID
-                Payment Method:      ${booking.paymentMethod.ifEmpty { "Not specified" }}
+                Payment Method:      ${(booking.paymentMethod ?: "").ifEmpty { "Not specified" }}
                 Booking Status:      ${booking.status}
                 
                 ═══════════════════════════════════════════════════════
@@ -269,7 +259,7 @@ class SprayReportActivity : BaseActivity() {
                 Generated: ${SimpleDateFormat("dd-MM-yyyy HH:mm:ss", Locale.getDefault())
                 .format(Date())}
                 Report ID: ${bookingId}
-                Booking Date: ${booking.date}
+                Booking Date: ${booking.bookingDate}
                 
                 🐝 Powered by Superbee Aeronautics Pvt. Ltd.
                 Vizianagaram, Andhra Pradesh, India
@@ -285,7 +275,7 @@ class SprayReportActivity : BaseActivity() {
                 downloadsDir.mkdirs()
             }
 
-            val fileName = "SprayReport_${booking.farmName.replace(" ", "_")}_${System.currentTimeMillis()}.txt"
+            val fileName = "SprayReport_${(booking.farmName ?: "Farm").replace(" ", "_")}_${System.currentTimeMillis()}.txt"
             val file = java.io.File(downloadsDir, fileName)
 
             file.writeText(reportContent)
@@ -313,8 +303,19 @@ class SprayReportActivity : BaseActivity() {
     }
 
     private fun rateService() {
-        val intent = Intent(this, RatingActivity::class.java)
-        intent.putExtra("bookingId", bookingId)
-        startActivity(intent)
+        lifecycleScope.launch {
+            try {
+                val response = RetrofitClient.api.getBookingDetails(bookingId)
+                if (response.isSuccessful) {
+                    val booking = response.body()
+                    val intent = Intent(this@SprayReportActivity, RatingActivity::class.java)
+                    intent.putExtra("bookingId", bookingId)
+                    intent.putExtra("dspId", booking?.dspId)
+                    startActivity(intent)
+                }
+            } catch (e: Exception) {
+                Toast.makeText(this@SprayReportActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+            }
+        }
     }
 }
