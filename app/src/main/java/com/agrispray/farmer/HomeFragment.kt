@@ -118,16 +118,20 @@ class HomeFragment : Fragment() {
                     .setMessage("Remove from history?")
                     .setPositiveButton("Delete") { _, _ ->
                         val bid = booking.bookingId ?: return@setPositiveButton
-                        db.collection("bookings")
-                            .document(bid)
-                            .delete()
-                            .addOnSuccessListener {
-                                bookingAdapter.removeBooking(booking)
-                                Toast.makeText(requireContext(),
-                                    "🗑 Deleted",
-                                    Toast.LENGTH_SHORT).show()
-                                loadRecentBookings()
+                        
+                        lifecycleScope.launch {
+                            try {
+                                val response = RetrofitClient.api.deleteBooking(bid)
+                                if (response.isSuccessful) {
+                                    Toast.makeText(requireContext(), "🗑 Deleted from history", Toast.LENGTH_SHORT).show()
+                                    loadRecentBookings()
+                                } else {
+                                    Toast.makeText(requireContext(), "Failed to delete", Toast.LENGTH_SHORT).show()
+                                }
+                            } catch (e: Exception) {
+                                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
                             }
+                        }
                     }
                     .setNegativeButton("Cancel", null)
                     .show()

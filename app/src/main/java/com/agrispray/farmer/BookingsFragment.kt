@@ -204,8 +204,10 @@ class BookingsFragment : Fragment() {
             try {
                 val response = RetrofitClient.api.deleteBooking(bookingId)
                 if (response.isSuccessful) {
-                    bookingAdapter.removeBooking(booking)
                     Toast.makeText(requireContext(), "🗑 Booking deleted", Toast.LENGTH_SHORT).show()
+                    loadBookings() // Reload to update list and empty state
+                } else {
+                    Toast.makeText(requireContext(), "Failed to delete", Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
                 Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
