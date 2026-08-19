@@ -62,9 +62,8 @@ interface AgriSprayApi {
     suspend fun getAllDsps(): Response<List<DspResponse>>
 
     companion object {
-        // Use 10.0.2.2 for Emulator, or your computer's IP for real device (e.g., 172.16.11.234)
-        const val BASE_URL = "http://172.16.11.234:8081/"
-
+        // Updated to your active Wi-Fi IP address
+        const val BASE_URL = "http://172.16.194.248:8081/"
     }
 }
 
