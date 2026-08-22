@@ -63,7 +63,7 @@ interface AgriSprayApi {
 
     companion object {
         // Updated to your active Wi-Fi IP address
-        const val BASE_URL = "http://172.16.194.248:8081/"
+        const val BASE_URL = "http://172.16.194.254:8081/"
     }
 }
 
