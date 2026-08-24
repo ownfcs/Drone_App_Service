@@ -50,6 +50,14 @@ interface AgriSprayApi {
     @GET("api/v1/payments/{paymentId}")
     suspend fun getPaymentDetails(@Path("paymentId") paymentId: String): Response<Payment>
 
+    // Creates a Razorpay Order server-side (server holds the key secret)
+    @POST("api/v1/payments/create-order")
+    suspend fun createOrder(@Body request: CreateOrderRequest): Response<CreateOrderResponse>
+
+    // Verifies the Razorpay signature server-side before the payment is trusted
+    @POST("api/v1/payments/verify")
+    suspend fun verifyPayment(@Body request: VerifyPaymentRequest): Response<Payment>
+
     // Rating endpoints
     @POST("api/v1/ratings/submit")
     suspend fun submitRating(@Body rating: RatingRequest): Response<Void>
@@ -58,12 +66,13 @@ interface AgriSprayApi {
     @GET("api/v1/dsps/{dspId}")
     suspend fun getDspDetails(@Path("dspId") dspId: String): Response<DspResponse>
 
-    @GET("api/v1/dsps")
-    suspend fun getAllDsps(): Response<List<DspResponse>>
+    // Only returns DSPs that are currently free (not on another job)
+    @GET("api/v1/dsps/nearby")
+    suspend fun getNearbyDsps(): Response<List<DspResponse>>
 
     companion object {
         // Updated to your active Wi-Fi IP address
-        const val BASE_URL = "http://172.16.194.254:8081/"
+        const val BASE_URL = "http://172.16.196.152:8081/"
     }
 }
 
@@ -111,4 +120,33 @@ data class RatingRequest(
     val farmerId: String,
     val stars: Int,
     val feedback: String
+)
+
+data class CreateOrderRequest(
+    val bookingId: String,
+    val amount: Double   // in rupees; server converts to paise
+)
+
+data class CreateOrderResponse(
+    val orderId: String,
+    val amount: Long,     // paise, echoed back from server for the app to use as-is
+    val currency: String,
+    val keyId: String     // Razorpay key id to use for checkout (server is the source of truth)
+)
+
+data class VerifyPaymentRequest(
+    val bookingId: String,
+    val farmerId: String,
+    val dspName: String,
+    val amount: Double,
+    val cropType: String,
+    val acres: String,
+    val farmerName: String,
+    val farmerPhone: String,
+    val village: String,
+    val district: String,
+    val state: String,
+    val razorpayOrderId: String,
+    val razorpayPaymentId: String,
+    val razorpaySignature: String
 )

@@ -1,11 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Release/production config: no cleartext anywhere. The permissive
+     dev-only version lives in src/debug/res/xml/ and is never packaged
+     into a release build. -->
 <network-security-config>
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="true">10.0.2.2</domain>
-        <domain includeSubdomains="true">172.16.11.234</domain>
-        <domain includeSubdomains="true">172.16.194.248</domain>
-        <domain includeSubdomains="true">localhost</domain>
-    </domain-config>
-    <!-- Fallback for other local IPs during development -->
-    <base-config cleartextTrafficPermitted="true" />
+    <base-config cleartextTrafficPermitted="false" />
 </network-security-config>

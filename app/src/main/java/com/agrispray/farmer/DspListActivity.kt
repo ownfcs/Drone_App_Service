@@ -186,7 +186,7 @@ class DspListActivity : BaseActivity() {
 
         lifecycleScope.launch {
             try {
-                val response = RetrofitClient.api.getAllDsps()
+                val response = RetrofitClient.api.getNearbyDsps()
                 findViewById<ProgressBar>(R.id.progress_dsps)?.visibility = View.GONE
                 
                 if (response.isSuccessful) {

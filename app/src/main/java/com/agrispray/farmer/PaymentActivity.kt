@@ -8,14 +8,15 @@ import com.agrispray.farmer.databinding.ActivityPaymentBinding
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.razorpay.Checkout
-import com.razorpay.PaymentResultListener
+import com.razorpay.PaymentData
+import com.razorpay.PaymentResultWithDataListener
 import org.json.JSONObject
 
 import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import java.util.UUID
 
-class PaymentActivity : BaseActivity(), PaymentResultListener {
+class PaymentActivity : BaseActivity(), PaymentResultWithDataListener {
 
     private lateinit var binding: ActivityPaymentBinding
     private lateinit var auth: FirebaseAuth
@@ -30,9 +31,6 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
     private var village     = ""
     private var district    = ""
     private var state       = ""
-
-    // ⚠️ Replace with your Razorpay TEST key
-    private val RAZORPAY_KEY = "rzp_test_Smr6msCHsFitBF"
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -136,35 +134,65 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
 
     // ── Razorpay ──────────────────────────────────────────────
 
+    private var pendingRazorpayOrderId = ""
+
     private fun openRazorpay(method: String) {
         if (amount <= 0) {
             Toast.makeText(this,
                 "Invalid amount", Toast.LENGTH_SHORT).show()
             return
         }
+        if (bookingId.isEmpty()) {
+            Toast.makeText(this,
+                "Missing booking reference", Toast.LENGTH_SHORT).show()
+            return
+        }
 
         binding.progressPayment.visibility = View.VISIBLE
 
+        // Ask the server to create the Razorpay order. The server holds the
+        // key secret and decides the real amount — the app never sets the
+        // amount or key directly, so a tampered client can't change what
+        // actually gets charged or fake a "success".
+        lifecycleScope.launch {
+            try {
+                val orderResponse = RetrofitClient.api.createOrder(
+                    CreateOrderRequest(bookingId = bookingId, amount = amount)
+                )
+
+                if (!orderResponse.isSuccessful || orderResponse.body() == null) {
+                    binding.progressPayment.visibility = View.GONE
+                    val serverMessage = orderResponse.errorBody()?.string()?.takeIf { it.isNotBlank() }
+                    Toast.makeText(this@PaymentActivity,
+                        serverMessage ?: "Could not start payment. Try again.", Toast.LENGTH_LONG).show()
+                    return@launch
+                }
+
+                val order = orderResponse.body()!!
+                pendingRazorpayOrderId = order.orderId
+                launchCheckout(order, method)
+
+            } catch (e: Exception) {
+                binding.progressPayment.visibility = View.GONE
+                Toast.makeText(this@PaymentActivity,
+                    "Error: ${e.message}", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    private fun launchCheckout(order: CreateOrderResponse, method: String) {
         try {
             val checkout = Checkout()
-            checkout.setKeyID("rzp_test_Smr6msCHsFitBF")
+            checkout.setKeyID(order.keyId)
 
             val options = JSONObject()
 
-            // Required fields
             options.put("name",     "Superbee Aeronautics")
-            options.put("currency", "INR")
+            options.put("currency", order.currency)
+            options.put("amount",   order.amount)
+            options.put("order_id", order.orderId)
+            options.put("description", "Drone Spray Service")
 
-            // Amount MUST be in paise (multiply by 100)
-            // Minimum amount = 100 paise = ₹1
-            val amountInPaise = (amount * 100).toInt()
-            options.put("amount", amountInPaise)
-
-            // Description
-            options.put("description",
-                "Drone Spray Service")
-
-            // Prefill — only add if not empty
             val prefill = JSONObject()
             if (farmerPhone.isNotEmpty()) {
                 prefill.put("contact", farmerPhone)
@@ -172,16 +200,13 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
             if (farmerName.isNotEmpty()) {
                 prefill.put("name", farmerName)
             }
-            // Email is optional but Razorpay sometimes needs it
             prefill.put("email", "farmer@agrispray.com")
             options.put("prefill", prefill)
 
-            // Theme
             val theme = JSONObject()
             theme.put("color", "#FFC107")
             options.put("theme", theme)
 
-            // Suggest/Force the selected method
             if (method == "upi" || method == "card" || method == "wallet") {
                 options.put("method", method)
             }
@@ -197,22 +222,72 @@ class PaymentActivity : BaseActivity(), PaymentResultListener {
     }
 
     // ── Razorpay Success ──────────────────────────────────────
+    // paymentData carries razorpay_order_id + razorpay_signature, which the
+    // server needs to verify the payment actually happened before we trust it.
 
-    override fun onPaymentSuccess(razorpayPaymentId: String?) {
-        binding.progressPayment.visibility = View.GONE
+    override fun onPaymentSuccess(razorpayPaymentId: String?, paymentData: PaymentData?) {
+        val orderId   = paymentData?.orderId ?: pendingRazorpayOrderId
+        val signature = paymentData?.signature ?: ""
+        val paymentId = razorpayPaymentId ?: paymentData?.paymentId ?: ""
 
-        val payId = razorpayPaymentId ?: ""
+        if (paymentId.isEmpty() || orderId.isEmpty() || signature.isEmpty()) {
+            binding.progressPayment.visibility = View.GONE
+            Toast.makeText(this,
+                "Payment could not be verified. If money was deducted, contact support with your payment ID.",
+                Toast.LENGTH_LONG).show()
+            return
+        }
 
-        savePaymentAndMarkComplete(
-            paymentMethod = "Online",
-            status        = "SUCCESS",
-            razorpayId    = payId
-        )
+        verifyPaymentOnServer(orderId, paymentId, signature)
+    }
+
+    private fun verifyPaymentOnServer(orderId: String, paymentId: String, signature: String) {
+        val uid = auth.currentUser?.uid ?: return
+
+        lifecycleScope.launch {
+            try {
+                val request = VerifyPaymentRequest(
+                    bookingId = bookingId,
+                    farmerId = uid,
+                    dspName = dspName,
+                    amount = amount,
+                    cropType = cropType,
+                    acres = acres,
+                    farmerName = farmerName,
+                    farmerPhone = farmerPhone,
+                    village = village,
+                    district = district,
+                    state = state,
+                    razorpayOrderId = orderId,
+                    razorpayPaymentId = paymentId,
+                    razorpaySignature = signature
+                )
+
+                val response = RetrofitClient.api.verifyPayment(request)
+                binding.progressPayment.visibility = View.GONE
+
+                if (response.isSuccessful) {
+                    Toast.makeText(this@PaymentActivity, "✅ Payment successful!", Toast.LENGTH_SHORT).show()
+                    val intent = Intent(this@PaymentActivity, HomeActivity::class.java)
+                    startActivity(intent)
+                    finishAffinity()
+                } else {
+                    Toast.makeText(this@PaymentActivity,
+                        "Payment verification failed. If money was deducted, contact support with payment ID: $paymentId",
+                        Toast.LENGTH_LONG).show()
+                }
+            } catch (e: Exception) {
+                binding.progressPayment.visibility = View.GONE
+                Toast.makeText(this@PaymentActivity,
+                    "Could not confirm payment: ${e.message}. If money was deducted, contact support with payment ID: $paymentId",
+                    Toast.LENGTH_LONG).show()
+            }
+        }
     }
 
     // ── Razorpay Failure ──────────────────────────────────────
 
-    override fun onPaymentError(code: Int, response: String?) {
+    override fun onPaymentError(code: Int, response: String?, paymentData: PaymentData?) {
         binding.progressPayment.visibility = View.GONE
 
         val msg = when (code) {
