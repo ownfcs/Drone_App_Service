@@ -36,14 +36,23 @@ class FarmSetupActivity : BaseActivity() {
         val crops = listOf(
             getString(R.string.crop_select),
             getString(R.string.crop_rice),
-            getString(R.string.crop_cotton),
             getString(R.string.crop_wheat),
+            getString(R.string.crop_cotton),
             getString(R.string.crop_sugarcane),
             getString(R.string.crop_maize),
             getString(R.string.crop_soybean),
             getString(R.string.crop_groundnut),
+            getString(R.string.crop_pulses),
             getString(R.string.crop_chilli),
             getString(R.string.crop_onion),
+            getString(R.string.crop_millets),
+            getString(R.string.crop_tobacco),
+            getString(R.string.crop_turmeric),
+            getString(R.string.crop_ginger),
+            getString(R.string.crop_potato),
+            getString(R.string.crop_vegetables),
+            getString(R.string.crop_fruits),
+            getString(R.string.crop_spices),
             getString(R.string.crop_other)
         )
         val adapter = ArrayAdapter(
@@ -95,14 +104,14 @@ class FarmSetupActivity : BaseActivity() {
         val crop     = binding.spinnerCrop.selectedItem.toString()
 
         if (farmName.isEmpty()) {
-            binding.etFarmName.error = "Enter farm name"; return
+            binding.etFarmName.error = getString(R.string.enter_farm_name_error); return
         }
         if (acres.isEmpty()) {
-            binding.etAcres.error = "Enter acres"; return
+            binding.etAcres.error = getString(R.string.enter_acres_error); return
         }
         if (crop == getString(R.string.crop_select)) {
             Toast.makeText(this,
-                "Please select a crop", Toast.LENGTH_SHORT).show()
+                getString(R.string.please_select_crop), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -129,12 +138,12 @@ class FarmSetupActivity : BaseActivity() {
                 if (response.isSuccessful) {
                     clearForm()
                     loadFarms()
-                    Toast.makeText(this@FarmSetupActivity, "✅ Farm Saved!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@FarmSetupActivity, getString(R.string.farm_saved_msg), Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
                 binding.btnSaveFarm.isEnabled = true
                 binding.btnSaveFarm.text      = getString(R.string.save_farm)
-                Toast.makeText(this@FarmSetupActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@FarmSetupActivity, getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -163,7 +172,7 @@ class FarmSetupActivity : BaseActivity() {
                 }
             } catch (e: Exception) {
                 binding.progressFarms.visibility = View.GONE
-                Toast.makeText(this@FarmSetupActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@FarmSetupActivity, getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -173,11 +182,11 @@ class FarmSetupActivity : BaseActivity() {
             try {
                 val response = RetrofitClient.api.deleteFarm(farm.farmId)
                 if (response.isSuccessful) {
-                    Toast.makeText(this@FarmSetupActivity, "Farm deleted", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@FarmSetupActivity, getString(R.string.farm_deleted_msg), Toast.LENGTH_SHORT).show()
                     loadFarms()
                 }
             } catch (e: Exception) {
-                Toast.makeText(this@FarmSetupActivity, "Delete failed: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@FarmSetupActivity, getString(R.string.delete_failed_msg, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }

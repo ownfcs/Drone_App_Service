@@ -38,7 +38,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="AgriSpray"
+                android:text="@string/app_name"
                 android:textColor="@color/superbee_yellow"
                 android:textSize="28sp"
                 android:textStyle="bold"
@@ -118,7 +118,7 @@
                     android:layout_height="56dp"
                     android:layout_weight="1"
                     android:layout_marginStart="8dp"
-                    android:hint="Mobile Number"
+                    android:hint="@string/mobile_number_hint"
                     android:inputType="phone"
                     android:maxLength="10"
                     android:textSize="18sp"
@@ -158,7 +158,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="  Superbee Aeronautics Pvt. Ltd.  "
+                    android:text="@string/company_footer_login"
                     android:textColor="#9E9E9E"
                     android:textSize="11sp"/>
 

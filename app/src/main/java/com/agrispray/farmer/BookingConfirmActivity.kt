@@ -73,7 +73,7 @@ class BookingConfirmActivity : BaseActivity() {
                 }
             }
             .addOnFailureListener { e ->
-                Toast.makeText(this, "Error loading details: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.error_loading_details, e.message), Toast.LENGTH_SHORT).show()
             }
     }
 

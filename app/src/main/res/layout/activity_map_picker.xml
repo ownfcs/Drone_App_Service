@@ -98,7 +98,7 @@
             android:layout_gravity="top|end"
             android:layout_margin="16dp"
             android:src="@android:drawable/ic_menu_mapmode"
-            android:contentDescription="Switch View"
+            android:contentDescription="@string/switch_view_desc"
             app:backgroundTint="@color/white"
             app:fabSize="mini"
             app:tint="@color/green_primary"/>
@@ -111,7 +111,7 @@
             android:layout_gravity="bottom|end"
             android:layout_margin="16dp"
             android:src="@android:drawable/ic_menu_mylocation"
-            android:contentDescription="My Location"
+            android:contentDescription="@string/my_location_desc"
             app:backgroundTint="@color/white"
             app:fabSize="mini"
             app:tint="@color/green_primary"/>

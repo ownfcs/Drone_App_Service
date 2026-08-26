@@ -65,7 +65,7 @@ class PaymentReceiptActivity : BaseActivity() {
                 }
             } catch (e: Exception) {
                 binding.progressReceipt.visibility = View.GONE
-                Toast.makeText(this@PaymentReceiptActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@PaymentReceiptActivity, getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -177,7 +177,7 @@ class PaymentReceiptActivity : BaseActivity() {
             pdfDocument.writeTo(FileOutputStream(file))
             Toast.makeText(this, "✅ PDF Saved to Downloads", Toast.LENGTH_LONG).show()
         } catch (e: Exception) {
-            Toast.makeText(this, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
         }
         pdfDocument.close()
     }

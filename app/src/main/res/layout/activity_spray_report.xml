@@ -23,7 +23,7 @@
                 android:id="@+id/btn_back"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="← Back"
+                android:text="@string/back"
                 android:textColor="@android:color/white"
                 android:background="@android:color/transparent"/>
 
@@ -31,7 +31,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="📋 Spray Report"
+                android:text="@string/spray_report_title"
                 android:textColor="@android:color/white"
                 android:textSize="20sp"
                 android:textStyle="bold"
@@ -62,7 +62,7 @@
             android:id="@+id/tv_photo_label"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="📸 Photo captured by operator"
+            android:text="@string/photo_by_operator"
             android:textColor="#757575"
             android:textSize="12sp"
             android:layout_marginStart="16dp"
@@ -81,7 +81,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="📋 Spray Report Details"
+                android:text="@string/spray_report_details_title"
                 android:textStyle="bold"
                 android:textSize="17sp"
                 android:textColor="#212121"
@@ -140,7 +140,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Crop Type"
+                    android:text="@string/crop_type_field"
                     android:textColor="#9E9E9E"
                     android:textSize="13sp"/>
                 <TextView
@@ -164,7 +164,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Area Sprayed"
+                    android:text="@string/area_sprayed_field"
                     android:textColor="#9E9E9E"
                     android:textSize="13sp"/>
                 <TextView
@@ -188,7 +188,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Chemical Used"
+                    android:text="@string/chemical_used_field"
                     android:textColor="#9E9E9E"
                     android:textSize="13sp"/>
                 <TextView
@@ -212,7 +212,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Date"
+                    android:text="@string/date_field"
                     android:textColor="#9E9E9E"
                     android:textSize="13sp"/>
                 <TextView
@@ -236,7 +236,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Time Slot"
+                    android:text="@string/time_slot_field"
                     android:textColor="#9E9E9E"
                     android:textSize="13sp"/>
                 <TextView
@@ -260,7 +260,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Weather"
+                    android:text="@string/weather"
                     android:textColor="#9E9E9E"
                     android:textSize="13sp"/>
                 <TextView
@@ -284,7 +284,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Amount"
+                    android:text="@string/amount_field"
                     android:textColor="#9E9E9E"
                     android:textSize="13sp"/>
                 <TextView
@@ -307,7 +307,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Status"
+                    android:text="@string/status_field"
                     android:textColor="#9E9E9E"
                     android:textSize="13sp"/>
                 <TextView
@@ -337,7 +337,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="💡 Spray Recommendation"
+                android:text="@string/spray_recommendation_title"
                 android:textStyle="bold"
                 android:textSize="15sp"
                 android:textColor="@color/green_primary"
@@ -362,7 +362,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
             android:layout_marginBottom="8dp"
-            android:text="📥 Download Report"
+            android:text="@string/download_report_btn"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="@color/green_primary"
@@ -376,7 +376,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
             android:layout_marginBottom="8dp"
-            android:text="📲 Share Report"
+            android:text="@string/share_report_btn"
             android:textSize="14sp"
             android:textStyle="bold"
             android:textColor="@android:color/white"
@@ -389,7 +389,7 @@
             android:layout_height="56dp"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
-            android:text="⭐ Rate This Service"
+            android:text="@string/rate_this_service_btn"
             android:textSize="15sp"
             android:textStyle="bold"
             android:textColor="@android:color/white"
@@ -400,7 +400,7 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_margin="16dp"
-            android:text="Go to Home"
+            android:text="@string/go_to_home"
             android:textSize="15sp"
             android:textColor="@color/green_primary"
             android:background="@drawable/bg_card_white"/>

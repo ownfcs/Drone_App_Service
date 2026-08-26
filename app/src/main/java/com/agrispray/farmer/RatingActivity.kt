@@ -53,7 +53,7 @@ class RatingActivity : BaseActivity() {
         // Submit rating
         binding.btnSubmitRating.setOnClickListener {
             if (selectedStars == 0) {
-                Toast.makeText(this, "Please select a star rating", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, getString(R.string.please_select_star_rating), Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -84,7 +84,7 @@ class RatingActivity : BaseActivity() {
                 } catch (e: Exception) {
                     binding.btnSubmitRating.isEnabled = true
                     binding.btnSubmitRating.text = "SUBMIT RATING"
-                    Toast.makeText(this@RatingActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@RatingActivity, getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
                 }
             }
         }

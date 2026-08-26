@@ -149,7 +149,7 @@ class MapPickerActivity : AppCompatActivity() {
                 Toast.makeText(this, getString(R.string.location_not_found), Toast.LENGTH_SHORT).show()
             }
         } catch (e: Exception) {
-            Toast.makeText(this, "Search error: ${e.message}", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.search_error_msg, e.message), Toast.LENGTH_SHORT).show()
         }
     }
 

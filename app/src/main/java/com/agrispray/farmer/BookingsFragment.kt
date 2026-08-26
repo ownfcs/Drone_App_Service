@@ -9,9 +9,14 @@ import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.agrispray.farmer.databinding.FragmentBookingsBinding
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.google.firebase.auth.FirebaseAuth
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
+private const val REFRESH_INTERVAL_MS = 6000L
 
 class BookingsFragment : Fragment() {
 
@@ -38,11 +43,17 @@ class BookingsFragment : Fragment() {
 
         setupAdapter()
         setupFilterTabs()
-    }
 
-    override fun onResume() {
-        super.onResume()
-        loadBookings()
+        // Polls while this tab is actually visible, so a status change made
+        // from the DSP side shows up without switching tabs and back.
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (true) {
+                    loadBookings()
+                    delay(REFRESH_INTERVAL_MS)
+                }
+            }
+        }
     }
 
     private fun setupAdapter() {
@@ -69,12 +80,12 @@ class BookingsFragment : Fragment() {
             },
             onCancelClick = { booking ->
                 android.app.AlertDialog.Builder(requireContext())
-                    .setTitle("Cancel Booking")
-                    .setMessage("Are you sure you want to cancel this order?\nYou can rebook anytime.")
-                    .setPositiveButton("Cancel Order") { _, _ ->
+                    .setTitle(getString(R.string.cancel_booking_title))
+                    .setMessage(getString(R.string.cancel_order_confirm))
+                    .setPositiveButton(getString(R.string.cancel_order_btn)) { _, _ ->
                         cancelBooking(booking)
                     }
-                    .setNegativeButton("Keep It", null)
+                    .setNegativeButton(getString(R.string.keep_it_btn), null)
                     .show()
             }
         )
@@ -137,18 +148,26 @@ class BookingsFragment : Fragment() {
             if (selected == "CANCELLED") selectedColor else normalColor)
     }
 
+    private var hasLoadedOnce = false
+
     private fun loadBookings() {
         val uid = auth.currentUser?.uid ?: return
 
-        binding.progressBookings.visibility = View.VISIBLE
-        binding.containerEmpty.visibility   = View.GONE
-        binding.rvBookings.visibility       = View.GONE
+        // Only show the loading state (and hide the list) on the very first
+        // load — subsequent polling refreshes should update quietly instead
+        // of flashing a spinner over whatever the user is looking at.
+        if (!hasLoadedOnce) {
+            binding.progressBookings.visibility = View.VISIBLE
+            binding.containerEmpty.visibility   = View.GONE
+            binding.rvBookings.visibility       = View.GONE
+        }
 
         lifecycleScope.launch {
             try {
                 val response = RetrofitClient.api.getMyBookings(uid)
                 binding.progressBookings.visibility = View.GONE
-                
+                hasLoadedOnce = true
+
                 if (response.isSuccessful) {
                     val allBookings = response.body() ?: emptyList()
                     
@@ -182,19 +201,19 @@ class BookingsFragment : Fragment() {
                 }
             } catch (e: Exception) {
                 binding.progressBookings.visibility = View.GONE
-                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }
 
     private fun showDeleteDialog(booking: Booking) {
         android.app.AlertDialog.Builder(requireContext())
-            .setTitle("Delete Booking")
-            .setMessage("Remove this booking from history?")
-            .setPositiveButton("Delete") { _, _ ->
+            .setTitle(getString(R.string.delete_booking_title))
+            .setMessage(getString(R.string.remove_booking_confirm))
+            .setPositiveButton(getString(R.string.delete_action)) { _, _ ->
                 deleteBooking(booking)
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.cancel_action), null)
             .show()
     }
 
@@ -204,13 +223,13 @@ class BookingsFragment : Fragment() {
             try {
                 val response = RetrofitClient.api.deleteBooking(bookingId)
                 if (response.isSuccessful) {
-                    Toast.makeText(requireContext(), "🗑 Booking deleted", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), getString(R.string.booking_deleted_msg), Toast.LENGTH_SHORT).show()
                     loadBookings() // Reload to update list and empty state
                 } else {
-                    Toast.makeText(requireContext(), "Failed to delete", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), getString(R.string.failed_to_delete), Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -221,11 +240,11 @@ class BookingsFragment : Fragment() {
             try {
                 val response = RetrofitClient.api.updateBookingStatus(bookingId, "CANCELLED")
                 if (response.isSuccessful) {
-                    Toast.makeText(requireContext(), "❌ Order cancelled", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), getString(R.string.order_cancelled_msg), Toast.LENGTH_SHORT).show()
                     loadBookings()
                 }
             } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }

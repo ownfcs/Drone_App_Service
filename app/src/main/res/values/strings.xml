@@ -81,6 +81,13 @@
     <string name="crop_groundnut">Groundnut</string>
     <string name="crop_chilli">Chilli</string>
     <string name="crop_onion">Onion</string>
+    <string name="crop_millets">Millets</string>
+    <string name="crop_tobacco">Tobacco</string>
+    <string name="crop_turmeric">Turmeric</string>
+    <string name="crop_ginger">Ginger</string>
+    <string name="crop_potato">Potato</string>
+    <string name="crop_fruits">Fruits</string>
+    <string name="crop_spices">Spices</string>
     <string name="crop_other">Other</string>
     <string name="status_requested">REQUESTED</string>
     <string name="status_confirmed">CONFIRMED</string>
@@ -264,6 +271,19 @@
     <string name="village_label">Village</string>
     <string name="save_profile">💾 Save Profile</string>
     <string name="select_language_btn">🌐 Select Language</string>
+    <string name="payment_history_btn">🧾 Payment History</string>
+    <string name="payment_history_title">Payment History</string>
+    <string name="payments_made">Payments made</string>
+    <string name="total_paid">Total paid</string>
+    <string name="no_payments_yet">No payments yet</string>
+    <string name="cash">Cash</string>
+    <string name="online">Online</string>
+    <string name="paid">Paid</string>
+    <string name="cash_pending">Cash Pending</string>
+    <string name="choose_profile_photo">Choose a profile photo</string>
+    <string name="upload_your_photo">Upload your own photo</string>
+    <string name="or_choose_avatar">Or pick a default avatar</string>
+    <string name="uploading_photo">Uploading photo…</string>
     <string name="logout_btn">🚪 Logout</string>
     <string name="full_name_hint">Enter your full name</string>
     <string name="mandal_hint">Enter your mandal</string>
@@ -300,4 +320,171 @@
     <string name="selected_location_format">📍 Selected: %1$.4f, %2$.4f\nTap confirm to save</string>
     <string name="location_not_found">Location not found. Try a more specific name.</string>
     <string name="please_tap_map">Please tap on the map to select location</string>
+
+    <!-- Settings dialog -->
+    <string name="settings_title">⚙️ Settings</string>
+    <string name="appearance_label">APPEARANCE</string>
+    <string name="theme_light">☀️ Light</string>
+    <string name="theme_dark">🌙 Dark</string>
+    <string name="theme_device">📱 Use device theme</string>
+    <string name="font_size_label">FONT SIZE</string>
+    <string name="font_small">Small</string>
+    <string name="font_medium">Medium</string>
+    <string name="font_large">Large</string>
+    <string name="row_about_app">ℹ️  About App</string>
+    <string name="row_help">❓  Help</string>
+    <string name="row_delete_account">🗑️  Delete Account</string>
+    <string name="settings_desc">Settings</string>
+
+    <!-- Spray report -->
+    <string name="spray_report_title">📋 Spray Report</string>
+    <string name="photo_by_operator">📸 Photo captured by operator</string>
+    <string name="spray_report_details_title">📋 Spray Report Details</string>
+    <string name="crop_type_field">Crop Type</string>
+    <string name="area_sprayed_field">Area Sprayed</string>
+    <string name="chemical_used_field">Chemical Used</string>
+    <string name="date_field">Date</string>
+    <string name="time_slot_field">Time Slot</string>
+    <string name="amount_field">Amount</string>
+    <string name="status_field">Status</string>
+    <string name="spray_recommendation_title">💡 Spray Recommendation</string>
+    <string name="download_report_btn">📥 Download Report</string>
+    <string name="share_report_btn">📲 Share Report</string>
+    <string name="rate_this_service_btn">⭐ Rate This Service</string>
+
+    <!-- Home -->
+    <string name="profile_incomplete_banner">⚠️ Please complete your profile to access all features</string>
+
+    <!-- Payment success -->
+    <string name="payment_successful_title">Payment Successful!</string>
+    <string name="paid_via_upi">Paid via UPI</string>
+    <string name="view_spray_report_btn">📄 View Spray Report</string>
+
+    <!-- Language picker (language names shown in their own script) -->
+    <string name="lang_english">🇬🇧  English</string>
+    <string name="lang_hindi">🇮🇳  हिंदी (Hindi)</string>
+    <string name="lang_telugu">🌿  తెలుగు (Telugu)</string>
+    <string name="lang_tamil">🌺  தமிழ் (Tamil)</string>
+    <string name="lang_odia">🌾  ଓଡ଼ିଆ (Odia)</string>
+
+    <!-- Booking -->
+    <string name="green_zone_label">Green Zone</string>
+    <string name="safe_zone_desc">Safe to book spray service in this region</string>
+    <string name="chemical_hint">e.g. Chlorpyrifos</string>
+
+    <!-- Map picker -->
+    <string name="switch_view_desc">Switch View</string>
+    <string name="my_location_desc">My Location</string>
+
+    <!-- Rating -->
+    <string name="rate_service_title">Rate Service</string>
+    <string name="rate_service_question">How was the spray service?</string>
+    <string name="rate_service_subtitle">Your feedback helps improve service quality</string>
+    <string name="feedback_hint">Write your feedback (optional)...</string>
+    <string name="submit_rating_btn">Submit Rating</string>
+
+    <!-- Payment -->
+    <string name="payment_title_emoji">💳 Payment</string>
+    <string name="paying_to_dsp">Paying to: DSP</string>
+    <string name="upi_payment_label">UPI Payment</string>
+    <string name="upi_payment_desc">PhonePe, GPay, Paytm</string>
+    <string name="card_payment_label">Credit / Debit Card</string>
+    <string name="card_payment_desc">Visa, Mastercard, RuPay</string>
+    <string name="wallet_payment_label">Mobile Wallet</string>
+    <string name="wallet_payment_desc">Mobikwik, Freecharge</string>
+    <string name="or_divider">  OR  </string>
+    <string name="pay_in_cash_label">Pay in Cash</string>
+    <string name="pay_in_cash_desc">Pay operator directly after service</string>
+    <string name="secure_payment_razorpay">🔒 100% Secure Payment by Razorpay</string>
+
+    <!-- Farm setup -->
+    <string name="district_hint_example">e.g. Warangal</string>
+
+    <!-- Login -->
+    <string name="mobile_number_hint">Mobile Number</string>
+    <string name="company_footer_login">  Superbee Aeronautics Pvt. Ltd.  </string>
+
+    <!-- Farm detail -->
+    <string name="farm_details_title">Farm Details</string>
+    <string name="edit_farm_details_title">✏️ Edit Farm Details</string>
+    <string name="farm_name_field_label">Farm Name *</string>
+    <string name="total_acres_field_label">Total Acres *</string>
+    <string name="village_field_label">Village *</string>
+    <string name="survey_number_optional">Survey Number (Optional)</string>
+    <string name="primary_crop_field_label">Primary Crop *</string>
+    <string name="update_farm_btn">✅ Update Farm</string>
+    <string name="delete_farm_btn">🗑️ Delete Farm</string>
+
+    <!-- Payment receipt -->
+    <string name="payment_receipt_title">🧾 Payment Receipt</string>
+    <string name="cash_payment_pending_title">⚠️ Cash Payment Pending</string>
+    <string name="cash_payment_pending_desc">Please pay the operator in cash after service completion.</string>
+    <string name="receipt_details_title">🧾 Receipt Details</string>
+    <string name="company_name_footer">🐝 Superbee Aeronautics Pvt. Ltd.</string>
+    <string name="company_location_full">Vizianagaram, Andhra Pradesh</string>
+    <string name="company_website">superbeeaeronautics.com</string>
+    <string name="view_my_bookings_btn">📋 View My Bookings</string>
+    <string name="go_to_home_emoji">🏠 Go to Home</string>
+
+    <!-- Toast / error messages -->
+    <string name="error_prefix">Error: %1$s</string>
+    <string name="failed_to_delete">Failed to delete</string>
+    <string name="farm_deleted_msg">Farm deleted</string>
+    <string name="please_select_crop">Please select a crop</string>
+    <string name="type_delete_confirm">Type DELETE exactly to confirm</string>
+    <string name="deleting_account_msg">Deleting account…</string>
+    <string name="could_not_delete_account">Could not delete account. Try again.</string>
+    <string name="upload_failed_msg">Upload failed: %1$s</string>
+    <string name="error_saving_postgresql">Error saving to PostgreSQL: %1$s</string>
+    <string name="could_not_save_photo">Could not save photo: %1$s</string>
+    <string name="complete_payment_view_report">Complete payment to view report</string>
+    <string name="error_checking_payment">Error checking payment: %1$s</string>
+    <string name="please_select_star_rating">Please select a star rating</string>
+    <string name="update_failed_code">Update failed: %1$s</string>
+    <string name="delete_failed_code">Delete failed: %1$s</string>
+    <string name="request_timed_out">Request timed out. Check internet connection.</string>
+    <string name="search_error_msg">Search error: %1$s</string>
+    <string name="failed_load_payment_history">Failed to load payment history</string>
+    <string name="error_saving_payment">Error saving payment: %1$s</string>
+    <string name="map_location_already_selected">Map location already selected. Cannot use live location.</string>
+    <string name="unable_fresh_location">Unable to get fresh location. Enable GPS.</string>
+    <string name="failed_load_operators">Failed to load operators: %1$s</string>
+    <string name="error_loading_details">Error loading details: %1$s</string>
+    <string name="error_loading_report_code">Error loading report: %1$s</string>
+
+    <!-- Dialogs / confirmations -->
+    <string name="delete_action">Delete</string>
+    <string name="cancel_action">Cancel</string>
+    <string name="delete_booking_title">Delete Booking</string>
+    <string name="remove_booking_confirm">Remove this booking from history?</string>
+    <string name="remove_from_history_confirm">Remove from history?</string>
+    <string name="cancel_booking_title">Cancel Booking</string>
+    <string name="cancel_order_confirm">Are you sure you want to cancel this order?\nYou can rebook anytime.</string>
+    <string name="cancel_order_btn">Cancel Order</string>
+    <string name="keep_it_btn">Keep It</string>
+    <string name="delete_farm_title">Delete Farm</string>
+    <string name="delete_farm_confirm">Are you sure you want to delete this farm?</string>
+    <string name="cash_payment_title">💵 Cash Payment</string>
+    <string name="cash_payment_confirm_msg">Confirm cash payment of ₹%1$s to %2$s after service completion?</string>
+    <string name="confirm_action">Confirm</string>
+    <string name="about_agrispray_title">About AgriSpray</string>
+    <string name="about_agrispray_message">AgriSpray — Farmer App\nVersion 1.0\n\nBook drone spraying services for your farm, track jobs in real time, and manage payments — all in one place.\n\n© Superbee Aeronautics Pvt Ltd</string>
+    <string name="ok_action">OK</string>
+    <string name="help_support_title">Help &amp; Support</string>
+    <string name="help_support_message">Need help with a booking, payment, or your account?\n\n📧 support@superbeeaeronautics.com\n📞 +91-XXXXXXXXXX\n\nWe usually respond within 24 hours.</string>
+    <string name="delete_account_confirm_title">Delete your account?</string>
+    <string name="delete_account_confirm_message">This permanently deletes your profile, farms, bookings, and payment history. This cannot be undone.</string>
+    <string name="continue_action">Continue</string>
+    <string name="confirm_deletion_title">Confirm deletion</string>
+    <string name="type_delete_hint">Type DELETE to confirm</string>
+    <string name="delete_account_btn">Delete Account</string>
+    <string name="booking_deleted_msg">🗑 Booking deleted</string>
+    <string name="deleted_from_history_msg">🗑 Deleted from history</string>
+    <string name="order_cancelled_msg">❌ Order cancelled</string>
+    <string name="enter_farm_name_error">Enter farm name</string>
+    <string name="enter_acres_error">Enter acres</string>
+    <string name="farm_updated_msg">✅ Farm updated!</string>
+    <string name="farm_saved_msg">✅ Farm Saved!</string>
+    <string name="delete_failed_msg">Delete failed: %1$s</string>
+    <string name="enter_valid_phone_error">Enter valid 10-digit number</string>
 </resources>

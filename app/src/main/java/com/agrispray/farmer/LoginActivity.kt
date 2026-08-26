@@ -36,7 +36,7 @@ class LoginActivity : BaseActivity() {
         binding.btnSendOtp.setOnClickListener {
             val phone = binding.etPhone.text.toString().trim()
             if (phone.length != 10) {
-                binding.etPhone.error = "Enter valid 10-digit number"
+                binding.etPhone.error = getString(R.string.enter_valid_phone_error)
                 return@setOnClickListener
             }
             binding.btnSendOtp.isEnabled = false
@@ -47,7 +47,7 @@ class LoginActivity : BaseActivity() {
                 if (binding.btnSendOtp.text == "Sending...") {
                     binding.btnSendOtp.isEnabled = true
                     binding.btnSendOtp.text = "Send OTP"
-                    Toast.makeText(this, "Request timed out. Check internet connection.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.request_timed_out), Toast.LENGTH_SHORT).show()
                 }
             }, 15000)
 

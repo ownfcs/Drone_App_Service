@@ -52,6 +52,14 @@ data class Booking(
                 "groundnut" -> context.getString(R.string.crop_groundnut)
                 "chilli" -> context.getString(R.string.crop_chilli)
                 "onion" -> context.getString(R.string.crop_onion)
+                "millets" -> context.getString(R.string.crop_millets)
+                "tobacco" -> context.getString(R.string.crop_tobacco)
+                "turmeric" -> context.getString(R.string.crop_turmeric)
+                "ginger" -> context.getString(R.string.crop_ginger)
+                "potato" -> context.getString(R.string.crop_potato)
+                "vegetables" -> context.getString(R.string.crop_vegetables)
+                "fruits" -> context.getString(R.string.crop_fruits)
+                "spices" -> context.getString(R.string.crop_spices)
                 else -> if (cropType.isNotEmpty()) cropType else context.getString(R.string.crop_other)
             }
         }

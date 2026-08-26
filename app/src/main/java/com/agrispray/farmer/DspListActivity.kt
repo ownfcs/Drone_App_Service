@@ -226,7 +226,7 @@ class DspListActivity : BaseActivity() {
                 }
             } catch (e: Exception) {
                 findViewById<ProgressBar>(R.id.progress_dsps)?.visibility = View.GONE
-                Toast.makeText(this@DspListActivity, "Failed to load operators: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@DspListActivity, getString(R.string.failed_load_operators, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }

@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Force Light theme even when phone is in Dark Mode -->
-    <style name="Theme.AgriSpray" parent="Theme.MaterialComponents.Light.NoActionBar.Bridge">
-        <item name="colorPrimary">#2E7D32</item>
-        <item name="colorPrimaryDark">#1B5E20</item>
-        <item name="colorAccent">#FF6F00</item>
-        <item name="android:windowBackground">#F5F5F5</item>
-        <item name="android:statusBarColor">#1B5E20</item>
+    <!-- Real dark theme. Note: most screens in this app use hardcoded light
+         colors directly in their layouts rather than theme attributes, so
+         this affects system-level chrome (status bar, default dialogs,
+         spinners) correctly, but individual screens won't visually go dark
+         until their layouts are converted to theme-aware colors. -->
+    <style name="Theme.AgriSpray" parent="Theme.MaterialComponents.NoActionBar.Bridge">
+        <item name="colorPrimary">#4CAF50</item>
+        <item name="colorPrimaryDark">#0D1F0F</item>
+        <item name="colorAccent">#FFA000</item>
+        <item name="android:windowBackground">#121212</item>
+        <item name="android:statusBarColor">#0D1F0F</item>
     </style>
 </resources>

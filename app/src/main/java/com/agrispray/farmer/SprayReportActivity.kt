@@ -49,11 +49,11 @@ class SprayReportActivity : BaseActivity() {
                         displayReportDetails(booking)
                     }
                 } else {
-                    Toast.makeText(this@SprayReportActivity, "Error loading report: ${response.code()}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@SprayReportActivity, getString(R.string.error_loading_report_code, response.code().toString()), Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
                 binding.progressReport.visibility = View.GONE
-                Toast.makeText(this@SprayReportActivity, "Error loading report: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@SprayReportActivity, getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -117,7 +117,7 @@ class SprayReportActivity : BaseActivity() {
             } catch (e: Exception) {
                 binding.btnDownloadReport.isEnabled = true
                 binding.btnDownloadReport.text = "📥 Download Report"
-                Toast.makeText(this@SprayReportActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@SprayReportActivity, getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -130,7 +130,7 @@ class SprayReportActivity : BaseActivity() {
                     response.body()?.let { generateAndShareReport(it) }
                 }
             } catch (e: Exception) {
-                Toast.makeText(this@SprayReportActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@SprayReportActivity, getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -314,7 +314,7 @@ class SprayReportActivity : BaseActivity() {
                     startActivity(intent)
                 }
             } catch (e: Exception) {
-                Toast.makeText(this@SprayReportActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@SprayReportActivity, getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }

@@ -23,7 +23,7 @@
                 android:id="@+id/btn_back"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="← Back"
+                android:text="@string/back"
                 android:textColor="@android:color/white"
                 android:background="@android:color/transparent"/>
 
@@ -31,7 +31,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="💳 Payment"
+                android:text="@string/payment_title_emoji"
                 android:textColor="@android:color/white"
                 android:textSize="20sp"
                 android:textStyle="bold"
@@ -53,7 +53,7 @@
                 android:id="@+id/tv_dsp_name"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Paying to: DSP"
+                android:text="@string/paying_to_dsp"
                 android:textColor="#AAFFFFFF"
                 android:textSize="14sp"/>
 
@@ -89,7 +89,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Choose Payment Method"
+                android:text="@string/choose_payment"
                 android:textStyle="bold"
                 android:textSize="16sp"
                 android:textColor="#212121"
@@ -124,7 +124,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="UPI Payment"
+                        android:text="@string/upi_payment_label"
                         android:textStyle="bold"
                         android:textColor="#212121"
                         android:textSize="14sp"/>
@@ -132,7 +132,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="PhonePe, GPay, Paytm"
+                        android:text="@string/upi_payment_desc"
                         android:textColor="#9E9E9E"
                         android:textSize="12sp"/>
 
@@ -176,7 +176,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Credit / Debit Card"
+                        android:text="@string/card_payment_label"
                         android:textStyle="bold"
                         android:textColor="#212121"
                         android:textSize="14sp"/>
@@ -184,7 +184,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Visa, Mastercard, RuPay"
+                        android:text="@string/card_payment_desc"
                         android:textColor="#9E9E9E"
                         android:textSize="12sp"/>
 
@@ -228,7 +228,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Mobile Wallet"
+                        android:text="@string/wallet_payment_label"
                         android:textStyle="bold"
                         android:textColor="#212121"
                         android:textSize="14sp"/>
@@ -236,7 +236,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Mobikwik, Freecharge"
+                        android:text="@string/wallet_payment_desc"
                         android:textColor="#9E9E9E"
                         android:textSize="12sp"/>
 
@@ -268,7 +268,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="  OR  "
+                    android:text="@string/or_divider"
                     android:textColor="#9E9E9E"
                     android:textSize="12sp"/>
 
@@ -309,7 +309,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Pay in Cash"
+                        android:text="@string/pay_in_cash_label"
                         android:textStyle="bold"
                         android:textColor="#2E7D32"
                         android:textSize="14sp"/>
@@ -317,7 +317,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Pay operator directly after service"
+                        android:text="@string/pay_in_cash_desc"
                         android:textColor="#9E9E9E"
                         android:textSize="12sp"/>
 
@@ -336,7 +336,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="🔒 100% Secure Payment by Razorpay"
+                android:text="@string/secure_payment_razorpay"
                 android:textColor="#9E9E9E"
                 android:textSize="12sp"
                 android:gravity="center"/>

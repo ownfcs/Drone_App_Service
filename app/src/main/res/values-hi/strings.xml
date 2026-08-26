@@ -77,6 +77,13 @@
     <string name="crop_groundnut">मूंगफली</string>
     <string name="crop_chilli">मिर्च</string>
     <string name="crop_onion">प्याज</string>
+    <string name="crop_millets">मोटे अनाज</string>
+    <string name="crop_tobacco">तंबाकू</string>
+    <string name="crop_turmeric">हल्दी</string>
+    <string name="crop_ginger">अदरक</string>
+    <string name="crop_potato">आलू</string>
+    <string name="crop_fruits">फल</string>
+    <string name="crop_spices">मसाले</string>
     <string name="crop_other">अन्य</string>
     <string name="status_requested">अनुरोध किया</string>
     <string name="status_confirmed">पुष्टि हुई</string>
@@ -288,4 +295,181 @@
     <string name="selected_location_format">📍 चयनित: %1$.4f, %2$.4f\nसहेजने के लिए पुष्टि पर टैप करें</string>
     <string name="location_not_found">स्थान नहीं मिला। अधिक विशिष्ट नाम का प्रयास करें।</string>
     <string name="please_tap_map">स्थान चुनने के लिए कृपया मानचित्र पर टैप करें</string>
+
+    <string name="call_btn">☎️ कॉल</string>
+    <string name="cash">नकद</string>
+    <string name="cash_pending">नकद लंबित</string>
+    <string name="choose_profile_photo">प्रोफ़ाइल फोटो चुनें</string>
+    <string name="company_location">विजियानगरम, आंध्र प्रदेश</string>
+    <string name="contact_operator">📞 ऑपरेटर से संपर्क करें</string>
+    <string name="message_btn">💬 संदेश</string>
+    <string name="no_bookings_yet">अभी तक कोई बुकिंग नहीं</string>
+    <string name="no_payments_yet">अभी तक कोई भुगतान नहीं</string>
+    <string name="online">ऑनलाइन</string>
+    <string name="operator_label_short">ऑपरेटर:</string>
+    <string name="or_choose_avatar">या डिफ़ॉल्ट अवतार चुनें</string>
+    <string name="paid">भुगतान किया गया</string>
+    <string name="payment_history_btn">🧾 भुगतान इतिहास</string>
+    <string name="payment_history_title">भुगतान इतिहास</string>
+    <string name="payments_made">किए गए भुगतान</string>
+    <string name="phone_label">फ़ोन:</string>
+    <string name="powered_by">Superbee Aeronautics द्वारा संचालित</string>
+    <string name="profile_warning">⚠️ सेवाएं बुक करने के लिए अपनी प्रोफ़ाइल पूरी करें</string>
+    <string name="select_date">तारीख चुनें</string>
+    <string name="tap_book_spray">शुरू करने के लिए स्प्रे बुक करें पर टैप करें!</string>
+    <string name="total_paid">कुल भुगतान</string>
+    <string name="upload_your_photo">अपनी खुद की फोटो अपलोड करें</string>
+    <string name="uploading_photo">फोटो अपलोड हो रही है…</string>
+
+    <string name="settings_title">⚙️ सेटिंग्स</string>
+    <string name="appearance_label">रूप</string>
+    <string name="theme_light">☀️ लाइट</string>
+    <string name="theme_dark">🌙 डार्क</string>
+    <string name="theme_device">📱 डिवाइस थीम का उपयोग करें</string>
+    <string name="font_size_label">फ़ॉन्ट आकार</string>
+    <string name="font_small">छोटा</string>
+    <string name="font_medium">मध्यम</string>
+    <string name="font_large">बड़ा</string>
+    <string name="row_about_app">ℹ️  ऐप के बारे में</string>
+    <string name="row_help">❓  सहायता</string>
+    <string name="row_delete_account">🗑️  खाता हटाएं</string>
+    <string name="settings_desc">सेटिंग्स</string>
+
+    <string name="spray_report_title">📋 स्प्रे रिपोर्ट</string>
+    <string name="photo_by_operator">📸 ऑपरेटर द्वारा ली गई फोटो</string>
+    <string name="spray_report_details_title">📋 स्प्रे रिपोर्ट विवरण</string>
+    <string name="crop_type_field">फसल का प्रकार</string>
+    <string name="area_sprayed_field">छिड़का गया क्षेत्र</string>
+    <string name="chemical_used_field">इस्तेमाल किया गया रसायन</string>
+    <string name="date_field">तारीख</string>
+    <string name="time_slot_field">समय स्लॉट</string>
+    <string name="amount_field">राशि</string>
+    <string name="status_field">स्थिति</string>
+    <string name="spray_recommendation_title">💡 स्प्रे सिफारिश</string>
+    <string name="download_report_btn">📥 रिपोर्ट डाउनलोड करें</string>
+    <string name="share_report_btn">📲 रिपोर्ट साझा करें</string>
+    <string name="rate_this_service_btn">⭐ इस सेवा को रेट करें</string>
+
+    <string name="profile_incomplete_banner">⚠️ सभी सुविधाओं तक पहुंचने के लिए अपनी प्रोफ़ाइल पूरी करें</string>
+
+    <string name="payment_successful_title">भुगतान सफल!</string>
+    <string name="paid_via_upi">UPI के माध्यम से भुगतान किया गया</string>
+    <string name="view_spray_report_btn">📄 स्प्रे रिपोर्ट देखें</string>
+
+    <string name="lang_english">🇬🇧  English</string>
+    <string name="lang_hindi">🇮🇳  हिंदी (Hindi)</string>
+    <string name="lang_telugu">🌿  తెలుగు (Telugu)</string>
+    <string name="lang_tamil">🌺  தமிழ் (Tamil)</string>
+    <string name="lang_odia">🌾  ଓଡ଼ିଆ (Odia)</string>
+
+    <string name="green_zone_label">ग्रीन ज़ोन</string>
+    <string name="safe_zone_desc">इस क्षेत्र में स्प्रे सेवा बुक करना सुरक्षित है</string>
+    <string name="chemical_hint">जैसे: क्लोरपाइरीफोस</string>
+
+    <string name="switch_view_desc">व्यू बदलें</string>
+    <string name="my_location_desc">मेरा स्थान</string>
+
+    <string name="rate_service_title">सेवा को रेट करें</string>
+    <string name="rate_service_question">स्प्रे सेवा कैसी थी?</string>
+    <string name="rate_service_subtitle">आपकी प्रतिक्रिया सेवा की गुणवत्ता सुधारने में मदद करती है</string>
+    <string name="feedback_hint">अपनी प्रतिक्रिया लिखें (वैकल्पिक)...</string>
+    <string name="submit_rating_btn">रेटिंग सबमिट करें</string>
+
+    <string name="payment_title_emoji">💳 भुगतान</string>
+    <string name="paying_to_dsp">भुगतान प्राप्तकर्ता: DSP</string>
+    <string name="upi_payment_label">UPI भुगतान</string>
+    <string name="upi_payment_desc">PhonePe, GPay, Paytm</string>
+    <string name="card_payment_label">क्रेडिट / डेबिट कार्ड</string>
+    <string name="card_payment_desc">Visa, Mastercard, RuPay</string>
+    <string name="wallet_payment_label">मोबाइल वॉलेट</string>
+    <string name="wallet_payment_desc">Mobikwik, Freecharge</string>
+    <string name="or_divider">  या  </string>
+    <string name="pay_in_cash_label">नकद भुगतान करें</string>
+    <string name="pay_in_cash_desc">सेवा के बाद सीधे ऑपरेटर को भुगतान करें</string>
+    <string name="secure_payment_razorpay">🔒 Razorpay द्वारा 100% सुरक्षित भुगतान</string>
+
+    <string name="district_hint_example">जैसे: वारंगल</string>
+
+    <string name="mobile_number_hint">मोबाइल नंबर</string>
+    <string name="company_footer_login">  Superbee Aeronautics Pvt. Ltd.  </string>
+
+    <string name="farm_details_title">खेत का विवरण</string>
+    <string name="edit_farm_details_title">✏️ खेत का विवरण संपादित करें</string>
+    <string name="farm_name_field_label">खेत का नाम *</string>
+    <string name="total_acres_field_label">कुल एकड़ *</string>
+    <string name="village_field_label">गाँव *</string>
+    <string name="survey_number_optional">सर्वे नंबर (वैकल्पिक)</string>
+    <string name="primary_crop_field_label">मुख्य फसल *</string>
+    <string name="update_farm_btn">✅ खेत अपडेट करें</string>
+    <string name="delete_farm_btn">🗑️ खेत हटाएं</string>
+
+    <string name="payment_receipt_title">🧾 भुगतान रसीद</string>
+    <string name="cash_payment_pending_title">⚠️ नकद भुगतान लंबित</string>
+    <string name="cash_payment_pending_desc">कृपया सेवा पूरी होने के बाद ऑपरेटर को नकद भुगतान करें।</string>
+    <string name="receipt_details_title">🧾 रसीद विवरण</string>
+    <string name="company_name_footer">🐝 Superbee Aeronautics Pvt. Ltd.</string>
+    <string name="company_location_full">विजियानगरम, आंध्र प्रदेश</string>
+    <string name="company_website">superbeeaeronautics.com</string>
+    <string name="view_my_bookings_btn">📋 मेरी बुकिंग देखें</string>
+    <string name="go_to_home_emoji">🏠 होम पर जाएं</string>
+
+    <string name="error_prefix">त्रुटि: %1$s</string>
+    <string name="failed_to_delete">हटाने में विफल</string>
+    <string name="farm_deleted_msg">खेत हटाया गया</string>
+    <string name="please_select_crop">कृपया एक फसल चुनें</string>
+    <string name="type_delete_confirm">पुष्टि करने के लिए ठीक से DELETE टाइप करें</string>
+    <string name="deleting_account_msg">खाता हटाया जा रहा है…</string>
+    <string name="could_not_delete_account">खाता हटाया नहीं जा सका। पुनः प्रयास करें।</string>
+    <string name="upload_failed_msg">अपलोड विफल: %1$s</string>
+    <string name="error_saving_postgresql">PostgreSQL में सहेजने में त्रुटि: %1$s</string>
+    <string name="could_not_save_photo">फोटो सहेजी नहीं जा सकी: %1$s</string>
+    <string name="complete_payment_view_report">रिपोर्ट देखने के लिए भुगतान पूरा करें</string>
+    <string name="error_checking_payment">भुगतान जांचने में त्रुटि: %1$s</string>
+    <string name="please_select_star_rating">कृपया एक स्टार रेटिंग चुनें</string>
+    <string name="update_failed_code">अपडेट विफल: %1$s</string>
+    <string name="delete_failed_code">हटाना विफल: %1$s</string>
+    <string name="request_timed_out">अनुरोध का समय समाप्त हो गया। इंटरनेट कनेक्शन जांचें।</string>
+    <string name="search_error_msg">खोज त्रुटि: %1$s</string>
+    <string name="failed_load_payment_history">भुगतान इतिहास लोड करने में विफल</string>
+    <string name="error_saving_payment">भुगतान सहेजने में त्रुटि: %1$s</string>
+    <string name="map_location_already_selected">मानचित्र स्थान पहले से चयनित है। लाइव स्थान का उपयोग नहीं किया जा सकता।</string>
+    <string name="unable_fresh_location">ताज़ा स्थान प्राप्त करने में असमर्थ। GPS सक्षम करें।</string>
+    <string name="failed_load_operators">ऑपरेटर लोड करने में विफल: %1$s</string>
+    <string name="error_loading_details">विवरण लोड करने में त्रुटि: %1$s</string>
+    <string name="error_loading_report_code">रिपोर्ट लोड करने में त्रुटि: %1$s</string>
+
+    <string name="delete_action">हटाएं</string>
+    <string name="cancel_action">रद्द करें</string>
+    <string name="delete_booking_title">बुकिंग हटाएं</string>
+    <string name="remove_booking_confirm">इस बुकिंग को इतिहास से हटाएं?</string>
+    <string name="remove_from_history_confirm">इतिहास से हटाएं?</string>
+    <string name="cancel_booking_title">बुकिंग रद्द करें</string>
+    <string name="cancel_order_confirm">क्या आप वाकई इस ऑर्डर को रद्द करना चाहते हैं?\nआप कभी भी दोबारा बुक कर सकते हैं।</string>
+    <string name="cancel_order_btn">ऑर्डर रद्द करें</string>
+    <string name="keep_it_btn">रहने दें</string>
+    <string name="delete_farm_title">खेत हटाएं</string>
+    <string name="delete_farm_confirm">क्या आप वाकई इस खेत को हटाना चाहते हैं?</string>
+    <string name="cash_payment_title">💵 नकद भुगतान</string>
+    <string name="cash_payment_confirm_msg">सेवा पूरी होने के बाद ₹%1$s का नकद भुगतान %2$s को करने की पुष्टि करें?</string>
+    <string name="confirm_action">पुष्टि करें</string>
+    <string name="about_agrispray_title">AgriSpray के बारे में</string>
+    <string name="about_agrispray_message">AgriSpray — किसान ऐप\nसंस्करण 1.0\n\nअपने खेत के लिए ड्रोन छिड़काव सेवाएं बुक करें, कार्यों को वास्तविक समय में ट्रैक करें, और भुगतान प्रबंधित करें — सब एक ही जगह पर।\n\n© Superbee Aeronautics Pvt Ltd</string>
+    <string name="ok_action">ठीक है</string>
+    <string name="help_support_title">सहायता और समर्थन</string>
+    <string name="help_support_message">बुकिंग, भुगतान, या अपने खाते में सहायता चाहिए?\n\n📧 support@superbeeaeronautics.com\n📞 +91-XXXXXXXXXX\n\nहम आमतौर पर 24 घंटों के भीतर जवाब देते हैं।</string>
+    <string name="delete_account_confirm_title">अपना खाता हटाएं?</string>
+    <string name="delete_account_confirm_message">यह आपकी प्रोफ़ाइल, खेत, बुकिंग और भुगतान इतिहास को स्थायी रूप से हटा देता है। इसे पूर्ववत नहीं किया जा सकता।</string>
+    <string name="continue_action">जारी रखें</string>
+    <string name="confirm_deletion_title">हटाने की पुष्टि करें</string>
+    <string name="type_delete_hint">पुष्टि करने के लिए DELETE टाइप करें</string>
+    <string name="delete_account_btn">खाता हटाएं</string>
+    <string name="booking_deleted_msg">🗑 बुकिंग हटाई गई</string>
+    <string name="deleted_from_history_msg">🗑 इतिहास से हटाया गया</string>
+    <string name="order_cancelled_msg">❌ ऑर्डर रद्द किया गया</string>
+    <string name="enter_farm_name_error">खेत का नाम दर्ज करें</string>
+    <string name="enter_acres_error">एकड़ दर्ज करें</string>
+    <string name="farm_updated_msg">✅ खेत अपडेट किया गया!</string>
+    <string name="farm_saved_msg">✅ खेत सहेजा गया!</string>
+    <string name="delete_failed_msg">हटाना विफल: %1$s</string>
+    <string name="enter_valid_phone_error">मान्य 10-अंकीय नंबर दर्ज करें</string>
 </resources>

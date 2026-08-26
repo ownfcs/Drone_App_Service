@@ -11,7 +11,7 @@
         android:id="@+id/tv_profile_banner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="⚠️ Please complete your profile to access all features"
+        android:text="@string/profile_incomplete_banner"
         android:textColor="@android:color/white"
         android:textSize="13sp"
         android:textStyle="bold"

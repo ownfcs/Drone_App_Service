@@ -35,14 +35,23 @@ class FarmDetailActivity : BaseActivity() {
         val crops = listOf(
             getString(R.string.crop_select),
             getString(R.string.crop_rice),
-            getString(R.string.crop_cotton),
             getString(R.string.crop_wheat),
+            getString(R.string.crop_cotton),
             getString(R.string.crop_sugarcane),
             getString(R.string.crop_maize),
             getString(R.string.crop_soybean),
             getString(R.string.crop_groundnut),
+            getString(R.string.crop_pulses),
             getString(R.string.crop_chilli),
             getString(R.string.crop_onion),
+            getString(R.string.crop_millets),
+            getString(R.string.crop_tobacco),
+            getString(R.string.crop_turmeric),
+            getString(R.string.crop_ginger),
+            getString(R.string.crop_potato),
+            getString(R.string.crop_vegetables),
+            getString(R.string.crop_fruits),
+            getString(R.string.crop_spices),
             getString(R.string.crop_other)
         )
         val adapter = ArrayAdapter(
@@ -80,13 +89,13 @@ class FarmDetailActivity : BaseActivity() {
         val crop     = binding.spinnerCrop.selectedItem.toString()
 
         if (farmName.isEmpty()) {
-            binding.etFarmName.error = "Enter farm name"; return
+            binding.etFarmName.error = getString(R.string.enter_farm_name_error); return
         }
         if (acres.isEmpty()) {
-            binding.etAcres.error = "Enter acres"; return
+            binding.etAcres.error = getString(R.string.enter_acres_error); return
         }
         if (crop == getString(R.string.crop_select)) {
-            Toast.makeText(this, "Please select a crop", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.please_select_crop), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -108,30 +117,30 @@ class FarmDetailActivity : BaseActivity() {
             try {
                 val response = RetrofitClient.api.updateFarm(farmId, farm)
                 binding.btnUpdateFarm.isEnabled = true
-                binding.btnUpdateFarm.text      = "Update Farm"
+                binding.btnUpdateFarm.text      = getString(R.string.update_farm_btn)
 
                 if (response.isSuccessful) {
-                    Toast.makeText(this@FarmDetailActivity, "✅ Farm updated!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@FarmDetailActivity, getString(R.string.farm_updated_msg), Toast.LENGTH_SHORT).show()
                     finish()
                 } else {
-                    Toast.makeText(this@FarmDetailActivity, "Update failed: ${response.code()}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@FarmDetailActivity, getString(R.string.update_failed_code, response.code().toString()), Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
                 binding.btnUpdateFarm.isEnabled = true
-                binding.btnUpdateFarm.text      = "Update Farm"
-                Toast.makeText(this@FarmDetailActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                binding.btnUpdateFarm.text      = getString(R.string.update_farm_btn)
+                Toast.makeText(this@FarmDetailActivity, getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }
 
     private fun deleteFarmConfirm() {
         android.app.AlertDialog.Builder(this)
-            .setTitle("Delete Farm")
-            .setMessage("Are you sure you want to delete this farm?")
-            .setPositiveButton("Delete") { _, _ ->
+            .setTitle(getString(R.string.delete_farm_title))
+            .setMessage(getString(R.string.delete_farm_confirm))
+            .setPositiveButton(getString(R.string.delete_action)) { _, _ ->
                 deleteFarm()
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.cancel_action), null)
             .show()
     }
 
@@ -140,13 +149,13 @@ class FarmDetailActivity : BaseActivity() {
             try {
                 val response = RetrofitClient.api.deleteFarm(farmId)
                 if (response.isSuccessful) {
-                    Toast.makeText(this@FarmDetailActivity, "Farm deleted", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@FarmDetailActivity, getString(R.string.farm_deleted_msg), Toast.LENGTH_SHORT).show()
                     finish()
                 } else {
-                    Toast.makeText(this@FarmDetailActivity, "Delete failed: ${response.code()}", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@FarmDetailActivity, getString(R.string.delete_failed_code, response.code().toString()), Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
-                Toast.makeText(this@FarmDetailActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@FarmDetailActivity, getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }

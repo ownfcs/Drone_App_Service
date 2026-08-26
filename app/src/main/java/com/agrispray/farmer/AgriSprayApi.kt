@@ -14,6 +14,9 @@ interface AgriSprayApi {
     @POST("api/v1/users/fcm-token")
     suspend fun updateFcmToken(@Query("uid") uid: String, @Query("token") token: String): Response<Void>
 
+    @DELETE("api/v1/users/{uid}")
+    suspend fun deleteAccount(@Path("uid") uid: String): Response<Void>
+
     // Farm endpoints
     @GET("api/v1/farms/user/{userId}")
     suspend fun getMyFarms(@Path("userId") userId: String): Response<List<Farm>>
@@ -50,6 +53,9 @@ interface AgriSprayApi {
     @GET("api/v1/payments/{paymentId}")
     suspend fun getPaymentDetails(@Path("paymentId") paymentId: String): Response<Payment>
 
+    @GET("api/v1/payments/farmer/{farmerId}")
+    suspend fun getMyPayments(@Path("farmerId") farmerId: String): Response<List<Payment>>
+
     // Creates a Razorpay Order server-side (server holds the key secret)
     @POST("api/v1/payments/create-order")
     suspend fun createOrder(@Body request: CreateOrderRequest): Response<CreateOrderResponse>
@@ -71,8 +77,10 @@ interface AgriSprayApi {
     suspend fun getNearbyDsps(): Response<List<DspResponse>>
 
     companion object {
-        // Updated to your active Wi-Fi IP address
-        const val BASE_URL = "http://172.16.196.152:8081/"
+        // localhost + `adb reverse tcp:8081 tcp:8081` tunnels this through USB
+        // to the backend on your PC — works regardless of which Wi-Fi/network
+        // the phone is on. Emulator still uses 10.0.2.2 (see RetrofitClient).
+        const val BASE_URL = "http://localhost:8081/"
     }
 }
 
@@ -85,7 +93,8 @@ data class UserRequest(
     val district: String,
     val mandal: String,
     val village: String,
-    val fcmToken: String?
+    val fcmToken: String?,
+    val photoUrl: String? = null
 )
 
 data class UserResponse(
@@ -97,7 +106,8 @@ data class UserResponse(
     val mandal: String?,
     val village: String?,
     val fcmToken: String?,
-    val createdAt: String?
+    val createdAt: String?,
+    val photoUrl: String?
 )
 
 data class DspResponse(

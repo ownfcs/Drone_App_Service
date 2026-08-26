@@ -21,7 +21,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🧾 Payment Receipt"
+                android:text="@string/payment_receipt_title"
                 android:textColor="@android:color/white"
                 android:textSize="20sp"
                 android:textStyle="bold"/>
@@ -58,7 +58,7 @@
                 android:id="@+id/tv_payment_title"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Payment Successful!"
+                android:text="@string/payment_successful_title"
                 android:textSize="22sp"
                 android:textStyle="bold"
                 android:textColor="#2E7D32"
@@ -96,7 +96,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="⚠️ Cash Payment Pending"
+                    android:text="@string/cash_payment_pending_title"
                     android:textStyle="bold"
                     android:textColor="#E65100"
                     android:textSize="13sp"/>
@@ -104,7 +104,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Please pay the operator in cash after service completion."
+                    android:text="@string/cash_payment_pending_desc"
                     android:textColor="#E65100"
                     android:textSize="12sp"
                     android:layout_marginTop="4dp"/>
@@ -126,7 +126,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🧾 Receipt Details"
+                android:text="@string/receipt_details_title"
                 android:textStyle="bold"
                 android:textSize="15sp"
                 android:textColor="#212121"
@@ -228,7 +228,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="🐝 Superbee Aeronautics Pvt. Ltd."
+                android:text="@string/company_name_footer"
                 android:textColor="@color/superbee_yellow"
                 android:textStyle="bold"
                 android:textSize="13sp"/>
@@ -236,7 +236,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Vizianagaram, Andhra Pradesh"
+                android:text="@string/company_location_full"
                 android:textColor="#AAFFFFFF"
                 android:textSize="11sp"
                 android:layout_marginTop="2dp"/>
@@ -244,7 +244,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="superbeeaeronautics.com"
+                android:text="@string/company_website"
                 android:textColor="#AAFFFFFF"
                 android:textSize="11sp"/>
 
@@ -257,7 +257,7 @@
             android:layout_height="56dp"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
-            android:text="📋 View My Bookings"
+            android:text="@string/view_my_bookings_btn"
             android:textSize="15sp"
             android:textStyle="bold"
             android:textColor="@color/superbee_black"
@@ -268,7 +268,7 @@
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_margin="16dp"
-            android:text="🏠 Go to Home"
+            android:text="@string/go_to_home_emoji"
             android:textSize="15sp"
             android:textColor="#212121"
             android:background="@drawable/bg_card_white"/>

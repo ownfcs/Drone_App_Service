@@ -77,6 +77,13 @@
     <string name="crop_groundnut">ଚିନାବାଦାମ</string>
     <string name="crop_chilli">ଲଙ୍କା</string>
     <string name="crop_onion">ପିଆଜ</string>
+    <string name="crop_millets">ମିଲେଟ୍ସ</string>
+    <string name="crop_tobacco">ତମାଖୁ</string>
+    <string name="crop_turmeric">ହଳଦୀ</string>
+    <string name="crop_ginger">ଅଦା</string>
+    <string name="crop_potato">ଆଳୁ</string>
+    <string name="crop_fruits">ଫଳ</string>
+    <string name="crop_spices">ମସଲା</string>
     <string name="crop_other">ଅନ୍ୟ</string>
     <string name="status_requested">ଅନୁରୋଧ</string>
     <string name="status_confirmed">ନିଶ୍ଚିତ</string>
@@ -259,7 +266,7 @@
 
     <string name="select_state_placeholder">ରାଜ୍ୟ ବାଛନ୍ତୁ</string>
     <string name="select_district_placeholder">ଜିଲ୍ଲା ବାଛନ୍ତୁ</string>
-    <string name="state_andhra">ଆନ୍ଧ୍ର ପ୍ରଦେش</string>
+    <string name="state_andhra">ଆନ୍ଧ୍ର ପ୍ରଦେଶ</string>
     <string name="state_telangana">ତେଲେଙ୍ଗାନା</string>
     <string name="state_karnataka">କର୍ଣ୍ଣାଟକ</string>
     <string name="state_tamilnadu">ତାମିଲନାଡୁ</string>
@@ -289,4 +296,181 @@
     <string name="selected_location_format">📍 ଚୟନ କରାଯାଇଛି: %1$.4f, %2$.4f\nସଞ୍ଚୟ କରିବାକୁ ନିଶ୍ଚିତ କରନ୍ତୁ ଉପରେ ଟ୍ୟାପ୍ କରନ୍ତୁ</string>
     <string name="location_not_found">ଅବସ୍ଥିତି ମିଳିଲା ନାହିଁ। ଏକ ନିର୍ଦ୍ଦିଷ୍ଟ ନାମ ଚେଷ୍ଟା କରନ୍ତୁ।</string>
     <string name="please_tap_map">ଅବସ୍ଥିତି ବାଛିବା ପାଇଁ ଦୟାକରି ମାନଚିତ୍ରରେ ଟ୍ୟାପ୍ କରନ୍ତୁ</string>
+
+    <string name="call_btn">☎️ କଲ୍</string>
+    <string name="cash">ନଗଦ</string>
+    <string name="cash_pending">ନଗଦ ବକେୟା</string>
+    <string name="choose_profile_photo">ଏକ ପ୍ରୋଫାଇଲ୍ ଫଟୋ ବାଛନ୍ତୁ</string>
+    <string name="company_location">ବିଜୟନଗରମ, ଆନ୍ଧ୍ର ପ୍ରଦେଶ</string>
+    <string name="contact_operator">📞 ଅପରେଟରଙ୍କ ସହ ଯୋଗାଯୋଗ କରନ୍ତୁ</string>
+    <string name="message_btn">💬 ବାର୍ତ୍ତା</string>
+    <string name="no_bookings_yet">ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ବୁକିଂ ନାହିଁ</string>
+    <string name="no_payments_yet">ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ଦେୟ ନାହିଁ</string>
+    <string name="online">ଅନଲାଇନ</string>
+    <string name="operator_label_short">ଅପରେଟର:</string>
+    <string name="or_choose_avatar">କିମ୍ବା ଏକ ଡିଫଲ୍ଟ ଅବତାର ବାଛନ୍ତୁ</string>
+    <string name="paid">ଦିଆଯାଇଛି</string>
+    <string name="payment_history_btn">🧾 ଦେୟ ଇତିହାସ</string>
+    <string name="payment_history_title">ଦେୟ ଇତିହାସ</string>
+    <string name="payments_made">କରାଯାଇଥିବା ଦେୟ</string>
+    <string name="phone_label">ଫୋନ:</string>
+    <string name="powered_by">Superbee Aeronautics ଦ୍ୱାରା ପରିଚାଳିତ</string>
+    <string name="profile_warning">⚠️ ସେବା ବୁକ୍ କରିବାକୁ ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍ ସମ୍ପୂର୍ଣ୍ଣ କରନ୍ତୁ</string>
+    <string name="select_date">ତାରିଖ ବାଛନ୍ତୁ</string>
+    <string name="tap_book_spray">ଆରମ୍ଭ କରିବାକୁ ବୁକ୍ ଏ ସ୍ପ୍ରେ ଉପରେ ଟାପ୍ କରନ୍ତୁ!</string>
+    <string name="total_paid">ମୋଟ ଦେୟ</string>
+    <string name="upload_your_photo">ଆପଣଙ୍କର ନିଜ ଫଟୋ ଅପଲୋଡ୍ କରନ୍ତୁ</string>
+    <string name="uploading_photo">ଫଟୋ ଅପଲୋଡ୍ ହେଉଛି…</string>
+
+    <string name="settings_title">⚙️ ସେଟିଂସ୍</string>
+    <string name="appearance_label">ରୂପ</string>
+    <string name="theme_light">☀️ ହାଲୁକା</string>
+    <string name="theme_dark">🌙 ଗାଢ଼</string>
+    <string name="theme_device">📱 ଡିଭାଇସ୍ ଥିମ୍ ବ୍ୟବହାର କରନ୍ତୁ</string>
+    <string name="font_size_label">ଫଣ୍ଟ ଆକାର</string>
+    <string name="font_small">ଛୋଟ</string>
+    <string name="font_medium">ମଧ୍ୟମ</string>
+    <string name="font_large">ବଡ଼</string>
+    <string name="row_about_app">ℹ️  ଆପ୍ ବିଷୟରେ</string>
+    <string name="row_help">❓  ସାହାଯ୍ୟ</string>
+    <string name="row_delete_account">🗑️  ଖାତା ବିଲୋପ କରନ୍ତୁ</string>
+    <string name="settings_desc">ସେଟିଂସ୍</string>
+
+    <string name="spray_report_title">📋 ସ୍ପ୍ରେ ରିପୋର୍ଟ</string>
+    <string name="photo_by_operator">📸 ଅପରେଟରଙ୍କ ଦ୍ୱାରା ଉଠାଯାଇଥିବା ଫଟୋ</string>
+    <string name="spray_report_details_title">📋 ସ୍ପ୍ରେ ରିପୋର୍ଟ ବିବରଣୀ</string>
+    <string name="crop_type_field">ଫସଲ ପ୍ରକାର</string>
+    <string name="area_sprayed_field">ସ୍ପ୍ରେ କରାଯାଇଥିବା କ୍ଷେତ୍ର</string>
+    <string name="chemical_used_field">ବ୍ୟବହୃତ ରାସାୟନିକ</string>
+    <string name="date_field">ତାରିଖ</string>
+    <string name="time_slot_field">ସମୟ ସ୍ଲଟ</string>
+    <string name="amount_field">ପରିମାଣ</string>
+    <string name="status_field">ସ୍ଥିତି</string>
+    <string name="spray_recommendation_title">💡 ସ୍ପ୍ରେ ସୁପାରିଶ</string>
+    <string name="download_report_btn">📥 ରିପୋର୍ଟ ଡାଉନଲୋଡ୍ କରନ୍ତୁ</string>
+    <string name="share_report_btn">📲 ରିପୋର୍ଟ ସେୟାର୍ କରନ୍ତୁ</string>
+    <string name="rate_this_service_btn">⭐ ଏହି ସେବାକୁ ରେଟ୍ କରନ୍ତୁ</string>
+
+    <string name="profile_incomplete_banner">⚠️ ସମସ୍ତ ବୈଶିଷ୍ଟ୍ୟ ପାଇବାକୁ ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍ ସମ୍ପୂର୍ଣ୍ଣ କରନ୍ତୁ</string>
+
+    <string name="payment_successful_title">ଦେୟ ସଫଳ!</string>
+    <string name="paid_via_upi">UPI ମାଧ୍ୟମରେ ଦିଆଯାଇଛି</string>
+    <string name="view_spray_report_btn">📄 ସ୍ପ୍ରେ ରିପୋର୍ଟ ଦେଖନ୍ତୁ</string>
+
+    <string name="lang_english">🇬🇧  English</string>
+    <string name="lang_hindi">🇮🇳  हिंदी (Hindi)</string>
+    <string name="lang_telugu">🌿  తెలుగు (Telugu)</string>
+    <string name="lang_tamil">🌺  தமிழ் (Tamil)</string>
+    <string name="lang_odia">🌾  ଓଡ଼ିଆ (Odia)</string>
+
+    <string name="green_zone_label">ଗ୍ରୀନ୍ ଜୋନ୍</string>
+    <string name="safe_zone_desc">ଏହି ଅଞ୍ଚଳରେ ସ୍ପ୍ରେ ସେବା ବୁକ୍ କରିବା ସୁରକ୍ଷିତ</string>
+    <string name="chemical_hint">ଯେମିତି: କ୍ଲୋରପାଇରିଫସ୍</string>
+
+    <string name="switch_view_desc">ଦୃଶ୍ୟ ପରିବର୍ତ୍ତନ କରନ୍ତୁ</string>
+    <string name="my_location_desc">ମୋର ଅବସ୍ଥିତି</string>
+
+    <string name="rate_service_title">ସେବାକୁ ରେଟ୍ କରନ୍ତୁ</string>
+    <string name="rate_service_question">ସ୍ପ୍ରେ ସେବା କେମିତି ଥିଲା?</string>
+    <string name="rate_service_subtitle">ଆପଣଙ୍କର ମତାମତ ସେବାର ଗୁଣବତ୍ତା ଉନ୍ନତ କରିବାରେ ସାହାଯ୍ୟ କରେ</string>
+    <string name="feedback_hint">ଆପଣଙ୍କର ମତାମତ ଲେଖନ୍ତୁ (ଇଚ୍ଛାଧୀନ)...</string>
+    <string name="submit_rating_btn">ରେଟିଂ ଦାଖଲ କରନ୍ତୁ</string>
+
+    <string name="payment_title_emoji">💳 ଦେୟ</string>
+    <string name="paying_to_dsp">ଦେୟ ଗ୍ରହଣକାରୀ: DSP</string>
+    <string name="upi_payment_label">UPI ଦେୟ</string>
+    <string name="upi_payment_desc">PhonePe, GPay, Paytm</string>
+    <string name="card_payment_label">କ୍ରେଡିଟ୍ / ଡେବିଟ୍ କାର୍ଡ</string>
+    <string name="card_payment_desc">Visa, Mastercard, RuPay</string>
+    <string name="wallet_payment_label">ମୋବାଇଲ୍ ୱାଲେଟ୍</string>
+    <string name="wallet_payment_desc">Mobikwik, Freecharge</string>
+    <string name="or_divider">  କିମ୍ବା  </string>
+    <string name="pay_in_cash_label">ନଗଦରେ ଦେୟ କରନ୍ତୁ</string>
+    <string name="pay_in_cash_desc">ସେବା ପରେ ସିଧାସଳଖ ଅପରେଟରଙ୍କୁ ଦେୟ କରନ୍ତୁ</string>
+    <string name="secure_payment_razorpay">🔒 Razorpay ଦ୍ୱାରା 100% ସୁରକ୍ଷିତ ଦେୟ</string>
+
+    <string name="district_hint_example">ଯେମିତି: ୱାରାଙ୍ଗଲ</string>
+
+    <string name="mobile_number_hint">ମୋବାଇଲ୍ ନମ୍ବର</string>
+    <string name="company_footer_login">  Superbee Aeronautics Pvt. Ltd.  </string>
+
+    <string name="farm_details_title">ଚାଷ ବିବରଣୀ</string>
+    <string name="edit_farm_details_title">✏️ ଚାଷ ବିବରଣୀ ସଂଶୋଧନ କରନ୍ତୁ</string>
+    <string name="farm_name_field_label">ଚାଷ ନାମ *</string>
+    <string name="total_acres_field_label">ମୋଟ ଏକର *</string>
+    <string name="village_field_label">ଗାଁ *</string>
+    <string name="survey_number_optional">ସର୍ଭେ ନମ୍ବର (ଇଚ୍ଛାଧୀନ)</string>
+    <string name="primary_crop_field_label">ପ୍ରାଥମିକ ଫସଲ *</string>
+    <string name="update_farm_btn">✅ ଚାଷ ଅପଡେଟ୍ କରନ୍ତୁ</string>
+    <string name="delete_farm_btn">🗑️ ଚାଷ ବିଲୋପ କରନ୍ତୁ</string>
+
+    <string name="payment_receipt_title">🧾 ଦେୟ ରସିଦ</string>
+    <string name="cash_payment_pending_title">⚠️ ନଗଦ ଦେୟ ବକେୟା</string>
+    <string name="cash_payment_pending_desc">ଦୟାକରି ସେବା ସମ୍ପୂର୍ଣ୍ଣ ହେବା ପରେ ଅପରେଟରଙ୍କୁ ନଗଦରେ ଦେୟ କରନ୍ତୁ।</string>
+    <string name="receipt_details_title">🧾 ରସିଦ ବିବରଣୀ</string>
+    <string name="company_name_footer">🐝 Superbee Aeronautics Pvt. Ltd.</string>
+    <string name="company_location_full">ବିଜୟନଗରମ, ଆନ୍ଧ୍ର ପ୍ରଦେଶ</string>
+    <string name="company_website">superbeeaeronautics.com</string>
+    <string name="view_my_bookings_btn">📋 ମୋର ବୁକିଂ ଦେଖନ୍ତୁ</string>
+    <string name="go_to_home_emoji">🏠 ହୋମ୍‌କୁ ଯାଆନ୍ତୁ</string>
+
+    <string name="error_prefix">ତ୍ରୁଟି: %1$s</string>
+    <string name="failed_to_delete">ବିଲୋପ କରିବାରେ ବିଫଳ</string>
+    <string name="farm_deleted_msg">ଚାଷ ବିଲୋପ ହେଲା</string>
+    <string name="please_select_crop">ଦୟାକରି ଏକ ଫସଲ ବାଛନ୍ତୁ</string>
+    <string name="type_delete_confirm">ନିଶ୍ଚିତ କରିବାକୁ ଠିକ୍ ଭାବରେ DELETE ଟାଇପ୍ କରନ୍ତୁ</string>
+    <string name="deleting_account_msg">ଖାତା ବିଲୋପ ହେଉଛି…</string>
+    <string name="could_not_delete_account">ଖାତା ବିଲୋପ କରାଯାଇପାରିଲା ନାହିଁ। ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।</string>
+    <string name="upload_failed_msg">ଅପଲୋଡ୍ ବିଫଳ ହେଲା: %1$s</string>
+    <string name="error_saving_postgresql">PostgreSQL ରେ ସେଭ୍ କରିବାରେ ତ୍ରୁଟି: %1$s</string>
+    <string name="could_not_save_photo">ଫଟୋ ସେଭ୍ କରାଯାଇପାରିଲା ନାହିଁ: %1$s</string>
+    <string name="complete_payment_view_report">ରିପୋର୍ଟ ଦେଖିବାକୁ ଦେୟ ସମ୍ପୂର୍ଣ୍ଣ କରନ୍ତୁ</string>
+    <string name="error_checking_payment">ଦେୟ ଯାଞ୍ଚ କରିବାରେ ତ୍ରୁଟି: %1$s</string>
+    <string name="please_select_star_rating">ଦୟାକରି ଏକ ଷ୍ଟାର୍ ରେଟିଂ ବାଛନ୍ତୁ</string>
+    <string name="update_failed_code">ଅପଡେଟ୍ ବିଫଳ ହେଲା: %1$s</string>
+    <string name="delete_failed_code">ବିଲୋପ ବିଫଳ ହେଲା: %1$s</string>
+    <string name="request_timed_out">ଅନୁରୋଧର ସମୟ ସମାପ୍ତ ହେଲା। ଇଣ୍ଟରନେଟ୍ ସଂଯୋଗ ଯାଞ୍ଚ କରନ୍ତୁ।</string>
+    <string name="search_error_msg">ସନ୍ଧାନ ତ୍ରୁଟି: %1$s</string>
+    <string name="failed_load_payment_history">ଦେୟ ଇତିହାସ ଲୋଡ୍ କରିବାରେ ବିଫଳ</string>
+    <string name="error_saving_payment">ଦେୟ ସେଭ୍ କରିବାରେ ତ୍ରୁଟି: %1$s</string>
+    <string name="map_location_already_selected">ମାନଚିତ୍ର ଅବସ୍ଥିତି ପୂର୍ବରୁ ବଛାଯାଇଛି। ଲାଇଭ୍ ଅବସ୍ଥିତି ବ୍ୟବହାର କରାଯାଇପାରିବ ନାହିଁ।</string>
+    <string name="unable_fresh_location">ନୂଆ ଅବସ୍ଥିତି ପାଇବାରେ ଅସମର୍ଥ। GPS ସକ୍ଷମ କରନ୍ତୁ।</string>
+    <string name="failed_load_operators">ଅପରେଟରମାନଙ୍କୁ ଲୋଡ୍ କରିବାରେ ବିଫଳ: %1$s</string>
+    <string name="error_loading_details">ବିବରଣୀ ଲୋଡ୍ କରିବାରେ ତ୍ରୁଟି: %1$s</string>
+    <string name="error_loading_report_code">ରିପୋର୍ଟ ଲୋଡ୍ କରିବାରେ ତ୍ରୁଟି: %1$s</string>
+
+    <string name="delete_action">ବିଲୋପ କରନ୍ତୁ</string>
+    <string name="cancel_action">ବାତିଲ୍ କରନ୍ତୁ</string>
+    <string name="delete_booking_title">ବୁକିଂ ବିଲୋପ କରନ୍ତୁ</string>
+    <string name="remove_booking_confirm">ଏହି ବୁକିଂକୁ ଇତିହାସରୁ ହଟାଇବେ?</string>
+    <string name="remove_from_history_confirm">ଇତିହାସରୁ ହଟାଇବେ?</string>
+    <string name="cancel_booking_title">ବୁକିଂ ବାତିଲ୍ କରନ୍ତୁ</string>
+    <string name="cancel_order_confirm">ଆପଣ ନିଶ୍ଚିତ କି ଆପଣ ଏହି ଅର୍ଡରକୁ ବାତିଲ୍ କରିବାକୁ ଚାହାଁନ୍ତି?\nଆପଣ ଯେକୌଣସି ସମୟରେ ପୁଣି ବୁକ୍ କରିପାରିବେ।</string>
+    <string name="cancel_order_btn">ଅର୍ଡର ବାତିଲ୍ କରନ୍ତୁ</string>
+    <string name="keep_it_btn">ରଖନ୍ତୁ</string>
+    <string name="delete_farm_title">ଚାଷ ବିଲୋପ କରନ୍ତୁ</string>
+    <string name="delete_farm_confirm">ଆପଣ ନିଶ୍ଚିତ କି ଆପଣ ଏହି ଚାଷକୁ ବିଲୋପ କରିବାକୁ ଚାହାଁନ୍ତି?</string>
+    <string name="cash_payment_title">💵 ନଗଦ ଦେୟ</string>
+    <string name="cash_payment_confirm_msg">ସେବା ସମ୍ପୂର୍ଣ୍ଣ ହେବା ପରେ %2$sଙ୍କୁ ₹%1$s ନଗଦ ଦେୟ ଦେବାକୁ ନିଶ୍ଚିତ କରନ୍ତୁ?</string>
+    <string name="confirm_action">ନିଶ୍ଚିତ କରନ୍ତୁ</string>
+    <string name="about_agrispray_title">AgriSpray ବିଷୟରେ</string>
+    <string name="about_agrispray_message">AgriSpray — କୃଷକ ଆପ୍\nସଂସ୍କରଣ 1.0\n\nଆପଣଙ୍କ ଚାଷ ପାଇଁ ଡ୍ରୋନ୍ ସ୍ପ୍ରେ ସେବା ବୁକ୍ କରନ୍ତୁ, କାର୍ଯ୍ୟଗୁଡ଼ିକୁ ରିଅଲ୍ ଟାଇମ୍‌ରେ ଟ୍ରାକ୍ କରନ୍ତୁ, ଏବଂ ଦେୟ ପରିଚାଳନା କରନ୍ତୁ — ସବୁ ଏକ ସ୍ଥାନରେ।\n\n© Superbee Aeronautics Pvt Ltd</string>
+    <string name="ok_action">ଠିକ୍ ଅଛି</string>
+    <string name="help_support_title">ସାହାଯ୍ୟ ଏବଂ ସହାୟତା</string>
+    <string name="help_support_message">ବୁକିଂ, ଦେୟ, କିମ୍ବା ଆପଣଙ୍କ ଖାତା ସମ୍ବନ୍ଧରେ ସାହାଯ୍ୟ ଦରକାର?\n\n📧 support@superbeeaeronautics.com\n📞 +91-XXXXXXXXXX\n\nଆମେ ସାଧାରଣତଃ 24 ଘଣ୍ଟା ମଧ୍ୟରେ ଉତ୍ତର ଦେଉ।</string>
+    <string name="delete_account_confirm_title">ଆପଣଙ୍କ ଖାତା ବିଲୋପ କରିବେ?</string>
+    <string name="delete_account_confirm_message">ଏହା ଆପଣଙ୍କ ପ୍ରୋଫାଇଲ୍, ଚାଷ, ବୁକିଂ, ଏବଂ ଦେୟ ଇତିହାସକୁ ସ୍ଥାୟୀ ଭାବରେ ବିଲୋପ କରିଦିଏ। ଏହା ପୂର୍ବବତ୍ କରାଯାଇପାରିବ ନାହିଁ।</string>
+    <string name="continue_action">ଜାରି ରଖନ୍ତୁ</string>
+    <string name="confirm_deletion_title">ବିଲୋପକୁ ନିଶ୍ଚିତ କରନ୍ତୁ</string>
+    <string name="type_delete_hint">ନିଶ୍ଚିତ କରିବାକୁ DELETE ଟାଇପ୍ କରନ୍ତୁ</string>
+    <string name="delete_account_btn">ଖାତା ବିଲୋପ କରନ୍ତୁ</string>
+    <string name="booking_deleted_msg">🗑 ବୁକିଂ ବିଲୋପ ହେଲା</string>
+    <string name="deleted_from_history_msg">🗑 ଇତିହାସରୁ ହଟାଗଲା</string>
+    <string name="order_cancelled_msg">❌ ଅର୍ଡର ବାତିଲ୍ ହେଲା</string>
+    <string name="enter_farm_name_error">ଚାଷ ନାମ ପ୍ରବେଶ କରନ୍ତୁ</string>
+    <string name="enter_acres_error">ଏକର ପ୍ରବେଶ କରନ୍ତୁ</string>
+    <string name="farm_updated_msg">✅ ଚାଷ ଅପଡେଟ୍ ହେଲା!</string>
+    <string name="farm_saved_msg">✅ ଚାଷ ସେଭ୍ ହେଲା!</string>
+    <string name="delete_failed_msg">ବିଲୋପ ବିଫଳ ହେଲା: %1$s</string>
+    <string name="enter_valid_phone_error">ବୈଧ 10-ଅଙ୍କ ନମ୍ବର ପ୍ରବେଶ କରନ୍ତୁ</string>
 </resources>

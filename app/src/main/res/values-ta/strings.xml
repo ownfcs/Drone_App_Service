@@ -77,6 +77,13 @@
     <string name="crop_groundnut">வேர்க்கடலை</string>
     <string name="crop_chilli">மிளகாய்</string>
     <string name="crop_onion">வெங்காயம்</string>
+    <string name="crop_millets">சிறுதானியங்கள்</string>
+    <string name="crop_tobacco">புகையிலை</string>
+    <string name="crop_turmeric">மஞ்சள்</string>
+    <string name="crop_ginger">இஞ்சி</string>
+    <string name="crop_potato">உருளைக்கிழங்கு</string>
+    <string name="crop_fruits">பழங்கள்</string>
+    <string name="crop_spices">மசாலா பொருட்கள்</string>
     <string name="crop_other">மற்றவை</string>
     <string name="status_requested">கோரப்பட்டது</string>
     <string name="status_confirmed">உறுதிப்படுத்தப்பட்டது</string>
@@ -289,4 +296,181 @@
     <string name="selected_location_format">📍 தேர்ந்தெடுக்கப்பட்டது: %1$.4f, %2$.4f\nசேமிக்க உறுதிப்படுத்து என்பதைத் தட்டவும்</string>
     <string name="location_not_found">இருப்பிடம் கிடைக்கவில்லை. இன்னும் குறிப்பிட்ட பெயரை முயற்சிக்கவும்.</string>
     <string name="please_tap_map">இருப்பிடத்தைத் தேர்ந்தெடுக்க வரைபடத்தில் தட்டவும்</string>
+
+    <string name="call_btn">☎️ அழை</string>
+    <string name="cash">பணம்</string>
+    <string name="cash_pending">பணம் நிலுவையில்</string>
+    <string name="choose_profile_photo">சுயவிவரப் புகைப்படத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="company_location">விஜயநகரம், ஆந்திரப் பிரதேசம்</string>
+    <string name="contact_operator">📞 ஆபரேட்டரைத் தொடர்பு கொள்ளுங்கள்</string>
+    <string name="message_btn">💬 செய்தி</string>
+    <string name="no_bookings_yet">இதுவரை முன்பதிவுகள் இல்லை</string>
+    <string name="no_payments_yet">இதுவரை பணம் செலுத்தப்படவில்லை</string>
+    <string name="online">ஆன்லைன்</string>
+    <string name="operator_label_short">ஆபரேட்டர்:</string>
+    <string name="or_choose_avatar">அல்லது இயல்புநிலை அவதாரத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="paid">செலுத்தப்பட்டது</string>
+    <string name="payment_history_btn">🧾 கட்டண வரலாறு</string>
+    <string name="payment_history_title">கட்டண வரலாறு</string>
+    <string name="payments_made">செய்யப்பட்ட கட்டணங்கள்</string>
+    <string name="phone_label">தொலைபேசி:</string>
+    <string name="powered_by">Superbee Aeronautics வழங்குகிறது</string>
+    <string name="profile_warning">⚠️ சேவைகளை முன்பதிவு செய்ய உங்கள் சுயவிவரத்தை முழுமையாக்கவும்</string>
+    <string name="select_date">தேதியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="tap_book_spray">தொடங்க ஸ்ப்ரே முன்பதிவு செய் என்பதைத் தட்டவும்!</string>
+    <string name="total_paid">மொத்தம் செலுத்தியது</string>
+    <string name="upload_your_photo">உங்கள் சொந்த புகைப்படத்தைப் பதிவேற்றவும்</string>
+    <string name="uploading_photo">புகைப்படம் பதிவேற்றப்படுகிறது…</string>
+
+    <string name="settings_title">⚙️ அமைப்புகள்</string>
+    <string name="appearance_label">தோற்றம்</string>
+    <string name="theme_light">☀️ வெளிர்</string>
+    <string name="theme_dark">🌙 அடர்</string>
+    <string name="theme_device">📱 சாதன தீமைப் பயன்படுத்தவும்</string>
+    <string name="font_size_label">எழுத்துரு அளவு</string>
+    <string name="font_small">சிறியது</string>
+    <string name="font_medium">நடுத்தரம்</string>
+    <string name="font_large">பெரியது</string>
+    <string name="row_about_app">ℹ️  ஆப் பற்றி</string>
+    <string name="row_help">❓  உதவி</string>
+    <string name="row_delete_account">🗑️  கணக்கை நீக்கு</string>
+    <string name="settings_desc">அமைப்புகள்</string>
+
+    <string name="spray_report_title">📋 தெளிப்பு அறிக்கை</string>
+    <string name="photo_by_operator">📸 ஆபரேட்டரால் எடுக்கப்பட்ட புகைப்படம்</string>
+    <string name="spray_report_details_title">📋 தெளிப்பு அறிக்கை விவரங்கள்</string>
+    <string name="crop_type_field">பயிர் வகை</string>
+    <string name="area_sprayed_field">தெளிக்கப்பட்ட பரப்பளவு</string>
+    <string name="chemical_used_field">பயன்படுத்திய இரசாயனம்</string>
+    <string name="date_field">தேதி</string>
+    <string name="time_slot_field">நேர இடைவெளி</string>
+    <string name="amount_field">தொகை</string>
+    <string name="status_field">நிலை</string>
+    <string name="spray_recommendation_title">💡 தெளிப்பு பரிந்துரை</string>
+    <string name="download_report_btn">📥 அறிக்கையைப் பதிவிறக்கவும்</string>
+    <string name="share_report_btn">📲 அறிக்கையைப் பகிரவும்</string>
+    <string name="rate_this_service_btn">⭐ இந்தச் சேவையை மதிப்பிடவும்</string>
+
+    <string name="profile_incomplete_banner">⚠️ அனைத்து அம்சங்களையும் அணுக உங்கள் சுயவிவரத்தை முழுமையாக்கவும்</string>
+
+    <string name="payment_successful_title">பணம் செலுத்துதல் வெற்றி!</string>
+    <string name="paid_via_upi">UPI மூலம் செலுத்தப்பட்டது</string>
+    <string name="view_spray_report_btn">📄 தெளிப்பு அறிக்கையைக் காண்க</string>
+
+    <string name="lang_english">🇬🇧  English</string>
+    <string name="lang_hindi">🇮🇳  हिंदी (Hindi)</string>
+    <string name="lang_telugu">🌿  తెలుగు (Telugu)</string>
+    <string name="lang_tamil">🌺  தமிழ் (Tamil)</string>
+    <string name="lang_odia">🌾  ଓଡ଼ିଆ (Odia)</string>
+
+    <string name="green_zone_label">பசுமை மண்டலம்</string>
+    <string name="safe_zone_desc">இப்பகுதியில் தெளிப்பு சேவையை முன்பதிவு செய்வது பாதுகாப்பானது</string>
+    <string name="chemical_hint">எ.கா: குளோர்பைரிபாஸ்</string>
+
+    <string name="switch_view_desc">காட்சியை மாற்று</string>
+    <string name="my_location_desc">எனது இருப்பிடம்</string>
+
+    <string name="rate_service_title">சேவையை மதிப்பிடவும்</string>
+    <string name="rate_service_question">தெளிப்பு சேவை எப்படி இருந்தது?</string>
+    <string name="rate_service_subtitle">உங்கள் கருத்து சேவைத் தரத்தை மேம்படுத்த உதவுகிறது</string>
+    <string name="feedback_hint">உங்கள் கருத்தை எழுதவும் (விருப்பம்)...</string>
+    <string name="submit_rating_btn">மதிப்பீட்டைச் சமர்ப்பிக்கவும்</string>
+
+    <string name="payment_title_emoji">💳 கட்டணம்</string>
+    <string name="paying_to_dsp">பணம் பெறுபவர்: DSP</string>
+    <string name="upi_payment_label">UPI கட்டணம்</string>
+    <string name="upi_payment_desc">PhonePe, GPay, Paytm</string>
+    <string name="card_payment_label">கிரெடிட் / டெபிட் கார்டு</string>
+    <string name="card_payment_desc">Visa, Mastercard, RuPay</string>
+    <string name="wallet_payment_label">மொபைல் வாலெட்</string>
+    <string name="wallet_payment_desc">Mobikwik, Freecharge</string>
+    <string name="or_divider">  அல்லது  </string>
+    <string name="pay_in_cash_label">பணமாகச் செலுத்து</string>
+    <string name="pay_in_cash_desc">சேவைக்குப் பிறகு நேரடியாக ஆபரேட்டருக்குச் செலுத்தவும்</string>
+    <string name="secure_payment_razorpay">🔒 Razorpay மூலம் 100% பாதுகாப்பான கட்டணம்</string>
+
+    <string name="district_hint_example">எ.கா: வாரங்கல்</string>
+
+    <string name="mobile_number_hint">மொபைல் எண்</string>
+    <string name="company_footer_login">  Superbee Aeronautics Pvt. Ltd.  </string>
+
+    <string name="farm_details_title">பண்ணை விவரங்கள்</string>
+    <string name="edit_farm_details_title">✏️ பண்ணை விவரங்களைத் திருத்து</string>
+    <string name="farm_name_field_label">பண்ணை பெயர் *</string>
+    <string name="total_acres_field_label">மொத்த ஏக்கர் *</string>
+    <string name="village_field_label">கிராமம் *</string>
+    <string name="survey_number_optional">கணக்கெடுப்பு எண் (விருப்பம்)</string>
+    <string name="primary_crop_field_label">முதன்மை பயிர் *</string>
+    <string name="update_farm_btn">✅ பண்ணையைப் புதுப்பிக்கவும்</string>
+    <string name="delete_farm_btn">🗑️ பண்ணையை நீக்கு</string>
+
+    <string name="payment_receipt_title">🧾 கட்டண ரசீது</string>
+    <string name="cash_payment_pending_title">⚠️ பணப் பணம் நிலுவையில்</string>
+    <string name="cash_payment_pending_desc">சேவை முடிந்த பிறகு ஆபரேட்டருக்குப் பணமாகச் செலுத்தவும்.</string>
+    <string name="receipt_details_title">🧾 ரசீது விவரங்கள்</string>
+    <string name="company_name_footer">🐝 Superbee Aeronautics Pvt. Ltd.</string>
+    <string name="company_location_full">விஜயநகரம், ஆந்திரப் பிரதேசம்</string>
+    <string name="company_website">superbeeaeronautics.com</string>
+    <string name="view_my_bookings_btn">📋 எனது முன்பதிவுகளைக் காண்க</string>
+    <string name="go_to_home_emoji">🏠 முகப்புக்குச் செல்</string>
+
+    <string name="error_prefix">பிழை: %1$s</string>
+    <string name="failed_to_delete">நீக்குவதில் தோல்வி</string>
+    <string name="farm_deleted_msg">பண்ணை நீக்கப்பட்டது</string>
+    <string name="please_select_crop">தயவுசெய்து ஒரு பயிரைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="type_delete_confirm">உறுதிப்படுத்த சரியாக DELETE என தட்டச்சு செய்யவும்</string>
+    <string name="deleting_account_msg">கணக்கு நீக்கப்படுகிறது…</string>
+    <string name="could_not_delete_account">கணக்கை நீக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="upload_failed_msg">பதிவேற்றம் தோல்வியடைந்தது: %1$s</string>
+    <string name="error_saving_postgresql">PostgreSQLல் சேமிப்பதில் பிழை: %1$s</string>
+    <string name="could_not_save_photo">புகைப்படத்தை சேமிக்க முடியவில்லை: %1$s</string>
+    <string name="complete_payment_view_report">அறிக்கையைக் காண கட்டணத்தை முடிக்கவும்</string>
+    <string name="error_checking_payment">கட்டணத்தை சரிபார்ப்பதில் பிழை: %1$s</string>
+    <string name="please_select_star_rating">தயவுசெய்து ஒரு நட்சத்திர மதிப்பீட்டைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="update_failed_code">புதுப்பிப்பு தோல்வியடைந்தது: %1$s</string>
+    <string name="delete_failed_code">நீக்குதல் தோல்வியடைந்தது: %1$s</string>
+    <string name="request_timed_out">கோரிக்கை நேரம் முடிந்தது. இணைய இணைப்பைச் சரிபார்க்கவும்.</string>
+    <string name="search_error_msg">தேடல் பிழை: %1$s</string>
+    <string name="failed_load_payment_history">கட்டண வரலாற்றை ஏற்றுவதில் தோல்வி</string>
+    <string name="error_saving_payment">கட்டணத்தை சேமிப்பதில் பிழை: %1$s</string>
+    <string name="map_location_already_selected">வரைபட இருப்பிடம் ஏற்கனவே தேர்ந்தெடுக்கப்பட்டது. நேரடி இருப்பிடத்தைப் பயன்படுத்த முடியாது.</string>
+    <string name="unable_fresh_location">புதிய இருப்பிடத்தைப் பெற முடியவில்லை. GPS ஐ இயக்கவும்.</string>
+    <string name="failed_load_operators">ஆபரேட்டர்களை ஏற்றுவதில் தோல்வி: %1$s</string>
+    <string name="error_loading_details">விவரங்களை ஏற்றுவதில் பிழை: %1$s</string>
+    <string name="error_loading_report_code">அறிக்கையை ஏற்றுவதில் பிழை: %1$s</string>
+
+    <string name="delete_action">நீக்கு</string>
+    <string name="cancel_action">ரத்து செய்</string>
+    <string name="delete_booking_title">முன்பதிவை நீக்கு</string>
+    <string name="remove_booking_confirm">இந்த முன்பதிவை வரலாற்றிலிருந்து அகற்றவா?</string>
+    <string name="remove_from_history_confirm">வரலாற்றிலிருந்து அகற்றவா?</string>
+    <string name="cancel_booking_title">முன்பதிவை ரத்து செய்</string>
+    <string name="cancel_order_confirm">இந்த ஆர்டரை ரத்து செய்ய விரும்புகிறீர்களா?\nநீங்கள் எப்போது வேண்டுமானாலும் மீண்டும் முன்பதிவு செய்யலாம்.</string>
+    <string name="cancel_order_btn">ஆர்டரை ரத்து செய்</string>
+    <string name="keep_it_btn">வைத்திரு</string>
+    <string name="delete_farm_title">பண்ணையை நீக்கு</string>
+    <string name="delete_farm_confirm">இந்த பண்ணையை நீக்க விரும்புகிறீர்களா?</string>
+    <string name="cash_payment_title">💵 பணப் பணம்</string>
+    <string name="cash_payment_confirm_msg">சேவை முடிந்த பிறகு ₹%1$s பணத்தை %2$sக்குச் செலுத்த உறுதிப்படுத்தவா?</string>
+    <string name="confirm_action">உறுதிப்படுத்து</string>
+    <string name="about_agrispray_title">AgriSpray பற்றி</string>
+    <string name="about_agrispray_message">AgriSpray — விவசாயி ஆப்\nபதிப்பு 1.0\n\nஉங்கள் பண்ணைக்கு ட்ரோன் தெளிப்பு சேவைகளை முன்பதிவு செய்யுங்கள், பணிகளை நேரடியாகக் கண்காணியுங்கள், மற்றும் கட்டணங்களை நிர்வகியுங்கள் — அனைத்தும் ஒரே இடத்தில்.\n\n© Superbee Aeronautics Pvt Ltd</string>
+    <string name="ok_action">சரி</string>
+    <string name="help_support_title">உதவி &amp; ஆதரவு</string>
+    <string name="help_support_message">முன்பதிவு, கட்டணம் அல்லது உங்கள் கணக்கு குறித்து உதவி வேண்டுமா?\n\n📧 support@superbeeaeronautics.com\n📞 +91-XXXXXXXXXX\n\nநாங்கள் பொதுவாக 24 மணி நேரத்திற்குள் பதிலளிப்போம்.</string>
+    <string name="delete_account_confirm_title">உங்கள் கணக்கை நீக்கவா?</string>
+    <string name="delete_account_confirm_message">இது உங்கள் சுயவிவரம், பண்ணைகள், முன்பதிவுகள் மற்றும் கட்டண வரலாற்றை நிரந்தரமாக நீக்கும். இதை மீட்டெடுக்க முடியாது.</string>
+    <string name="continue_action">தொடரவும்</string>
+    <string name="confirm_deletion_title">நீக்குதலை உறுதிப்படுத்தவும்</string>
+    <string name="type_delete_hint">உறுதிப்படுத்த DELETE என தட்டச்சு செய்யவும்</string>
+    <string name="delete_account_btn">கணக்கை நீக்கு</string>
+    <string name="booking_deleted_msg">🗑 முன்பதிவு நீக்கப்பட்டது</string>
+    <string name="deleted_from_history_msg">🗑 வரலாற்றிலிருந்து நீக்கப்பட்டது</string>
+    <string name="order_cancelled_msg">❌ ஆர்டர் ரத்து செய்யப்பட்டது</string>
+    <string name="enter_farm_name_error">பண்ணை பெயரை உள்ளிடவும்</string>
+    <string name="enter_acres_error">ஏக்கரை உள்ளிடவும்</string>
+    <string name="farm_updated_msg">✅ பண்ணை புதுப்பிக்கப்பட்டது!</string>
+    <string name="farm_saved_msg">✅ பண்ணை சேமிக்கப்பட்டது!</string>
+    <string name="delete_failed_msg">நீக்குதல் தோல்வியடைந்தது: %1$s</string>
+    <string name="enter_valid_phone_error">சரியான 10-இலக்க எண்ணை உள்ளிடவும்</string>
 </resources>

@@ -5,9 +5,14 @@ import android.net.Uri
 import android.os.Bundle
 import android.view.View
 import android.widget.Toast
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import com.agrispray.farmer.databinding.ActivityTrackingBinding
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+
+private const val REFRESH_INTERVAL_MS = 5000L
 
 class TrackingActivity : BaseActivity() {
 
@@ -36,30 +41,44 @@ class TrackingActivity : BaseActivity() {
         startTrackingBooking()
     }
 
+    // Polls while this screen is actually on-screen (RESUMED) so status
+    // changes made from the DSP side (accept, on-the-way, etc.) show up
+    // without the farmer having to leave and come back to this page.
     private fun startTrackingBooking() {
-        binding.progressTracking.visibility = View.VISIBLE
-
         lifecycleScope.launch {
-            try {
-                val response = RetrofitClient.api.getBookingDetails(bookingId)
-                binding.progressTracking.visibility = View.GONE
-                
-                if (response.isSuccessful) {
-                    val booking = response.body()
-                    if (booking != null) {
-                        currentBooking = booking
-                        displayBookingDetails(booking)
-                        
-                        // Only fetch operator details once
-                        if (operatorPhone.isEmpty()) {
-                            fetchOperatorDetails(booking.dspId ?: "")
-                        }
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (true) {
+                    refreshBooking()
+                    delay(REFRESH_INTERVAL_MS)
+                }
+            }
+        }
+    }
+
+    private suspend fun refreshBooking() {
+        if (currentBooking == null) {
+            binding.progressTracking.visibility = View.VISIBLE
+        }
+
+        try {
+            val response = RetrofitClient.api.getBookingDetails(bookingId)
+            binding.progressTracking.visibility = View.GONE
+
+            if (response.isSuccessful) {
+                val booking = response.body()
+                if (booking != null) {
+                    currentBooking = booking
+                    displayBookingDetails(booking)
+
+                    // Only fetch operator details once
+                    if (operatorPhone.isEmpty()) {
+                        fetchOperatorDetails(booking.dspId ?: "")
                     }
                 }
-            } catch (e: Exception) {
-                binding.progressTracking.visibility = View.GONE
-                android.util.Log.e("TRACKING", "Error loading booking details: ${e.message}")
             }
+        } catch (e: Exception) {
+            binding.progressTracking.visibility = View.GONE
+            android.util.Log.e("TRACKING", "Error loading booking details: ${e.message}")
         }
     }
 
@@ -214,11 +233,11 @@ class TrackingActivity : BaseActivity() {
                         intent.putExtra("bookingId", bookingId)
                         startActivity(intent)
                     } else {
-                        Toast.makeText(this@TrackingActivity, "Complete payment to view report", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@TrackingActivity, getString(R.string.complete_payment_view_report), Toast.LENGTH_SHORT).show()
                     }
                 }
             } catch (e: Exception) {
-                Toast.makeText(this@TrackingActivity, "Error checking payment: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@TrackingActivity, getString(R.string.error_checking_payment, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }

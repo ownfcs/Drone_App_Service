@@ -247,7 +247,7 @@ class BookingActivity : BaseActivity() {
         android.util.Log.d("LIVE_LOCATION", "Capturing current location...")
 
         if (mapLocationCaptured) {
-            Toast.makeText(this, "Map location already selected. Cannot use live location.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.map_location_already_selected), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -287,7 +287,7 @@ class BookingActivity : BaseActivity() {
                     Toast.makeText(this@BookingActivity, "✅ Location captured!", Toast.LENGTH_SHORT).show()
                     updateZoneStatus(liveLatitude, liveLongitude)
                 } else {
-                    Toast.makeText(this@BookingActivity, "Unable to get fresh location. Enable GPS.", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@BookingActivity, getString(R.string.unable_fresh_location), Toast.LENGTH_SHORT).show()
                     findViewById<Button>(R.id.btn_get_live_location)?.isEnabled = true
                     findViewById<Button>(R.id.btn_get_live_location)?.text = "📍 GET"
                 }
@@ -358,11 +358,23 @@ class BookingActivity : BaseActivity() {
             getString(R.string.crop_select),
             getString(R.string.crop_rice),
             getString(R.string.crop_wheat),
-            getString(R.string.crop_corn),
             getString(R.string.crop_cotton),
             getString(R.string.crop_sugarcane),
+            getString(R.string.crop_maize),
+            getString(R.string.crop_soybean),
+            getString(R.string.crop_groundnut),
             getString(R.string.crop_pulses),
-            getString(R.string.crop_vegetables)
+            getString(R.string.crop_chilli),
+            getString(R.string.crop_onion),
+            getString(R.string.crop_millets),
+            getString(R.string.crop_tobacco),
+            getString(R.string.crop_turmeric),
+            getString(R.string.crop_ginger),
+            getString(R.string.crop_potato),
+            getString(R.string.crop_vegetables),
+            getString(R.string.crop_fruits),
+            getString(R.string.crop_spices),
+            getString(R.string.crop_other)
         )
 
         val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, crops)
@@ -489,7 +501,7 @@ class BookingActivity : BaseActivity() {
                     throw Exception("API Error: ${response.code()}")
                 }
             } catch (e: Exception) {
-                Toast.makeText(this@BookingActivity, "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@BookingActivity, getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
                 android.util.Log.e("BOOKING_SUBMIT", "Error: ${e.message}")
                 findViewById<Button>(R.id.btn_confirm_booking)?.text = "✅ CONFIRM BOOKING"
                 findViewById<Button>(R.id.btn_confirm_booking)?.isEnabled = true

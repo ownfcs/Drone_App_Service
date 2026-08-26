@@ -302,20 +302,18 @@ class PaymentActivity : BaseActivity(), PaymentResultWithDataListener {
 
     private fun confirmCashPayment() {
         android.app.AlertDialog.Builder(this)
-            .setTitle("💵 Cash Payment")
+            .setTitle(getString(R.string.cash_payment_title))
             .setMessage(
-                "Confirm cash payment of " +
-                        "₹${"%.0f".format(amount)} to $dspName " +
-                        "after service completion?"
+                getString(R.string.cash_payment_confirm_msg, "%.0f".format(amount), dspName)
             )
-            .setPositiveButton("Confirm") { _, _ ->
+            .setPositiveButton(getString(R.string.confirm_action)) { _, _ ->
                 savePaymentAndMarkComplete(
                     paymentMethod = "Cash",
                     status        = "CASH_PENDING",
                     razorpayId    = ""
                 )
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(getString(R.string.cancel_action), null)
             .show()
     }
 
@@ -356,7 +354,11 @@ class PaymentActivity : BaseActivity(), PaymentResultWithDataListener {
 
                 if (response.isSuccessful) {
                     android.util.Log.d("PAYMENT", "Payment saved in Postgres")
-                    Toast.makeText(this@PaymentActivity, "✅ Payment successful!", Toast.LENGTH_SHORT).show()
+                    // Cash isn't actually confirmed until the DSP taps "Received Cash"
+                    // on their end — don't tell the farmer it succeeded yet.
+                    Toast.makeText(this@PaymentActivity,
+                        "⏳ Recorded. Waiting for the operator to confirm your cash payment.",
+                        Toast.LENGTH_LONG).show()
 
                     // Go to Home and Clear Task
                     val intent = Intent(this@PaymentActivity, HomeActivity::class.java)
@@ -367,7 +369,7 @@ class PaymentActivity : BaseActivity(), PaymentResultWithDataListener {
                 }
             } catch (e: Exception) {
                 binding.progressPayment.visibility = View.GONE
-                Toast.makeText(this@PaymentActivity, "Error saving payment: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@PaymentActivity, getString(R.string.error_saving_payment, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }

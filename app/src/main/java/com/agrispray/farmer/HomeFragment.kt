@@ -114,26 +114,26 @@ class HomeFragment : Fragment() {
             },
             onDeleteClick = { booking ->
                 android.app.AlertDialog.Builder(requireContext())
-                    .setTitle("Delete Booking")
-                    .setMessage("Remove from history?")
-                    .setPositiveButton("Delete") { _, _ ->
+                    .setTitle(getString(R.string.delete_booking_title))
+                    .setMessage(getString(R.string.remove_from_history_confirm))
+                    .setPositiveButton(getString(R.string.delete_action)) { _, _ ->
                         val bid = booking.bookingId ?: return@setPositiveButton
                         
                         lifecycleScope.launch {
                             try {
                                 val response = RetrofitClient.api.deleteBooking(bid)
                                 if (response.isSuccessful) {
-                                    Toast.makeText(requireContext(), "🗑 Deleted from history", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(requireContext(), getString(R.string.deleted_from_history_msg), Toast.LENGTH_SHORT).show()
                                     loadRecentBookings()
                                 } else {
-                                    Toast.makeText(requireContext(), "Failed to delete", Toast.LENGTH_SHORT).show()
+                                    Toast.makeText(requireContext(), getString(R.string.failed_to_delete), Toast.LENGTH_SHORT).show()
                                 }
                             } catch (e: Exception) {
-                                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(requireContext(), getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
                             }
                         }
                     }
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(getString(R.string.cancel_action), null)
                     .show()
             },
             onRebookClick = { booking ->
@@ -150,12 +150,12 @@ class HomeFragment : Fragment() {
             },
             onCancelClick = { booking ->
                 android.app.AlertDialog.Builder(requireContext())
-                    .setTitle("Cancel Booking")
-                    .setMessage("Are you sure you want to cancel this order?\nYou can rebook anytime.")
-                    .setPositiveButton("Cancel Order") { _, _ ->
+                    .setTitle(getString(R.string.cancel_booking_title))
+                    .setMessage(getString(R.string.cancel_order_confirm))
+                    .setPositiveButton(getString(R.string.cancel_order_btn)) { _, _ ->
                         cancelBooking(booking)
                     }
-                    .setNegativeButton("Keep It", null)
+                    .setNegativeButton(getString(R.string.keep_it_btn), null)
                     .show()
             }
         )
@@ -171,11 +171,11 @@ class HomeFragment : Fragment() {
             try {
                 val response = RetrofitClient.api.updateBookingStatus(bookingId, "CANCELLED")
                 if (response.isSuccessful) {
-                    Toast.makeText(requireContext(), "❌ Order cancelled", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), getString(R.string.order_cancelled_msg), Toast.LENGTH_SHORT).show()
                     loadRecentBookings()
                 }
             } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Error: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), getString(R.string.error_prefix, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }
