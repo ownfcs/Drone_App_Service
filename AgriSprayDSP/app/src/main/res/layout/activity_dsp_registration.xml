@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0D1B2A">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/background"
+        android:scaleType="centerCrop" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#CC0D1B2A" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <!-- Top section -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:paddingTop="32dp"
+            android:paddingBottom="20dp">
+
+            <Button
+                android:id="@+id/btn_back"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/back"
+                android:textColor="@color/superbee_yellow"
+                android:background="@android:color/transparent"
+                android:layout_gravity="start"
+                android:layout_marginStart="16dp"
+                style="?android:attr/borderlessButtonStyle" />
+
+            <ImageView
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:src="@drawable/logo"
+                android:scaleType="centerInside" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/register_as_dsp"
+                android:textColor="@color/superbee_yellow"
+                android:textSize="26sp"
+                android:textStyle="bold"
+                android:layout_marginTop="12dp"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/start_earning_with"
+                android:textColor="#AAFFFFFF"
+                android:textSize="14sp"
+                android:layout_marginTop="4dp"/>
+
+        </LinearLayout>
+
+        <!-- White card -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/bg_top_rounded_white"
+            android:fillViewport="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <!-- Phone -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/contact_info"
+                    android:textColor="#212121"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp"/>
+
+                <EditText
+                    android:id="@+id/et_phone"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:hint="@string/hint_mobile_10"
+                    android:inputType="phone"
+                    android:maxLength="10"
+                    android:textSize="16sp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:background="@drawable/bg_edittext_modern"
+                    android:textColor="#0D1B2A"
+                    android:layout_marginBottom="16dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/business_details"
+                    android:textColor="#212121"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp"/>
+
+                <!-- DSP Name -->
+                <EditText
+                    android:id="@+id/et_business_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:hint="@string/hint_biz_name"
+                    android:inputType="text"
+                    android:textSize="16sp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:background="@drawable/bg_edittext_modern"
+                    android:textColor="#0D1B2A"
+                    android:layout_marginBottom="12dp"/>
+
+                <!-- Owner Name -->
+                <EditText
+                    android:id="@+id/et_owner_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:hint="@string/hint_your_name"
+                    android:inputType="text"
+                    android:textSize="16sp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:background="@drawable/bg_edittext_modern"
+                    android:textColor="#0D1B2A"
+                    android:layout_marginBottom="12dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/equipment_rates"
+                    android:textColor="#212121"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="8dp"/>
+
+                <!-- Drone Model -->
+                <EditText
+                    android:id="@+id/et_drone_model"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:hint="@string/hint_drone_mod"
+                    android:inputType="text"
+                    android:textSize="16sp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:background="@drawable/bg_edittext_modern"
+                    android:textColor="#0D1B2A"
+                    android:layout_marginBottom="12dp"/>
+
+                <!-- Rate per acre -->
+                <EditText
+                    android:id="@+id/et_rate_per_acre"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:hint="@string/rate_per_acre_hint"
+                    android:inputType="number"
+                    android:textSize="16sp"
+                    android:paddingStart="16dp"
+                    android:paddingEnd="16dp"
+                    android:background="@drawable/bg_edittext_modern"
+                    android:textColor="#0D1B2A"
+                    android:layout_marginBottom="24dp"/>
+
+                <!-- Location Section -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:background="#F8F9FA"
+                    android:layout_marginBottom="24dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/biz_location_star"
+                        android:textColor="#212121"
+                        android:textSize="14sp"
+                        android:layout_marginBottom="8dp"
+                        android:textStyle="bold"/>
+
+                    <Button
+                        android:id="@+id/btn_pick_operator_location"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:text="@string/capture_location_btn"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@android:color/white"
+                        android:background="@drawable/bg_button_green"/>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/loc_captured_auto"
+                        android:textColor="#4CAF50"
+                        android:textSize="11sp"
+                        android:layout_marginTop="8dp"
+                        android:visibility="gone"
+                        android:id="@+id/tv_location_captured"
+                        android:drawablePadding="8dp"
+                        app:drawableStartCompat="@android:drawable/checkbox_on_background" />
+
+                </LinearLayout>
+
+                <!-- Register button -->
+                <Button
+                    android:id="@+id/btn_submit_registration"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:text="@string/register_as_dsp_btn"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textColor="#0D1B2A"
+                    android:background="@drawable/bg_button_yellow"
+                    android:elevation="4dp"/>
+
+            </LinearLayout>
+        </ScrollView>
+
+    </LinearLayout>
+
+</FrameLayout>

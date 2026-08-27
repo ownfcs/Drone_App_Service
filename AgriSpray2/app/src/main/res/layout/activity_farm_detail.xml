@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/green_primary"
+            android:padding="16dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/btn_back"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/back"
+                android:textColor="@android:color/white"
+                android:background="@android:color/transparent"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/farm_details_title"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+
+        </LinearLayout>
+
+        <!-- Farm Form -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@android:color/white"
+            android:layout_margin="16dp"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/edit_farm_details_title"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:textColor="#212121"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Farm Name -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/farm_name_field_label"
+                android:textStyle="bold"
+                android:textColor="#212121"
+                android:textSize="14sp"/>
+
+            <EditText
+                android:id="@+id/et_farm_name"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_edittext"
+                android:paddingStart="12dp"
+                android:inputType="textCapWords"
+                android:textSize="15sp"/>
+
+            <!-- Acres -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/total_acres_field_label"
+                android:textStyle="bold"
+                android:textColor="#212121"
+                android:textSize="14sp"
+                android:layout_marginTop="16dp"/>
+
+            <EditText
+                android:id="@+id/et_acres"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_edittext"
+                android:paddingStart="12dp"
+                android:inputType="numberDecimal"
+                android:textSize="15sp"/>
+
+            <!-- Village -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/village_field_label"
+                android:textStyle="bold"
+                android:textColor="#212121"
+                android:textSize="14sp"
+                android:layout_marginTop="16dp"/>
+
+            <EditText
+                android:id="@+id/et_village"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_edittext"
+                android:paddingStart="12dp"
+                android:inputType="textCapWords"
+                android:textSize="15sp"/>
+
+            <!-- Survey Number -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/survey_number_optional"
+                android:textStyle="bold"
+                android:textColor="#212121"
+                android:textSize="14sp"
+                android:layout_marginTop="16dp"/>
+
+            <EditText
+                android:id="@+id/et_survey_number"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_edittext"
+                android:paddingStart="12dp"
+                android:textSize="15sp"/>
+
+            <!-- Crop -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/primary_crop_field_label"
+                android:textStyle="bold"
+                android:textColor="#212121"
+                android:textSize="14sp"
+                android:layout_marginTop="16dp"/>
+
+            <Spinner
+                android:id="@+id/spinner_crop"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_edittext"
+                android:paddingStart="12dp"/>
+
+            <!-- Update button -->
+            <Button
+                android:id="@+id/btn_update_farm"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="24dp"
+                android:text="@string/update_farm_btn"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white"
+                android:background="@drawable/bg_button_green"/>
+
+            <!-- Delete button -->
+            <Button
+                android:id="@+id/btn_delete_farm"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/delete_farm_btn"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#D32F2F"
+                android:background="@drawable/bg_card_white"/>
+
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="time_slots_array">
+        <item>நேர இடைவெளியைத் தேர்ந்தெடுக்கவும்</item>
+        <item>காலை 6:00 - காலை 8:00</item>
+        <item>காலை 8:00 - காலை 10:00</item>
+        <item>காலை 10:00 - மதியம் 12:00</item>
+        <item>மதியம் 2:00 - மாலை 4:00</item>
+        <item>மாலை 4:00 - மாலை 6:00</item>
+    </string-array>
+
+    <string-array name="districts_telangana">
+        <item>மாவட்டத்தைத் தேர்ந்தெடுக்கவும்</item>
+        <item>ஆதிலாபாத்</item>
+        <item>பத்ராத்ரி கொத்தகுடெம்</item>
+        <item>ஹைதராபாத்</item>
+        <item>ஜக்டியால்</item>
+        <item>ஜன்கான்</item>
+        <item>ஜெயசங்கர் பூபாலபள்ளி</item>
+        <item>ஜோகுலம்பா கட்வால்</item>
+        <item>காமரெட்டி</item>
+        <item>கரீம்நகர்</item>
+        <item>கம்மம்</item>
+        <item>குமுரம் பீம்</item>
+        <item>மஹபூபாபாத்</item>
+        <item>மஹபூப்நகர்</item>
+        <item>மஞ்சேரியல்</item>
+        <item>மெடக்</item>
+        <item>மேட்சல் மல்காஜ்கிரி</item>
+        <item>முலுகு</item>
+        <item>நாகர்கர்னூல்</item>
+        <item>நல்கொண்டா</item>
+        <item>நாராயணபேட்டை</item>
+        <item>நிர்மல்</item>
+        <item>நிஜாமாபாத்</item>
+        <item>பெத்தப்பள்ளி</item>
+        <item>ராஜண்ணா சிர்சில்லா</item>
+        <item>ரங்காரெட்டி</item>
+        <item>சங்கரெட்டி</item>
+        <item>சித்திப்பேட்டை</item>
+        <item>சூர்யாபேட்டை</item>
+        <item>விகாராபாத்</item>
+        <item>வனபர்த்தி</item>
+        <item>வாரங்கல் கிராமப்புறம்</item>
+        <item>வாரங்கல் நகர்ப்புறம்</item>
+        <item>யதாத்ரி புவனகிரி</item>
+    </string-array>
+
+    <string-array name="districts_andhra">
+        <item>மாவட்டத்தைத் தேர்ந்தெடுக்கவும்</item>
+        <item>அனகாபள்ளி</item>
+        <item>அனந்தபூர்</item>
+        <item>பாபட்லா</item>
+        <item>சித்தூர்</item>
+        <item>கிழக்கு கோதாவரி</item>
+        <item>ஏலூர்</item>
+        <item>குண்டூர்</item>
+        <item>காக்கிநாடா</item>
+        <item>கோனசீமா</item>
+        <item>கிருஷ்ணா</item>
+        <item>கர்னூல்</item>
+        <item>மன்யம்</item>
+        <item>என் டி ராமாராவ்</item>
+        <item>நந்தியால்</item>
+        <item>நெல்லூர்</item>
+        <item>பல்நாடு</item>
+        <item>பிரகாசம்</item>
+        <item>ஸ்ரீ பாலாஜி</item>
+        <item>ஸ்ரீ சத்ய சாய்</item>
+        <item>ஸ்ரீகாகுளம்</item>
+        <item>திருப்பதி</item>
+        <item>விசாகப்பட்டினம்</item>
+        <item>விஜயநகரம்</item>
+        <item>மேற்கு கோதாவரி</item>
+        <item>ஒய்எஸ்ஆர் கடப்பா</item>
+    </string-array>
+
+    <string-array name="districts_karnataka">
+        <item>மாவட்டத்தைத் தேர்ந்தெடுக்கவும்</item>
+        <item>பாகல்கோட்</item>
+        <item>பல்லாரி</item>
+        <item>பெலகாவி</item>
+        <item>பெங்களூரு கிராமப்புறம்</item>
+        <item>பெங்களூரு நகர்ப்புறம்</item>
+        <item>பீதர்</item>
+        <item>சாமராஜநகர்</item>
+        <item>சிக்கபல்லாப்பூர்</item>
+        <item>சிக்கமகளூரு</item>
+        <item>சித்ரதுர்கா</item>
+        <item>தட்சிண கன்னடா</item>
+        <item>தாவண்கரே</item>
+        <item>தார்வாட்</item>
+        <item>கடக்</item>
+        <item>ஹாசன்</item>
+        <item>ஹாவேரி</item>
+        <item>கலபுரகி</item>
+        <item>குடகு</item>
+        <item>கோலார்</item>
+        <item>கொப்பல்</item>
+        <item>மாண்டியா</item>
+        <item>மைசூர்</item>
+        <item>ராய்ச்சூர்</item>
+        <item>ராமநகரா</item>
+        <item>சிவமோகா</item>
+        <item>துமகூரு</item>
+        <item>உடுப்பி</item>
+        <item>உத்தர கன்னடா</item>
+        <item>விஜயபுரா</item>
+        <item>யாத்கிர்</item>
+    </string-array>
+
+    <string-array name="districts_tamilnadu">
+        <item>மாவட்டத்தைத் தேர்ந்தெடுக்கவும்</item>
+        <item>அரியலூர்</item>
+        <item>செங்கல்பட்டு</item>
+        <item>சென்னை</item>
+        <item>கோயம்புத்தூர்</item>
+        <item>கடலூர்</item>
+        <item>தர்மபுரி</item>
+        <item>திண்டுக்கல்</item>
+        <item>ஈரோடு</item>
+        <item>கள்ளக்குறிச்சி</item>
+        <item>காஞ்சிபுரம்</item>
+        <item>கன்னியாகுமரி</item>
+        <item>கரூர்</item>
+        <item>கிருஷ்ணகிரி</item>
+        <item>மதுரை</item>
+        <item>மயிலாடுதுறை</item>
+        <item>நாகப்பட்டினம்</item>
+        <item>நாமக்கல்</item>
+        <item>நீலகிரி</item>
+        <item>பெரம்பலூர்</item>
+        <item>புதுக்கோட்டை</item>
+        <item>ராமநாதபுரம்</item>
+        <item>ராணிப்பேட்டை</item>
+        <item>சேலம்</item>
+        <item>சிவ கங்கை</item>
+        <item>தென்காசி</item>
+        <item>தஞ்சாவூர்</item>
+        <item>தேனி</item>
+        <item>தூத்துக்குடி</item>
+        <item>திருச்சிராப்பள்ளி</item>
+        <item>திருநெல்வேலி</item>
+        <item>திருப்பத்தூர்</item>
+        <item>திருப்பூர்</item>
+        <item>திருவள்ளூர்</item>
+        <item>திருவண்ணாமலை</item>
+        <item>திருவாரூர்</item>
+        <item>வேலூர்</item>
+        <item>விழுப்புரம்</item>
+        <item>விருதுநகர்</item>
+    </string-array>
+
+    <string-array name="districts_maharashtra">
+        <item>மாவட்டத்தைத் தேர்ந்தெடுக்கவும்</item>
+        <item>அகமதுநகர்</item>
+        <item>அகோலா</item>
+        <item>அமராவதி</item>
+        <item>அவுரங்காபாத்</item>
+        <item>பீடு</item>
+        <item>பண்டாரா</item>
+        <item>புல்தானா</item>
+        <item>சந்திரபூர்</item>
+        <item>தூலே</item>
+        <item>கட்சிரோலி</item>
+        <item>கோண்டியா</item>
+        <item>ஹிங்கோலி</item>
+        <item>ஜல்கான்</item>
+        <item>ஜால்னா</item>
+        <item>கோலாப்பூர்</item>
+        <item>லாதூர்</item>
+        <item>மும்பை நகரம்</item>
+        <item>மும்பை புறநகர்</item>
+        <item>நாக்பூர்</item>
+        <item>நாந்தேட்</item>
+        <item>நந்துர்பார்</item>
+        <item>நாசிக்</item>
+        <item>உஸ்மானாபாத்</item>
+        <item>பால்கர்</item>
+        <item>பர்பானி</item>
+        <item>புனே</item>
+        <item>ராய்காட்</item>
+        <item>ரத்னகிரி</item>
+        <item>சாங்லி</item>
+        <item>சதாரா</item>
+        <item>சிந்துதுர்க்</item>
+        <item>சோலாப்பூர்</item>
+        <item>தானே</item>
+        <item>வர்தா</item>
+        <item>வாஷிம்</item>
+        <item>யாவத்மால்</item>
+    </string-array>
+
+    <string-array name="districts_odisha">
+        <item>மாவட்டத்தைத் தேர்ந்தெடுக்கவும்</item>
+        <item>அங்குல்</item>
+        <item>பலாங்கிர்</item>
+        <item>பாலசோர்</item>
+        <item>பர்கர்</item>
+        <item>பத்ராக்</item>
+        <item>பௌத்</item>
+        <item>கட்டாக்</item>
+        <item>தேவ்கர்</item>
+        <item>தேன்கனல்</item>
+        <item>கஜபதி</item>
+        <item>கஞ்சாம்</item>
+        <item>ஜகத்சிங்பூர்</item>
+        <item>யாஜ்பூர்</item>
+        <item>ஜார்சுகுடா</item>
+        <item>கலஹண்டி</item>
+        <item>கந்தமால்</item>
+        <item>கேந்திரபாரா</item>
+        <item>கேந்துஜார்</item>
+        <item>குர்தா</item>
+        <item>கோராபுட்</item>
+        <item>மல்காங்கிரி</item>
+        <item>மயூர்பஞ்ச்</item>
+        <item>நபரங்பூர்</item>
+        <item>நயாகர்</item>
+        <item>நுவாபாடா</item>
+        <item>புரி</item>
+        <item>ராயகடா</item>
+        <item>சம்பல்பூர்</item>
+        <item>சுபர்ணபூர்</item>
+        <item>சுந்தர்கர்</item>
+    </string-array>
+</resources>

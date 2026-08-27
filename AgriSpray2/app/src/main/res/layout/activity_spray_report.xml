@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F5F5">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Header -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/green_primary"
+            android:padding="16dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <Button
+                android:id="@+id/btn_back"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/back"
+                android:textColor="@android:color/white"
+                android:background="@android:color/transparent"/>
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/spray_report_title"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:gravity="center"/>
+
+        </LinearLayout>
+
+        <!-- Loading -->
+        <ProgressBar
+            android:id="@+id/progress_report"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginTop="48dp"
+            android:visibility="gone"/>
+
+        <!-- Photo from DSP -->
+        <ImageView
+            android:id="@+id/iv_spray_photo"
+            android:layout_width="match_parent"
+            android:layout_height="200dp"
+            android:scaleType="centerCrop"
+            android:layout_margin="16dp"
+            android:background="#E0E0E0"
+            android:visibility="gone"/>
+
+        <TextView
+            android:id="@+id/tv_photo_label"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/photo_by_operator"
+            android:textColor="#757575"
+            android:textSize="12sp"
+            android:layout_marginStart="16dp"
+            android:layout_marginBottom="8dp"
+            android:visibility="gone"/>
+
+        <!-- Main Report Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@android:color/white"
+            android:layout_margin="16dp"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/spray_report_details_title"
+                android:textStyle="bold"
+                android:textSize="17sp"
+                android:textColor="#212121"
+                android:layout_marginBottom="16dp"/>
+
+            <!-- Operator -->
+            <TextView
+                android:id="@+id/tv_report_dsp_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textColor="#212121"
+                android:paddingBottom="4dp"/>
+
+            <!-- Farmer -->
+            <TextView
+                android:id="@+id/tv_report_farmer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="#212121"
+                android:paddingBottom="4dp"/>
+
+            <!-- Farm -->
+            <TextView
+                android:id="@+id/tv_report_farm_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="14sp"
+                android:textColor="#212121"
+                android:paddingBottom="4dp"/>
+
+            <!-- Location -->
+            <TextView
+                android:id="@+id/tv_report_location"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:textColor="#757575"
+                android:paddingBottom="12dp"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E0E0E0"
+                android:layout_marginBottom="12dp"/>
+
+            <!-- Row: Crop Type -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="10dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/crop_type_field"
+                    android:textColor="#9E9E9E"
+                    android:textSize="13sp"/>
+                <TextView
+                    android:id="@+id/tv_report_crop"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textStyle="bold"
+                    android:textColor="#212121"
+                    android:textSize="13sp"
+                    android:gravity="end"/>
+            </LinearLayout>
+
+            <!-- Row: Area Sprayed -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="10dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/area_sprayed_field"
+                    android:textColor="#9E9E9E"
+                    android:textSize="13sp"/>
+                <TextView
+                    android:id="@+id/tv_report_acres"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textStyle="bold"
+                    android:textColor="#212121"
+                    android:textSize="13sp"
+                    android:gravity="end"/>
+            </LinearLayout>
+
+            <!-- Row: Chemical -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="10dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/chemical_used_field"
+                    android:textColor="#9E9E9E"
+                    android:textSize="13sp"/>
+                <TextView
+                    android:id="@+id/tv_report_chemical"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textStyle="bold"
+                    android:textColor="#212121"
+                    android:textSize="13sp"
+                    android:gravity="end"/>
+            </LinearLayout>
+
+            <!-- Row: Date -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="10dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/date_field"
+                    android:textColor="#9E9E9E"
+                    android:textSize="13sp"/>
+                <TextView
+                    android:id="@+id/tv_report_date"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textStyle="bold"
+                    android:textColor="#212121"
+                    android:textSize="13sp"
+                    android:gravity="end"/>
+            </LinearLayout>
+
+            <!-- Row: Time Slot -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="10dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/time_slot_field"
+                    android:textColor="#9E9E9E"
+                    android:textSize="13sp"/>
+                <TextView
+                    android:id="@+id/tv_report_time"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textStyle="bold"
+                    android:textColor="#212121"
+                    android:textSize="13sp"
+                    android:gravity="end"/>
+            </LinearLayout>
+
+            <!-- Row: Weather -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="10dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/weather"
+                    android:textColor="#9E9E9E"
+                    android:textSize="13sp"/>
+                <TextView
+                    android:id="@+id/tv_report_weather"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textStyle="bold"
+                    android:textColor="#212121"
+                    android:textSize="13sp"
+                    android:gravity="end"/>
+            </LinearLayout>
+
+            <!-- Row: Amount -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingBottom="10dp">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/amount_field"
+                    android:textColor="#9E9E9E"
+                    android:textSize="13sp"/>
+                <TextView
+                    android:id="@+id/tv_report_amount"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textStyle="bold"
+                    android:textColor="@color/green_primary"
+                    android:textSize="15sp"
+                    android:gravity="end"/>
+            </LinearLayout>
+
+            <!-- Row: Status -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/status_field"
+                    android:textColor="#9E9E9E"
+                    android:textSize="13sp"/>
+                <TextView
+                    android:id="@+id/tv_report_status"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:textStyle="bold"
+                    android:textColor="@color/green_primary"
+                    android:textSize="13sp"
+                    android:gravity="end"/>
+            </LinearLayout>
+
+        </LinearLayout>
+
+        <!-- Recommendation Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="@color/green_bg"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="8dp"
+            android:padding="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/spray_recommendation_title"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textColor="@color/green_primary"
+                android:layout_marginBottom="8dp"/>
+
+            <TextView
+                android:id="@+id/tv_recommendation"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:textColor="#2E7D32"
+                android:lineSpacingExtra="4dp"/>
+
+        </LinearLayout>
+
+
+        <!-- Download Report button -->
+        <Button
+            android:id="@+id/btn_download_report"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/download_report_btn"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/green_primary"
+            android:background="@drawable/bg_card_white"/>
+
+        <!-- Share Report button -->
+        <Button
+            android:id="@+id/btn_share_report"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/share_report_btn"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:background="@drawable/bg_button_green"/>
+
+        <!-- Action buttons -->
+        <Button
+            android:id="@+id/btn_rate_service"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:text="@string/rate_this_service_btn"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:background="@drawable/bg_button_green"/>
+
+        <Button
+            android:id="@+id/btn_go_home"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_margin="16dp"
+            android:text="@string/go_to_home"
+            android:textSize="15sp"
+            android:textColor="@color/green_primary"
+            android:background="@drawable/bg_card_white"/>
+
+    </LinearLayout>
+</ScrollView>

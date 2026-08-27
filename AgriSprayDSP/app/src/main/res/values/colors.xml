@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <color name="orange_light">#FF8A65</color>
+    <color name="white">#FFFFFF</color>
+    <color name="background">#F5F5F5</color>
+
+
+    <color name="green_dark">#1B5E20</color>
+    <color name="green_light">#C8E6C9</color>
+    <color name="green_success">#2E7D32</color>
+    <color name="red_error">#D32F2F</color>
+    <color name="grey_300">#E0E0E0</color>
+    <color name="colorPrimary">#E65100</color>
+    <color name="colorPrimaryDark">#BF360C</color>
+    <color name="colorAccent">#2E7D32</color>
+
+    <!-- superbee Colors -->
+    <color name="superbee_yellow">#FFC107</color>
+    <color name="superbee_black">#1A1A1A</color>
+    <color name="superbee_navy">#0D1B2A</color>
+    <color name="green_primary">#2E7D32</color>
+    <color name="orange_primary">#E65100</color>
+    <color name="orange_dark">#BF360C</color>
+
+    <!-- text Colors -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_hint">#BDBDBD</color>
+    <color name="text_light">#FFFFFF</color>
+
+    <!-- Status Colors -->
+    <color name="status_pending">#1565C0</color>
+    <color name="status_confirmed">#2E7D32</color>
+    <color name="status_progress">#E65100</color>
+    <color name="status_completed">#1B5E20</color>
+    <color name="status_cancelled">#B71C1C</color>
+
+    <!-- Background -->
+    <color name="bg_light">#F0F4F8</color>
+    <color name="bg_card">#FFFFFF</color>
+</resources>

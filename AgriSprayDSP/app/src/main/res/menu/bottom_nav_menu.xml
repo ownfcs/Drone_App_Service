@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/jobsFragment"
+        android:icon="@android:drawable/ic_menu_agenda"
+        android:title="@string/jobs"/>
+    <item
+        android:id="@+id/weatherFragment"
+        android:icon="@android:drawable/ic_menu_compass"
+        android:title="@string/weather"/>
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@android:drawable/ic_menu_myplaces"
+        android:title="@string/profile"/>
+
+
+</menu>

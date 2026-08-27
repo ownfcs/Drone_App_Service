@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgriSpray DSP</string>
+
+    <string name="back">← వెనక్కి</string>
+    <string name="save">సేవ్ చేయి</string>
+    <string name="cancel">రద్దు చేయి</string>
+    <string name="logout">లాగ్ అవుట్</string>
+    <string name="loading">లోడ్ అవుతోంది…</string>
+    <string name="error">లోపం</string>
+    <string name="yes">అవును</string>
+    <string name="no">కాదు</string>
+    <string name="delete">తొలగించు</string>
+    <string name="confirm">నిర్ధారించు</string>
+    <string name="ok">సరే</string>
+
+    <string name="splash_tagline">ఖచ్చితమైన వ్యవసాయ డ్రోన్లు</string>
+    <string name="dsp_operator_app">DSP ఆపరేటర్ యాప్</string>
+
+    <string name="welcome">స్వాగతం, ఆపరేటర్!</string>
+    <string name="enter_mobile">కొనసాగించడానికి మొబైల్ నంబర్ నమోదు చేయండి</string>
+    <string name="send_otp">OTP పంపు</string>
+    <string name="sending">పంపుతోంది…</string>
+    <string name="new_here_reg">ఇక్కడ కొత్తవారా? DSPగా నమోదు చేసుకోండి</string>
+    <string name="hint_mobile_10">10 అంకెల మొబైల్ సంఖ్య</string>
+
+    <string name="otp_verification">OTP ధృవీకరణ</string>
+    <string name="enter_otp">6 అంకెల OTP నమోదు చేయండి</string>
+    <string name="verify_otp">OTP ధృవీకరించు</string>
+    <string name="verifying">ధృవీకరిస్తోంది…</string>
+    <string name="resend_otp">OTP మళ్ళీ పంపు</string>
+    <string name="otp_sent">OTP పంపబడింది!</string>
+    <string name="otp_sent_to">OTP పంపబడింది: </string>
+    <string name="resend_in">మళ్ళీ పంపడానికి సమయం: </string>
+
+    <string name="register_as_dsp">DSPగా నమోదు చేసుకోండి</string>
+    <string name="start_earning_with">AgriSprayతో సంపాదించడం ప్రారంభించండి</string>
+    <string name="hint_biz_name">వ్యాపార పేరు (ఉదా. రాజు డ్రోన్స్)</string>
+    <string name="hint_your_name">మీ పేరు</string>
+    <string name="hint_drone_mod">డ్రోన్ మోడల్ (ఉదా. DJI T30)</string>
+    <string name="biz_location_star">📍 వ్యాపార స్థానం *</string>
+    <string name="capture_location_btn">📍 నా స్థానాన్ని గుర్తించు</string>
+    <string name="loc_captured_auto">✅ స్థానం స్వయంచాలకంగా గుర్తించబడింది</string>
+    <string name="register_as_dsp_btn">DSPగా నమోదు చేసుకోండి</string>
+
+    <string name="jobs">పనులు</string>
+    <string name="weather">వాతావరణం</string>
+    <string name="profile">ప్రొఫైల్</string>
+
+    <string name="weather_forecast">🌤️ వాతావరణ సూచన</string>
+    <string name="today">నేడు</string>
+    <string name="current">ప్రస్తుత</string>
+    <string name="high_label">గరిష్ట: </string>
+    <string name="low_label">కనిష్ట: </string>
+    <string name="book_spray_now">🚁 ఇప్పుడే స్ప్రే బుక్ చేయండి</string>
+    <string name="forecast_5day">5 రోజుల సూచన</string>
+    <string name="checking_conditions">పరిస్థితులను తనిఖీ చేస్తున్నాము...</string>
+    <string name="good_spray_now">✅ ఇప్పుడు స్ప్రే చేయడానికి అనుకూలమైన పరిస్థితులు ఉన్నాయి!</string>
+    <string name="not_ideal_spray">⚠️ ఇప్పుడు స్ప్రే చేయడానికి తగిన పరిస్థితులు లేవు</string>
+    <string name="good_for_spray">✅ స్ప్రేకు అనుకూలం</string>
+    <string name="not_ideal">⚠️ సరికాదు</string>
+    <string name="humidity_label_text">💧 తేమ: </string>
+    <string name="wind_label_text">🌬️ గాలి: </string>
+    <string name="feels_like_label">ఇలా అనిపిస్తోంది </string>
+    <string name="weather_not_available">వాతావరణ సమాచారం అందుబాటులో లేదు</string>
+    <string name="check_internet">ఇంటర్నెట్ కనెక్షన్‌ని తనిఖీ చేయండి</string>
+    <string name="error_loading_weather">❌ వాతావరణం లోడ్ చేయడంలో లోపం</string>
+
+    <string name="all_bookings">🚁 అన్ని బుకింగులు</string>
+    <string name="tab_active">చురుకైన</string>
+    <string name="tab_new">కొత్త</string>
+    <string name="tab_history">చరిత్ర</string>
+    <string name="no_new_bookings">కొత్త బుకింగ్ అభ్యర్థనలు లేవు</string>
+    <string name="no_active_jobs">ఇప్పుడు చురుకైన పనులు లేవు</string>
+    <string name="no_history">ఇంకా పూర్తయిన పనులు లేవు</string>
+    <string name="tap_to_accept">అంగీకరించడానికి/తిరస్కరించడానికి నొక్కండి →</string>
+
+    <string name="booking_details">బుకింగ్ వివరాలు</string>
+    <string name="farmer_details">👨‍🌾 రైతు వివరాలు</string>
+    <string name="job_details">🌾 పని వివరాలు</string>
+    <string name="navigate_to_farm">🗺️ పొలానికి దారి చూపు</string>
+    <string name="update_job_status">📍 పని స్థితి నవీకరించు</string>
+    <string name="accept">✅ అంగీకరించు</string>
+    <string name="reject">❌ తిరస్కరించు</string>
+    <string name="on_the_way">🚗 దారిలో ఉన్నాను</string>
+    <string name="start_spraying">🚁 స్ప్రే మొదలుపెట్టు</string>
+    <string name="mark_completed">✅ పూర్తయిందని గుర్తు పెట్టు</string>
+    <string name="take_photo">📷 ఫోటో తీయి</string>
+    <string name="remove_photo">🗑 తొలగించు</string>
+    <string name="add_photo_update">📸 ఫోటో అప్‌డేట్ జోడించు</string>
+    <string name="photo_share_hint">రైతుతో పంచుకోవడానికి ఫోటో తీయండి</string>
+    <string name="uploading_photo">ఫోటో అప్‌లోడ్ అవుతోంది…</string>
+    <string name="name_label">👤 పేరు: </string>
+    <string name="phone_label">📞 ఫోన్: </string>
+    <string name="village_label">📍 </string>
+    <string name="farm_label">🌾 పొలం: </string>
+    <string name="crop_label">పంట: </string>
+    <string name="acres_label">ఎకరాలు: </string>
+    <string name="chemical_label">రసాయనం: </string>
+    <string name="date_label">తేదీ: </string>
+    <string name="time_label">సమయం: </string>
+    <string name="amount_label">మొత్తం: ₹</string>
+    <string name="status_label">స్థితి: </string>
+    <string name="not_provided">అందుబాటులో లేదు</string>
+
+    <string name="status_requested">అభ్యర్థించబడింది</string>
+    <string name="status_confirmed">నిర్ధారించబడింది</string>
+    <string name="status_on_way">దారిలో ఉన్నాను</string>
+    <string name="status_in_progress">అమలులో ఉంది</string>
+    <string name="status_completed">పూర్తయింది</string>
+    <string name="status_cancelled">రద్దు చేయబడింది</string>
+
+    <string name="dsp_operator">DSP ఆపరేటర్</string>
+    <string name="phone_prefix">+91</string>
+    <string name="logout_confirm">మీరు లాగ్ అవుట్ చేయాలనుకుంటున్నారా?</string>
+    <string name="select_language">🌐 భాష ఎంచుకోండి</string>
+    <string name="language_title">భాష ఎంచుకోండి</string>
+    <string name="choose_pref_lang">మీకు నచ్చిన భాషను ఎంచుకోండి</string>
+    <string name="business_details">వ్యాపార వివరాలు</string>
+    <string name="business_name">వ్యాపార పేరు</string>
+    <string name="owner_name">యజమాని పేరు</string>
+    <string name="mobile_number">మొబైల్ సంఖ్య</string>
+    <string name="drone_model">డ్రోన్ మోడల్</string>
+    <string name="rate_per_acre">ఎకరాకు ధర</string>
+    <string name="rate_per_acre_hint">ఎకరాకు ధర (₹)</string>
+    <string name="edit_profile_upper">✍🏻 ప్రొఫైల్ సవరించండి</string>
+    <string name="save_changes_upper">మార్పులను సేవ్ చేయండి</string>
+    <string name="rating">రేటింగ్</string>
+    <string name="jobs_count">పనులు</string>
+    <string name="member_since">నుండి</string>
+    <string name="change_language">భాషను మార్చుకోండి</string>
+    <string name="apply_language">భాషను వర్తింపజేయి</string>
+    <string name="n_a">N/A</string>
+
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिंदी</string>
+    <string name="lang_telugu">తెలుగు</string>
+    <string name="lang_tamil">தமிழ்</string>
+    <string name="lang_odia">ଓଡ଼ିଆ</string>
+
+    <string name="delete_record">రికార్డు తొలగించు</string>
+    <string name="delete_confirm_msg">ఈ బుకింగ్‌ను చరిత్ర నుండి తొలగించాలా?</string>
+    <string name="deleted_from_history">🗑 చరిత్ర నుండి తొలగించబడింది</string>
+
+    <string name="photo_uploaded">✅ ఫోటో అప్‌లోడ్ అయింది!</string>
+    <string name="photo_upload_failed">ఫోటో అప్‌లోడ్ విఫలమైంది</string>
+    <string name="camera_permission_needed">కెమెరా అనుమతి అవసరం</string>
+
+    <string name="welcome_back">మళ్ళీ స్వాగతం</string>
+    <string name="login_desc">మీ స్ప్రే పనులను నిర్వహించడానికి లాగిన్ చేయండి</string>
+    <string name="phone_number_label">ఫోన్ నంబర్</string>
+    <string name="powered_by_superbee">Superbee Aeronautics ద్వారా ఆధారితం</string>
+
+    <string name="verification_title">ధృవీకరణ</string>
+    <string name="enter_6_digit_otp">6 అంకెల OTP ని నమోదు చేయండి</string>
+    <string name="resend_in_secs">Resend OTP in %ds</string>
+    <string name="go_back_resend">← తిరిగి వెళ్లి మళ్ళీ పంపండి</string>
+    <string name="otp_sent_to_number">OTP ఈ నంబర్‌కు పంపబడింది: %s</string>
+    <string name="enter_6_digit_error">6 అంకెల OTP నమోదు చేయండి</string>
+    <string name="wrong_otp_error">తప్పుడు OTP ❌</string>
+    <string name="login_success">లాగిన్ విజయవంతమైంది! ✅</string>
+
+    <string name="spray_assignments">స్ప్రే అసైన్‌మెంట్‌లు</string>
+    <string name="manage_missions">మీ డ్రోన్ మిషన్లను నిర్వహించండి</string>
+    <string name="crop_upper">పంట</string>
+    <string name="acres_upper">ఎకరాలు</string>
+    <string name="date_upper">తేదీ</string>
+
+    <string name="gps_not_available">GPS అందుబాటులో లేదు. గ్రామం ద్వారా శోధిస్తోంది.</string>
+    <string name="powered_by">🐝 Superbee Aeronautics Pvt. Ltd. ద్వారా</string>
+    <string name="company_location">విజయనగరం, ఆంధ్ర ప్రదేశ్</string>
+
+    <string name="choose_profile_photo">ప్రొఫైల్ ఫోటోను ఎంచుకోండి</string>
+    <string name="or_choose_avatar">లేదా డిఫాల్ట్ అవతార్‌ను ఎంచుకోండి</string>
+    <string name="upload_your_photo">మీ స్వంత ఫోటోను అప్‌లోడ్ చేయండి</string>
+    <string name="contact_info">సంప్రదింపు సమాచారం</string>
+    <string name="equipment_rates">పరికరాలు &amp; రేట్లు</string>
+    <string name="hint_mobile_placeholder">9999999999</string>
+    <string name="hint_otp_placeholder">000000</string>
+    <string name="job_finished">పని పూర్తయింది!</string>
+    <string name="precision_drone_tagline">ఖచ్చితమైన డ్రోన్ స్ప్రేయింగ్ పరిష్కారాలు</string>
+    <string name="status_updated">✅ స్థితి: </string>
+    <string name="verify_and_register">ధృవీకరించి నమోదు చేయండి</string>
+    <string name="verify_reg_title">నమోదును ధృవీకరించండి</string>
+
+    <string name="lang_name_english">English</string>
+    <string name="lang_native_english">English</string>
+    <string name="lang_name_hindi">Hindi</string>
+    <string name="lang_native_hindi">हिंदी</string>
+    <string name="lang_name_telugu">Telugu</string>
+    <string name="lang_native_telugu">తెలుగు</string>
+    <string name="lang_name_tamil">Tamil</string>
+    <string name="lang_native_tamil">தமிழ்</string>
+    <string name="lang_name_odia">Odia</string>
+    <string name="lang_native_odia">ଓଡ଼ିଆ</string>
+
+    <string name="splash_brand_name">AgriSpray</string>
+    <string name="dsp_operator_app_tagline">DSP ఆపరేటర్ యాప్</string>
+
+    <string name="booking_details_title">బుకింగ్ వివరాలు</string>
+    <string name="farmer_details_title">👨‍🌾 రైతు వివరాలు</string>
+    <string name="farmer_name_field">👤 రైతు పేరు</string>
+    <string name="phone_field">☎️ ఫోన్</string>
+    <string name="farm_name_field">🌾 పొలం పేరు</string>
+    <string name="farmer_address_field">🏠 రైతు చిరునామా</string>
+    <string name="location_type_field">📍 లొకేషన్ రకం</string>
+    <string name="order_received_field">🕒 ఆర్డర్ స్వీకరించబడింది</string>
+    <string name="coordinates_field">🌐 కోఆర్డినేట్‌లు</string>
+    <string name="navigate_to_farm_btn">📍 పొలానికి నావిగేట్ చేయండి</string>
+    <string name="job_details_title">🌾 జాబ్ వివరాలు</string>
+    <string name="step_requested">అభ్యర్థించారు</string>
+    <string name="step_accepted">అంగీకరించారు</string>
+    <string name="step_on_the_way">దారిలో ఉంది</string>
+    <string name="step_spraying">స్ప్రే చేస్తోంది</string>
+    <string name="step_done">పూర్తయింది</string>
+    <string name="booking_cancelled_label">❌ బుకింగ్ రద్దు చేయబడింది</string>
+    <string name="received_cash_btn">💰 నగదు అందుకున్నారు</string>
+    <string name="accept_btn">✅ అంగీకరించండి</string>
+    <string name="reject_btn">❌ తిరస్కరించండి</string>
+    <string name="update_job_status_title">📍 జాబ్ స్థితిని అప్‌డేట్ చేయండి</string>
+    <string name="add_photo_update_btn">📸 ఫోటో అప్‌డేట్ జోడించండి</string>
+    <string name="take_photo_share_desc">రైతుతో పంచుకోవడానికి ఫోటో తీయండి</string>
+    <string name="take_photo_btn">📷 ఫోటో తీయండి</string>
+    <string name="remove_photo_btn">🗑 తీసివేయండి</string>
+    <string name="uploading_photo_dots">ఫోటో అప్‌లోడ్ అవుతోంది...</string>
+    <string name="on_the_way_btn">🚗 దారిలో ఉంది</string>
+    <string name="start_spraying_btn">🚁 స్ప్రేయింగ్ ప్రారంభించండి</string>
+    <string name="mark_completed_btn">✅ పూర్తయినట్లు గుర్తించండి</string>
+    <string name="location_type_live_map">LIVE / MAP</string>
+
+    <string name="settings_title">⚙️ సెట్టింగ్‌లు</string>
+    <string name="appearance_label">రూపురేఖలు</string>
+    <string name="theme_light">☀️ లైట్</string>
+    <string name="theme_dark">🌙 డార్క్</string>
+    <string name="theme_device">📱 పరికర థీమ్‌ను ఉపయోగించండి</string>
+    <string name="font_size_label">ఫాంట్ పరిమాణం</string>
+    <string name="font_small">చిన్నది</string>
+    <string name="font_medium">మధ్యస్థం</string>
+    <string name="font_large">పెద్దది</string>
+    <string name="row_about_app">ℹ️  యాప్ గురించి</string>
+    <string name="row_help">❓  సహాయం</string>
+    <string name="row_delete_account">🗑️  ఖాతాను తొలగించండి</string>
+    <string name="settings_desc">సెట్టింగ్‌లు</string>
+
+    <string name="error_prefix">లోపం: %1$s</string>
+    <string name="deleted_msg">తొలగించబడింది</string>
+    <string name="booking_id_missing">బుకింగ్ ఐడీ లేదు</string>
+    <string name="photo_uploaded_msg">✅ ఫోటో అప్‌లోడ్ చేయబడింది!</string>
+    <string name="upload_failed_msg">అప్‌లోడ్ విఫలమైంది: %1$s</string>
+    <string name="status_updated_msg">✅ స్థితి: %1$s</string>
+    <string name="status_prefix">స్థితి: %1$s</string>
+    <string name="could_not_update_status">స్థితిని అప్‌డేట్ చేయలేకపోయాము. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="cash_payment_confirmed_msg">✅ నగదు చెల్లింపు నిర్ధారించబడింది</string>
+    <string name="could_not_confirm_payment">చెల్లింపును నిర్ధారించలేకపోయాము. మళ్లీ ప్రయత్నించండి.</string>
+    <string name="location_not_available">లొకేషన్ అందుబాటులో లేదు</string>
+    <string name="uploading_progress">అప్‌లోడ్ అవుతోంది... %1$d%%</string>
+    <string name="could_not_save_photo">ఫోటోను సేవ్ చేయలేకపోయాము: %1$s</string>
+
+    <string name="about_dsp_title">AgriSpray DSP గురించి</string>
+    <string name="about_dsp_message">AgriSpray — డ్రోన్ సర్వీస్ ప్రొవైడర్ యాప్\nవెర్షన్ 1.0\n\nస్ప్రే జాబ్‌లను నిర్వహించండి, ఆదాయాన్ని ట్రాక్ చేయండి, మరియు మీ డ్రోన్ సేవను బుక్ చేసే రైతులతో అనుసంధానంలో ఉండండి.\n\n© Superbee Aeronautics Pvt Ltd</string>
+    <string name="help_support_title">సహాయం &amp; మద్దతు</string>
+    <string name="help_support_message_dsp">జాబ్, చెల్లింపు, లేదా మీ ఖాతాకు సంబంధించి సహాయం కావాలా?\n\n📧 support@superbeeaeronautics.com\n📞 +91-XXXXXXXXXX\n\nమేము సాధారణంగా 24 గంటలలోపు స్పందిస్తాము.</string>
+    <string name="ok_action">సరే</string>
+    <string name="continue_action">కొనసాగించండి</string>
+    <string name="confirm_deletion_title">తొలగింపును నిర్ధారించండి</string>
+    <string name="type_delete_hint">నిర్ధారించడానికి DELETE అని టైప్ చేయండి</string>
+    <string name="type_delete_confirm">నిర్ధారించడానికి ఖచ్చితంగా DELETE అని టైప్ చేయండి</string>
+    <string name="delete_account_btn">ఖాతాను తొలగించండి</string>
+    <string name="delete_account_confirm_title">మీ ఖాతాను తొలగించాలా?</string>
+    <string name="delete_account_confirm_message_dsp">ఇది మీ ఆపరేటర్ ప్రొఫైల్ మరియు మీరు అందుకున్న రేటింగ్‌లను శాశ్వతంగా తొలగిస్తుంది. దీన్ని రద్దు చేయలేరు.</string>
+    <string name="deleting_account_msg">ఖాతా తొలగించబడుతోంది…</string>
+    <string name="could_not_delete_account">ఖాతాను తొలగించలేకపోయాము. మళ్లీ ప్రయత్నించండి.</string>
+
+    <string name="please_capture_location_first">దయచేసి ముందుగా మీ లొకేషన్‌ను క్యాప్చర్ చేయండి</string>
+    <string name="location_captured_success_msg">✅ లొకేషన్ విజయవంతంగా క్యాప్చర్ చేయబడింది!</string>
+    <string name="unable_get_location_enable">లొకేషన్‌ను పొందలేకపోయాము. లొకేషన్ సేవలను ఎనేబుల్ చేయండి.</string>
+    <string name="location_permission_required">లొకేషన్ అనుమతి అవసరం</string>
+</resources>

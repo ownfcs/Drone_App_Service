@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches the actual theme name used in values/themes.xml (the old
+         file used a different name, "Base.Theme.AgriSprayDSP", which meant
+         it was never actually applied). Note: most screens in this app use
+         hardcoded light colors directly in their layouts rather than theme
+         attributes, so this affects system-level chrome and bare native
+         widgets correctly, but individual screens won't visually go dark
+         until their layouts are converted to theme-aware colors. -->
+    <style name="Theme.AgriSprayDSP" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/orange_primary</item>
+        <item name="colorPrimaryDark">@color/orange_dark</item>
+        <item name="colorAccent">@color/green_success</item>
+        <item name="android:windowBackground">#121212</item>
+        <item name="android:statusBarColor">#1A0D00</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+    </style>
+</resources>

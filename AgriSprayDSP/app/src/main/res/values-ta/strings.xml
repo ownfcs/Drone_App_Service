@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgriSpray DSP</string>
+
+    <!-- Common -->
+    <string name="back">← பின்செல்</string>
+    <string name="save">சேமி</string>
+    <string name="cancel">ரத்து செய்</string>
+    <string name="logout">🚪 வெளியேறு</string>
+    <string name="loading">ஏற்றுகிறது…</string>
+    <string name="error">பிழை</string>
+    <string name="yes">ஆம்</string>
+    <string name="no">இல்லை</string>
+    <string name="delete">நீக்கு</string>
+    <string name="confirm">உறுதிப்படுத்து</string>
+    <string name="ok">சரி</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">துல்லியமான வேளாண் ட்ரோன்கள்</string>
+    <string name="dsp_operator_app">DSP இயக்குனர் பயன்பாடு</string>
+
+    <!-- Login -->
+    <string name="welcome">வரவேற்கிறோம், இயக்குனர்!</string>
+    <string name="enter_mobile">தொடர மொபைல் எண்ணை உள்ளிடுக</string>
+    <string name="send_otp">OTP அனுப்பு</string>
+    <string name="sending">அனுப்புகிறது…</string>
+    <string name="new_here_reg">இங்கே புதியவரா? DSP ஆக பதிவு செய்க</string>
+    <string name="hint_mobile_10">10 இலக்க மொபைல் எண்</string>
+    <string name="welcome_back">மீண்டும் வருக</string>
+    <string name="login_desc">உங்கள் தெளிப்பு வேலைகளை நிர்வகிக்க உள்நுழையவும்</string>
+    <string name="phone_number_label">தொலைபேசி எண்</string>
+    <string name="hint_mobile_placeholder">9999999999</string>
+
+    <!-- OTP -->
+    <string name="otp_verification">OTP சரிபார்ப்பு</string>
+    <string name="enter_otp">6 இலக்க OTP உள்ளிடுக</string>
+    <string name="verify_otp">OTP சரிபார்</string>
+    <string name="verifying">சரிபார்க்கிறது…</string>
+    <string name="resend_otp">OTP மீண்டும் அனுப்பு</string>
+    <string name="otp_sent">OTP அனுப்பப்பட்டது!</string>
+    <string name="otp_sent_to">OTP அனுப்பப்பட்டது: </string>
+    <string name="resend_in">மீண்டும் அனுப்ப இன்னும்: </string>
+    <string name="verification_title">சரிபார்ப்பு</string>
+    <string name="enter_6_digit_otp">6 இலக்க OTP-ஐ உள்ளிடவும்</string>
+    <string name="resend_in_secs">%d வினாடிகளில் மீண்டும் அனுப்பவும்</string>
+    <string name="hint_otp_placeholder">000000</string>
+    <string name="go_back_resend">← மீண்டும் அனுப்ப பின்செல்லவும்</string>
+    <string name="otp_sent_to_number">இந்த எண்ணிற்கு OTP அனுப்பப்பட்டது: %s</string>
+    <string name="enter_6_digit_error">6 இலக்க OTP-ஐ உள்ளிடவும்</string>
+    <string name="wrong_otp_error">தவறான OTP ❌</string>
+    <string name="login_success">உள்நுழைவு வெற்றி! ✅</string>
+
+    <!-- Registration -->
+    <string name="register_as_dsp">DSP ஆக பதிவு செய்க</string>
+    <string name="start_earning_with">AgriSpray உடன் சம்பாதிக்கத் தொடங்குங்கள்</string>
+    <string name="hint_biz_name">வணிகப் பெயர் (உதாரணம்: ராஜு ட்ரோன்கள்)</string>
+    <string name="hint_your_name">உங்கள் பெயர்</string>
+    <string name="hint_drone_mod">ட்ரோன் மாடல் (உதாரணம்: DJI T30)</string>
+    <string name="biz_location_star">📍 வணிக இருப்பிடம் *</string>
+    <string name="capture_location_btn">📍 என் இருப்பிடத்தைப் பிடிக்கவும்</string>
+    <string name="loc_captured_auto">✅ இருப்பிடம் தானாகவே பிடிக்கப்பட்டது</string>
+    <string name="register_as_dsp_btn">DSP ஆக பதிவு செய்க</string>
+    <string name="verify_reg_title">பதிவைச் சரிபார்க்கவும்</string>
+    <string name="verify_and_register">சரிபார்த்துப் பதிவு செய்க</string>
+
+    <!-- Bottom Nav -->
+    <string name="jobs">வேலைகள்</string>
+    <string name="weather">வானிலை</string>
+    <string name="profile">சுயவிவரம்</string>
+
+    <!-- Weather -->
+    <string name="weather_forecast">🌤️ வானிலை முன்னறிவிப்பு</string>
+    <string name="today">இன்று</string>
+    <string name="current">தற்போதைய</string>
+    <string name="high_label">அதிகபட்சம்: </string>
+    <string name="low_label">குறைந்தபட்சம்: </string>
+    <string name="book_spray_now">🚁 இப்போது தெளிப்பை பதிவு செய்யுங்கள்</string>
+    <string name="forecast_5day">5 நாள் முன்னறிவிப்பு</string>
+    <string name="checking_conditions">நிலைகளைச் சரிபார்க்கிறது...</string>
+    <string name="good_spray_now">✅ இப்போது தெளிப்பதற்கு உகந்த சூழல் உள்ளது!</string>
+    <string name="not_ideal_spray">⚠️ இப்போது தெளிப்பதற்கு ஏற்றதாக இல்லை</string>
+    <string name="good_for_spray">✅ தெளிப்பிற்கு நல்லது</string>
+    <string name="not_ideal">⚠️ உகந்தது அல்ல</string>
+    <string name="humidity_label_text">💧 ஈரப்பதம்: </string>
+    <string name="wind_label_text">🌬️ காற்று: </string>
+    <string name="feels_like_label">உணரப்படுவது </string>
+    <string name="weather_not_available">வானிலை தரவு கிடைக்கவில்லை</string>
+    <string name="check_internet">இணைய இணைப்பைச் சரிபார்க்கவும்</string>
+    <string name="error_loading_weather">❌ வானிலை ஏற்றுவதில் பிழை</string>
+
+    <!-- Jobs -->
+    <string name="all_bookings">🚁 அனைத்து முன்பதிவுகளும்</string>
+    <string name="tab_active">செயலில்</string>
+    <string name="tab_new">புதியது</string>
+    <string name="tab_history">வரலாறு</string>
+    <string name="no_new_bookings">புதிய முன்பதிவு கோரிக்கைகள் இல்லை</string>
+    <string name="no_active_jobs">இப்போது செயலில் வேலைகள் இல்லை</string>
+    <string name="no_history">இன்னும் முடிந்த வேலைகள் இல்லை</string>
+    <string name="tap_to_accept">ஏற்க/நிராகரிக்க தட்டுக →</string>
+    <string name="spray_assignments">தெளிப்பு பணிகள்</string>
+    <string name="manage_missions">உங்கள் ட்ரோன் பணிகளை நிர்வகிக்கவும்</string>
+    <string name="crop_upper">பயிர்</string>
+    <string name="acres_upper">ஏக்கர்</string>
+    <string name="date_upper">தேதி</string>
+
+    <!-- Booking Detail -->
+    <string name="booking_details">முன்பதிவு விவரங்கள்</string>
+    <string name="farmer_details">👨‍🌾 விவசாயி விவரங்கள்</string>
+    <string name="job_details">🌾 வேலை விவரங்கள்</string>
+    <string name="navigate_to_farm">🗺️ வயலுக்கு வழிகாட்டு</string>
+    <string name="update_job_status">📍 வேலை நிலையை புதுப்பி</string>
+    <string name="accept">✅ ஏற்கு</string>
+    <string name="reject">❌ நிராகரி</string>
+    <string name="on_the_way">🚗 வழியில் இருக்கிறேன்</string>
+    <string name="start_spraying">🚁 தெளித்தல் தொடங்கு</string>
+    <string name="mark_completed">✅ முடிந்தது என்று குறி</string>
+    <string name="take_photo">📷 புகைப்படம் எடு</string>
+    <string name="remove_photo">🗑 நீக்கு</string>
+    <string name="add_photo_update">📸 புகைப்பட புதுப்பிப்பு சேர்</string>
+    <string name="photo_share_hint">விவசாயியுடன் பகிர புகைப்படம் எடுக்கவும்</string>
+    <string name="uploading_photo">புகைப்படம் பதிவேற்றுகிறது…</string>
+    <string name="name_label">👤 பெயர்: </string>
+    <string name="phone_label">📞 தொலைபேசி: </string>
+    <string name="village_label">📍 </string>
+    <string name="farm_label">🌾 வயல்: </string>
+    <string name="crop_label">பயிர்: </string>
+    <string name="acres_label">ஏக்கர்: </string>
+    <string name="chemical_label">இரசாயனம்: </string>
+    <string name="date_label">தேதி: </string>
+    <string name="time_label">நேரம்: </string>
+    <string name="amount_label">தொகை: ₹</string>
+    <string name="status_label">நிலை: </string>
+    <string name="not_provided">வழங்கப்படவில்லை</string>
+
+    <!-- Status values -->
+    <string name="status_requested">கோரப்பட்டது</string>
+    <string name="status_confirmed">உறுதிப்படுத்தப்பட்டது</string>
+    <string name="status_on_way">வழியில் இருக்கிறேன்</string>
+    <string name="status_in_progress">நடைபெறுகிறது</string>
+    <string name="status_completed">முடிந்தது</string>
+    <string name="status_cancelled">ரத்து செய்யப்பட்டது</string>
+
+    <!-- Profile -->
+    <string name="dsp_operator">சுரேஷ் ட்ரோன் சேவைகள்</string>
+    <string name="phone_prefix">+91</string>
+    <string name="logout_confirm">வெளியேற விரும்புகிறீர்களா?</string>
+    <string name="select_language">🌐 மொழி தேர்ந்தெடு</string>
+    <string name="language_title">மொழி தேர்ந்தெடுக்கவும்</string>
+    <string name="choose_pref_lang">உங்களுக்கு விருப்பமான மொழியைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="business_details">வணிக விவரங்கள்</string>
+    <string name="business_name">வணிகப் பெயர்</string>
+    <string name="owner_name">உரிமையாளர் பெயர்</string>
+    <string name="mobile_number">மொபைல் எண்</string>
+    <string name="drone_model">ட்ரோன் மாடல்</string>
+    <string name="rate_per_acre">ஏக்கருக்கு விலை</string>
+    <string name="rate_per_acre_hint">ஏக்கருக்கு விலை (₹)</string>
+    <string name="edit_profile_upper">✍🏻 சுயவிவரத்தை மாற்றுக</string>
+    <string name="save_changes_upper">மாற்றங்களைச் சேமிக்கவும்</string>
+    <string name="rating">மதிப்பீடு</string>
+    <string name="jobs_count">வேலைகள்</string>
+    <string name="member_since">இருந்து</string>
+    <string name="change_language">மொழியை மாற்றவும்</string>
+    <string name="apply_language">மொழியைப் பயன்படுத்து</string>
+    <string name="n_a">N/A</string>
+    <string name="contact_info">தொடர்பு விவரங்கள்</string>
+    <string name="equipment_rates">உபகரணங்கள் மற்றும் கட்டணங்கள்</string>
+
+    <!-- Language names -->
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिंदी</string>
+    <string name="lang_telugu">తెలుగు</string>
+    <string name="lang_tamil">தமிழ்</string>
+    <string name="lang_odia">ଓଡ଼ିଆ</string>
+
+    <!-- Delete dialog -->
+    <string name="delete_record">பதிவை நீக்கு</string>
+    <string name="delete_confirm_msg">இந்த முன்பதிவை வரலாற்றிலிருந்து நீக்கவா?</string>
+    <string name="deleted_from_history">🗑 வரலாற்றிலிருந்து நீக்கப்பட்டது</string>
+
+    <!-- Photo messages -->
+    <string name="photo_uploaded">✅ புகைப்படம் பதிவேற்றப்பட்டது!</string>
+    <string name="photo_upload_failed">புகைப்பட பதிவேற்றம் தோல்வியடைந்தது</string>
+    <string name="camera_permission_needed">கேமரா அனுமதி தேவை</string>
+
+    <!-- Status update messages -->
+    <string name="status_updated">✅ நிலை: </string>
+    <string name="job_finished">வேலை முடிந்தது!</string>
+
+    <!-- GPS -->
+    <string name="gps_not_available">GPS கிடைக்கவில்லை. கிராமம் மூலம் தேடுகிறது.</string>
+
+    <!-- Powered by -->
+    <string name="powered_by">🐝 Superbee Aeronautics Pvt. Ltd. மூலம்</string>
+    <string name="company_location">விஜயநகரம், ஆந்திரப் பிரதேசம்</string>
+    <string name="precision_drone_tagline">துல்லியமான ட்ரோன் தெளிப்பு தீர்வுகள்</string>
+    <string name="powered_by_superbee">Superbee Aeronautics மூலம்</string>
+
+    <string name="choose_profile_photo">சுயவிவரப் புகைப்படத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="or_choose_avatar">அல்லது இயல்புநிலை அவதாரத்தைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="upload_your_photo">உங்கள் சொந்த புகைப்படத்தைப் பதிவேற்றவும்</string>
+
+    <string name="lang_name_english">English</string>
+    <string name="lang_native_english">English</string>
+    <string name="lang_name_hindi">Hindi</string>
+    <string name="lang_native_hindi">हिंदी</string>
+    <string name="lang_name_telugu">Telugu</string>
+    <string name="lang_native_telugu">తెలుగు</string>
+    <string name="lang_name_tamil">Tamil</string>
+    <string name="lang_native_tamil">தமிழ்</string>
+    <string name="lang_name_odia">Odia</string>
+    <string name="lang_native_odia">ଓଡ଼ିଆ</string>
+
+    <string name="splash_brand_name">AgriSpray</string>
+    <string name="dsp_operator_app_tagline">DSP ஆபரேட்டர் ஆப்</string>
+
+    <string name="booking_details_title">முன்பதிவு விவரங்கள்</string>
+    <string name="farmer_details_title">👨‍🌾 விவசாயி விவரங்கள்</string>
+    <string name="farmer_name_field">👤 விவசாயி பெயர்</string>
+    <string name="phone_field">☎️ தொலைபேசி</string>
+    <string name="farm_name_field">🌾 பண்ணை பெயர்</string>
+    <string name="farmer_address_field">🏠 விவசாயி முகவரி</string>
+    <string name="location_type_field">📍 இருப்பிட வகை</string>
+    <string name="order_received_field">🕒 ஆர்டர் பெறப்பட்டது</string>
+    <string name="coordinates_field">🌐 ஆயத்தொலைவுகள்</string>
+    <string name="navigate_to_farm_btn">📍 பண்ணைக்கு வழிசெலுத்தவும்</string>
+    <string name="job_details_title">🌾 பணி விவரங்கள்</string>
+    <string name="step_requested">கோரப்பட்டது</string>
+    <string name="step_accepted">ஏற்கப்பட்டது</string>
+    <string name="step_on_the_way">வழியில் உள்ளது</string>
+    <string name="step_spraying">தெளிக்கப்படுகிறது</string>
+    <string name="step_done">முடிந்தது</string>
+    <string name="booking_cancelled_label">❌ முன்பதிவு ரத்து செய்யப்பட்டது</string>
+    <string name="received_cash_btn">💰 பணம் பெறப்பட்டது</string>
+    <string name="accept_btn">✅ ஏற்றுக்கொள்</string>
+    <string name="reject_btn">❌ நிராகரி</string>
+    <string name="update_job_status_title">📍 பணி நிலையைப் புதுப்பிக்கவும்</string>
+    <string name="add_photo_update_btn">📸 புகைப்பட புதுப்பிப்பைச் சேர்</string>
+    <string name="take_photo_share_desc">விவசாயியுடன் பகிர புகைப்படம் எடுக்கவும்</string>
+    <string name="take_photo_btn">📷 புகைப்படம் எடு</string>
+    <string name="remove_photo_btn">🗑 அகற்று</string>
+    <string name="uploading_photo_dots">புகைப்படம் பதிவேற்றப்படுகிறது...</string>
+    <string name="on_the_way_btn">🚗 வழியில் உள்ளேன்</string>
+    <string name="start_spraying_btn">🚁 தெளிப்பதைத் தொடங்கு</string>
+    <string name="mark_completed_btn">✅ முடிந்ததாகக் குறி</string>
+    <string name="location_type_live_map">LIVE / MAP</string>
+
+    <string name="settings_title">⚙️ அமைப்புகள்</string>
+    <string name="appearance_label">தோற்றம்</string>
+    <string name="theme_light">☀️ வெளிர்</string>
+    <string name="theme_dark">🌙 அடர்</string>
+    <string name="theme_device">📱 சாதன தீமைப் பயன்படுத்தவும்</string>
+    <string name="font_size_label">எழுத்துரு அளவு</string>
+    <string name="font_small">சிறியது</string>
+    <string name="font_medium">நடுத்தரம்</string>
+    <string name="font_large">பெரியது</string>
+    <string name="row_about_app">ℹ️  ஆப் பற்றி</string>
+    <string name="row_help">❓  உதவி</string>
+    <string name="row_delete_account">🗑️  கணக்கை நீக்கு</string>
+    <string name="settings_desc">அமைப்புகள்</string>
+
+    <string name="error_prefix">பிழை: %1$s</string>
+    <string name="deleted_msg">நீக்கப்பட்டது</string>
+    <string name="booking_id_missing">முன்பதிவு ஐடி இல்லை</string>
+    <string name="photo_uploaded_msg">✅ புகைப்படம் பதிவேற்றப்பட்டது!</string>
+    <string name="upload_failed_msg">பதிவேற்றம் தோல்வியடைந்தது: %1$s</string>
+    <string name="status_updated_msg">✅ நிலை: %1$s</string>
+    <string name="status_prefix">நிலை: %1$s</string>
+    <string name="could_not_update_status">நிலையைப் புதுப்பிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="cash_payment_confirmed_msg">✅ பணக் கட்டணம் உறுதிசெய்யப்பட்டது</string>
+    <string name="could_not_confirm_payment">கட்டணத்தை உறுதிப்படுத்த முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+    <string name="location_not_available">இருப்பிடம் கிடைக்கவில்லை</string>
+    <string name="uploading_progress">பதிவேற்றப்படுகிறது... %1$d%%</string>
+    <string name="could_not_save_photo">புகைப்படத்தை சேமிக்க முடியவில்லை: %1$s</string>
+
+    <string name="about_dsp_title">AgriSpray DSP பற்றி</string>
+    <string name="about_dsp_message">AgriSpray — ட்ரோன் சேவை வழங்குநர் ஆப்\nபதிப்பு 1.0\n\nதெளிப்பு பணிகளை நிர்வகிக்கவும், வருமானத்தைக் கண்காணிக்கவும், உங்கள் ட்ரோன் சேவையை முன்பதிவு செய்யும் விவசாயிகளுடன் தொடர்பில் இருக்கவும்.\n\n© Superbee Aeronautics Pvt Ltd</string>
+    <string name="help_support_title">உதவி &amp; ஆதரவு</string>
+    <string name="help_support_message_dsp">பணி, கட்டணம் அல்லது உங்கள் கணக்கு குறித்து உதவி வேண்டுமா?\n\n📧 support@superbeeaeronautics.com\n📞 +91-XXXXXXXXXX\n\nநாங்கள் பொதுவாக 24 மணி நேரத்திற்குள் பதிலளிப்போம்.</string>
+    <string name="ok_action">சரி</string>
+    <string name="continue_action">தொடரவும்</string>
+    <string name="confirm_deletion_title">நீக்குதலை உறுதிப்படுத்தவும்</string>
+    <string name="type_delete_hint">உறுதிப்படுத்த DELETE என தட்டச்சு செய்யவும்</string>
+    <string name="type_delete_confirm">உறுதிப்படுத்த சரியாக DELETE என தட்டச்சு செய்யவும்</string>
+    <string name="delete_account_btn">கணக்கை நீக்கு</string>
+    <string name="delete_account_confirm_title">உங்கள் கணக்கை நீக்கவா?</string>
+    <string name="delete_account_confirm_message_dsp">இது உங்கள் ஆபரேட்டர் சுயவிவரம் மற்றும் நீங்கள் பெற்ற மதிப்பீடுகளை நிரந்தரமாக நீக்கும். இதை மீட்டெடுக்க முடியாது.</string>
+    <string name="deleting_account_msg">கணக்கு நீக்கப்படுகிறது…</string>
+    <string name="could_not_delete_account">கணக்கை நீக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.</string>
+
+    <string name="please_capture_location_first">முதலில் உங்கள் இருப்பிடத்தைப் பிடிக்கவும்</string>
+    <string name="location_captured_success_msg">✅ இருப்பிடம் வெற்றிகரமாகப் பிடிக்கப்பட்டது!</string>
+    <string name="unable_get_location_enable">இருப்பிடத்தைப் பெற முடியவில்லை. இருப்பிட சேவைகளை இயக்கவும்.</string>
+    <string name="location_permission_required">இருப்பிட அனுமதி தேவை</string>
+</resources>

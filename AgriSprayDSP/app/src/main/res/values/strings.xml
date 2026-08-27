@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AgriSpray DSP</string>
+
+    <!-- Common -->
+    <string name="back">← Back</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="logout">🚪 Logout</string>
+    <string name="loading">Loading…</string>
+    <string name="choose_profile_photo">Choose a profile photo</string>
+    <string name="upload_your_photo">Upload your own photo</string>
+    <string name="or_choose_avatar">Or pick a default avatar</string>
+    <string name="error">Error</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="delete">Delete</string>
+    <string name="confirm">Confirm</string>
+    <string name="ok">OK</string>
+
+    <!-- Splash -->
+    <string name="splash_tagline">Precision Agriculture Drones</string>
+    <string name="dsp_operator_app">DSP Operator App</string>
+
+    <!-- Login -->
+    <string name="welcome">Welcome, Operator!</string>
+    <string name="enter_mobile">Enter your mobile number to continue</string>
+    <string name="send_otp">Send OTP</string>
+    <string name="sending">Sending…</string>
+    <string name="new_here_reg">New here? Register as DSP</string>
+    <string name="hint_mobile_10">10-digit mobile number</string>
+    <string name="welcome_back">Welcome Back</string>
+    <string name="login_desc">Login to manage your spray jobs</string>
+    <string name="phone_number_label">Phone Number</string>
+    <string name="hint_mobile_placeholder">9999999999</string>
+
+    <!-- OTP -->
+    <string name="otp_verification">OTP Verification</string>
+    <string name="enter_otp">Enter 6-digit OTP</string>
+    <string name="verify_otp">Verify OTP</string>
+    <string name="verifying">Verifying…</string>
+    <string name="resend_otp">Resend OTP</string>
+    <string name="otp_sent">OTP sent!</string>
+    <string name="otp_sent_to">OTP sent to </string>
+    <string name="resend_in">Resend in </string>
+    <string name="verification_title">Verification</string>
+    <string name="enter_6_digit_otp">Enter 6-digit OTP</string>
+    <string name="resend_in_secs">Resend OTP in %ds</string>
+    <string name="hint_otp_placeholder">000000</string>
+    <string name="go_back_resend">← Go back to resend</string>
+    <string name="otp_sent_to_number">OTP sent to %s</string>
+    <string name="enter_6_digit_error">Enter 6-digit OTP</string>
+    <string name="wrong_otp_error">Wrong OTP ❌</string>
+    <string name="login_success">Login successful! ✅</string>
+
+    <!-- Registration -->
+    <string name="register_as_dsp">Register as DSP</string>
+    <string name="start_earning_with">Start earning with AgriSpray</string>
+    <string name="hint_biz_name">Business Name (e.g. Raju Drones)</string>
+    <string name="hint_your_name">Your Name</string>
+    <string name="hint_drone_mod">Drone Model (e.g. DJI T30)</string>
+    <string name="biz_location_star">📍 Business Location *</string>
+    <string name="capture_location_btn">📍 Capture My Location</string>
+    <string name="loc_captured_auto">✅ Location captured automatically</string>
+    <string name="register_as_dsp_btn">Register as DSP</string>
+    <string name="verify_reg_title">Verify Registration</string>
+    <string name="verify_and_register">VERIFY &amp; REGISTER</string>
+
+    <!-- Bottom Nav -->
+    <string name="jobs">Jobs</string>
+    <string name="weather">Weather</string>
+    <string name="profile">Profile</string>
+
+    <!-- Weather -->
+    <string name="weather_forecast">🌤️ Weather Forecast</string>
+    <string name="today">Today</string>
+    <string name="current">Current</string>
+    <string name="high_label">H: </string>
+    <string name="low_label">L: </string>
+    <string name="book_spray_now">🚁 Book a Spray Now</string>
+    <string name="forecast_5day">5-Day Forecast</string>
+    <string name="checking_conditions">Checking conditions...</string>
+    <string name="good_spray_now">✅ Good conditions for spraying now!</string>
+    <string name="not_ideal_spray">⚠️ Not ideal for spraying right now</string>
+    <string name="good_for_spray">✅ Good for spray</string>
+    <string name="not_ideal">⚠️ Not ideal</string>
+    <string name="humidity_label_text">💧 Humidity: </string>
+    <string name="wind_label_text">🌬️ Wind: </string>
+    <string name="feels_like_label">Feels like </string>
+    <string name="weather_not_available">Weather data not available</string>
+    <string name="check_internet">Check internet connection</string>
+    <string name="error_loading_weather">❌ Error loading weather</string>
+
+    <!-- Jobs -->
+    <string name="all_bookings">🚁 All Bookings</string>
+    <string name="tab_active">Active</string>
+    <string name="tab_new">New</string>
+    <string name="tab_history">History</string>
+    <string name="no_new_bookings">No new booking requests</string>
+    <string name="no_active_jobs">No active jobs right now</string>
+    <string name="no_history">No completed jobs yet</string>
+    <string name="tap_to_accept">Tap to Accept / Reject →</string>
+    <string name="spray_assignments">Spray Assignments</string>
+    <string name="manage_missions">Manage your drone missions</string>
+    <string name="crop_upper">CROP</string>
+    <string name="acres_upper">ACRES</string>
+    <string name="date_upper">DATE</string>
+
+    <!-- Booking Detail -->
+    <string name="booking_details">Booking Details</string>
+    <string name="farmer_details">👨‍🌾 Farmer Details</string>
+    <string name="job_details">🌾 Job Details</string>
+    <string name="navigate_to_farm">🗺️ Navigate to Farm</string>
+    <string name="update_job_status">📍 Update Job Status</string>
+    <string name="accept">✅ Accept</string>
+    <string name="reject">❌ Reject</string>
+    <string name="on_the_way">🚗 On The Way</string>
+    <string name="start_spraying">🚁 Start Spraying</string>
+    <string name="mark_completed">✅ Mark Completed</string>
+    <string name="take_photo">📷 Take Photo</string>
+    <string name="remove_photo">🗑 Remove</string>
+    <string name="add_photo_update">📸 Add Photo Update</string>
+    <string name="photo_share_hint">Take a photo to share with farmer</string>
+    <string name="uploading_photo">Uploading photo…</string>
+    <string name="name_label">👤 Name: </string>
+    <string name="phone_label">📞 Phone: </string>
+    <string name="village_label">📍 </string>
+    <string name="farm_label">🌾 Farm: </string>
+    <string name="crop_label">Crop: </string>
+    <string name="acres_label">Acres: </string>
+    <string name="chemical_label">Chemical: </string>
+    <string name="date_label">Date: </string>
+    <string name="time_label">Time: </string>
+    <string name="amount_label">Amount: ₹</string>
+    <string name="status_label">Status: </string>
+    <string name="not_provided">Not provided</string>
+
+    <!-- Status values -->
+    <string name="status_requested">REQUESTED</string>
+    <string name="status_confirmed">CONFIRMED</string>
+    <string name="status_on_way">ON THE WAY</string>
+    <string name="status_in_progress">IN PROGRESS</string>
+    <string name="status_completed">COMPLETED</string>
+    <string name="status_cancelled">CANCELLED</string>
+
+    <!-- Profile -->
+    <string name="dsp_operator">Suresh Drones Services</string>
+    <string name="phone_prefix">+91</string>
+    <string name="logout_confirm">Are you sure you want to logout?</string>
+    <string name="select_language"> Select Language</string>
+    <string name="language_title">Select Language</string>
+    <string name="choose_pref_lang">Choose your preferred language</string>
+    <string name="business_details">Business Details</string>
+    <string name="business_name">Business Name</string>
+    <string name="owner_name">Owner Name</string>
+    <string name="mobile_number">Mobile Number</string>
+    <string name="drone_model">Drone Model</string>
+    <string name="rate_per_acre">Rate per Acre</string>
+    <string name="rate_per_acre_hint">Rate per Acre (₹)</string>
+    <string name="edit_profile_upper">✍🏻 EDIT PROFILE</string>
+    <string name="save_changes_upper">SAVE CHANGES</string>
+    <string name="rating">Rating</string>
+    <string name="jobs_count">Jobs</string>
+    <string name="member_since">Since</string>
+    <string name="change_language">Change Language</string>
+    <string name="apply_language">Apply Language</string>
+    <string name="n_a">N/A</string>
+    <string name="contact_info">Contact Information</string>
+    <string name="equipment_rates">Equipment &amp; Rates</string>
+
+    <!-- Language names -->
+    <string name="lang_english">English</string>
+    <string name="lang_hindi">हिंदी</string>
+    <string name="lang_telugu">తెలుగు</string>
+    <string name="lang_tamil">தமிழ்</string>
+    <string name="lang_odia">ଓଡ଼ିଆ</string>
+
+    <!-- Delete dialog -->
+    <string name="delete_record">Delete Record</string>
+    <string name="delete_confirm_msg">Delete this booking from history?</string>
+    <string name="deleted_from_history">🗑 Deleted from history</string>
+
+    <!-- Photo messages -->
+    <string name="photo_uploaded">✅ Photo uploaded!</string>
+    <string name="photo_upload_failed">Photo upload failed</string>
+    <string name="camera_permission_needed">Camera permission needed</string>
+
+    <!-- Status update messages -->
+    <string name="status_updated">✅ Status: </string>
+    <string name="job_finished">Job finished!</string>
+
+    <!-- GPS -->
+    <string name="gps_not_available">GPS not available. Searching by village.</string>
+
+    <!-- Powered by -->
+    <string name="powered_by">🐝 Powered by Superbee Aeronautics Pvt. Ltd.</string>
+    <string name="company_location">Vizianagaram, Andhra Pradesh</string>
+    <string name="precision_drone_tagline">Precision Drone Spraying Solutions</string>
+    <string name="powered_by_superbee">Powered by Superbee Aeronautics</string>
+
+    <!-- Language picker -->
+    <string name="lang_name_english">English</string>
+    <string name="lang_native_english">English</string>
+    <string name="lang_name_hindi">Hindi</string>
+    <string name="lang_native_hindi">हिंदी</string>
+    <string name="lang_name_telugu">Telugu</string>
+    <string name="lang_native_telugu">తెలుగు</string>
+    <string name="lang_name_tamil">Tamil</string>
+    <string name="lang_native_tamil">தமிழ்</string>
+    <string name="lang_name_odia">Odia</string>
+    <string name="lang_native_odia">ଓଡ଼ିଆ</string>
+
+    <!-- Splash -->
+    <string name="splash_brand_name">AgriSpray</string>
+    <string name="dsp_operator_app_tagline">DSP Operator App</string>
+
+    <!-- Booking detail -->
+    <string name="booking_details_title">Booking Details</string>
+    <string name="farmer_details_title">👨‍🌾 Farmer Details</string>
+    <string name="farmer_name_field">👤 Farmer Name</string>
+    <string name="phone_field">☎️ Phone</string>
+    <string name="farm_name_field">🌾 Farm Name</string>
+    <string name="farmer_address_field">🏠 Farmer Address</string>
+    <string name="location_type_field">📍 Location Type</string>
+    <string name="order_received_field">🕒 Order Received</string>
+    <string name="coordinates_field">🌐 Coordinates</string>
+    <string name="navigate_to_farm_btn">📍 NAVIGATE TO FARM</string>
+    <string name="job_details_title">🌾 Job Details</string>
+    <string name="step_requested">Requested</string>
+    <string name="step_accepted">Accepted</string>
+    <string name="step_on_the_way">On the way</string>
+    <string name="step_spraying">Spraying</string>
+    <string name="step_done">Done</string>
+    <string name="booking_cancelled_label">❌ Booking Cancelled</string>
+    <string name="received_cash_btn">💰 Received Cash</string>
+    <string name="accept_btn">✅ Accept</string>
+    <string name="reject_btn">❌ Reject</string>
+    <string name="update_job_status_title">📍 Update Job Status</string>
+    <string name="add_photo_update_btn">📸 Add Photo Update</string>
+    <string name="take_photo_share_desc">Take a photo to share with farmer</string>
+    <string name="take_photo_btn">📷 Take Photo</string>
+    <string name="remove_photo_btn">🗑 Remove</string>
+    <string name="uploading_photo_dots">Uploading photo...</string>
+    <string name="on_the_way_btn">🚗 On The Way</string>
+    <string name="start_spraying_btn">🚁 Start Spraying</string>
+    <string name="mark_completed_btn">✅ Mark Completed</string>
+    <string name="location_type_live_map">LIVE / MAP</string>
+
+    <!-- Settings dialog -->
+    <string name="settings_title">⚙️ Settings</string>
+    <string name="appearance_label">Appearance</string>
+    <string name="theme_light">☀️ Light</string>
+    <string name="theme_dark">🌙 Dark</string>
+    <string name="theme_device">📱 Use device theme</string>
+    <string name="font_size_label">FONT SIZE</string>
+    <string name="font_small">Small</string>
+    <string name="font_medium">Medium</string>
+    <string name="font_large">Large</string>
+    <string name="row_about_app">ℹ️  About App</string>
+    <string name="row_help">❓  Help</string>
+    <string name="row_delete_account">🗑️  Delete Account</string>
+    <string name="settings_desc">Settings</string>
+
+    <!-- Toast / error messages -->
+    <string name="error_prefix">Error: %1$s</string>
+    <string name="deleted_msg">Deleted</string>
+    <string name="booking_id_missing">Booking ID missing</string>
+    <string name="photo_uploaded_msg">✅ Photo uploaded!</string>
+    <string name="upload_failed_msg">Upload failed: %1$s</string>
+    <string name="status_updated_msg">✅ Status: %1$s</string>
+    <string name="status_prefix">Status: %1$s</string>
+    <string name="could_not_update_status">Could not update status. Try again.</string>
+    <string name="cash_payment_confirmed_msg">✅ Cash payment confirmed</string>
+    <string name="could_not_confirm_payment">Could not confirm payment. Try again.</string>
+    <string name="location_not_available">Location not available</string>
+    <string name="uploading_progress">Uploading... %1$d%%</string>
+    <string name="could_not_save_photo">Could not save photo: %1$s</string>
+
+    <!-- Dialogs -->
+    <string name="about_dsp_title">About AgriSpray DSP</string>
+    <string name="about_dsp_message">AgriSpray — Drone Service Provider App\nVersion 1.0\n\nManage spray jobs, track earnings, and stay connected with farmers who book your drone service.\n\n© Superbee Aeronautics Pvt Ltd</string>
+    <string name="help_support_title">Help &amp; Support</string>
+    <string name="help_support_message_dsp">Need help with a job, payment, or your account?\n\n📧 support@superbeeaeronautics.com\n📞 +91-XXXXXXXXXX\n\nWe usually respond within 24 hours.</string>
+    <string name="ok_action">OK</string>
+    <string name="continue_action">Continue</string>
+    <string name="confirm_deletion_title">Confirm deletion</string>
+    <string name="type_delete_hint">Type DELETE to confirm</string>
+    <string name="type_delete_confirm">Type DELETE exactly to confirm</string>
+    <string name="delete_account_btn">Delete Account</string>
+    <string name="delete_account_confirm_title">Delete your account?</string>
+    <string name="delete_account_confirm_message_dsp">This permanently deletes your operator profile and ratings you\'ve received. This cannot be undone.</string>
+    <string name="deleting_account_msg">Deleting account…</string>
+    <string name="could_not_delete_account">Could not delete account. Try again.</string>
+
+    <!-- DSP registration -->
+    <string name="please_capture_location_first">Please capture your location first</string>
+    <string name="location_captured_success_msg">✅ Location captured successfully!</string>
+    <string name="unable_get_location_enable">Unable to get location. Enable location services.</string>
+    <string name="location_permission_required">Location permission required</string>
+</resources>

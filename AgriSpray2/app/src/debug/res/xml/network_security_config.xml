@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug-only: allows cleartext HTTP to any host so local dev works
+     regardless of which LAN IP the backend machine currently has.
+     This file is only packaged into debug builds and never ships in release. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

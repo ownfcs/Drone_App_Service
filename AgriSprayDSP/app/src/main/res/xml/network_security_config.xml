@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Release/production config: no cleartext anywhere. The permissive
+     dev-only version lives in src/debug/res/xml/ and is never packaged
+     into a release build. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

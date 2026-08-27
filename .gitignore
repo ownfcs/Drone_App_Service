@@ -1,0 +1,47 @@
+# ==============================
+# Database
+# ==============================
+my_database.sql
+*.sql
+
+# ==============================
+# Android / Gradle
+# ==============================
+.gradle/
+build/
+*/build/
+local.properties
+*.apk
+*.aab
+
+# ==============================
+# Maven
+# ==============================
+target/
+*/target/
+
+# ==============================
+# IDE
+# ==============================
+.idea/
+*.iml
+
+# ==============================
+# Environment / configuration
+# ==============================
+.env
+*.env
+application-local.properties
+application-prod.properties
+
+# ==============================
+# Credentials / secrets
+# ==============================
+service-account.json
+google-services.json
+
+# ==============================
+# OS
+# ==============================
+.DS_Store
+Thumbs.db

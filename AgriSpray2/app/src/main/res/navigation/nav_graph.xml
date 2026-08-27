@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.agrispray.farmer.HomeFragment"
+        android:label="Home"/>
+
+    <fragment
+        android:id="@+id/weatherFragment"
+        android:name="com.agrispray.farmer.WeatherFragment"
+        android:label="Weather"/>
+
+    <fragment
+        android:id="@+id/bookingsFragment"
+        android:name="com.agrispray.farmer.BookingsFragment"
+        android:label="Bookings"/>
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.agrispray.farmer.ProfileFragment"
+        android:label="Profile"/>
+
+</navigation>

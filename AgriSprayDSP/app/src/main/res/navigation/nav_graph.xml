@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/jobsFragment">
+
+    <fragment
+        android:id="@+id/jobsFragment"
+        android:name="com.agrispray.dsp.JobsFragment"
+        android:label="@string/jobs"/>
+    <fragment
+        android:id="@+id/weatherFragment"
+        android:name="com.agrispray.dsp.WeatherFragment"
+        android:label="@string/weather"/>
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.agrispray.dsp.ProfileFragment"
+        android:label="@string/profile"/>
+
+</navigation>

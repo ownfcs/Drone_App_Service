@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="time_slots_array">
+        <item>ସମୟ ସ୍ଲଟ୍ ବାଛନ୍ତୁ</item>
+        <item>ସକାଳ ୬:୦୦ - ସକାଳ ୮:୦୦</item>
+        <item>ସକାଳ ୮:୦୦ - ସକାଳ ୧୦:୦୦</item>
+        <item>ସକାଳ ୧୦:୦୦ - ମଧ୍ୟାହ୍ନ ୧୨:୦୦</item>
+        <item>ଅପରାହ୍ନ ୨:୦୦ - ସନ୍ଧ୍ୟା ୪:୦୦</item>
+        <item>ସନ୍ଧ୍ୟା ୪:୦୦ - ସନ୍ଧ୍ୟା ୬:୦୦</item>
+    </string-array>
+
+    <string-array name="districts_telangana">
+        <item>ଜିଲ୍ଲା ବାଛନ୍ତୁ</item>
+        <item>ଆଦିଲାବାଦ</item>
+        <item>ଭଦ୍ରାଦ୍ରି କୋଠାଗୁଡେମ</item>
+        <item>ହାଇଦ୍ରାବାଦ</item>
+        <item>ଜଗତିଆଲ</item>
+        <item>ଜନଗାଓଁ</item>
+        <item>ଜୟଶଙ୍କର ଭୂପାଳପଲ୍ଲୀ</item>
+        <item>ଯୋଗୁଲାମ୍ବା ଗଡୱାଲ</item>
+        <item>କାମାରେଡ୍ଡୀ</item>
+        <item>କରିମନଗର</item>
+        <item>ଖମ୍ମାମ</item>
+        <item>କୁମୁରାମ ଭୀମ</item>
+        <item>ମହବୁବାବାଦ</item>
+        <item>ମହବୁବନଗର</item>
+        <item>ମାଞ୍ଚେରିଆଲ</item>
+        <item>ମେଦକ</item>
+        <item>ମେଡଚଲ ମାଲକାଜଗିରି</item>
+        <item>ମୁଲୁଗୁ</item>
+        <item>ନାଗରକୁର୍ଣ୍ଣୁଲ</item>
+        <item>ନଲଗୋଣ୍ଡା</item>
+        <item>ନାରାୟଣପେଟ</item>
+        <item>ନିର୍ମଳ</item>
+        <item>ନିଜାମାବାଦ</item>
+        <item>ପେଦ୍ଦାପଲ୍ଲୀ</item>
+        <item>ରାଜନ୍ନା ସିରିସିଲା</item>
+        <item>ରଙ୍ଗାରେଡ୍ଡୀ</item>
+        <item>ସାଙ୍ଗାରେଡ୍ଡୀ</item>
+        <item>ସିଦ୍ଦିପେଟ</item>
+        <item>ସୂର୍ଯ୍ୟାପେଟ</item>
+        <item>ବିକାରାବାଦ</item>
+        <item>ୱାନାପାର୍ଥୀ</item>
+        <item>ୱାରଙ୍ଗଲ ଗ୍ରାମୀଣ</item>
+        <item>ୱାରଙ୍ଗଲ ସହରାଞ୍ଚଳ</item>
+        <item>ୟାଦାଦ୍ରି ଭୁବନଗିରି</item>
+    </string-array>
+
+    <string-array name="districts_andhra">
+        <item>ଜିଲ୍ଲା ବାଛନ୍ତୁ</item>
+        <item>ଅନକାପଲ୍ଲୀ</item>
+        <item>ଅନନ୍ତପୁର</item>
+        <item>ବାପଟଲା</item>
+        <item>ଚିତ୍ତୁର</item>
+        <item>ପୂର୍ବ ଗୋଦାବରୀ</item>
+        <item>ଏଲୁରୁ</item>
+        <item>ଗୁଣ୍ଟୁର</item>
+        <item>କାକିନାଡା</item>
+        <item>କୋନାସୀମା</item>
+        <item>କ୍ରିଷ୍ଣା</item>
+        <item>କର୍ଣ୍ଣୁଲ</item>
+        <item>ମାନ୍ୟମ</item>
+        <item>ଏନ ଟି ରାମାରାଓ</item>
+        <item>ନନ୍ଦିଆଲ</item>
+        <item>ନେଲୋର</item>
+        <item>ପଲନାଡୁ</item>
+        <item>ପ୍ରକାଶମ</item>
+        <item>ଶ୍ରୀ ବାଲାଜୀ</item>
+        <item>ଶ୍ରୀ ସତ୍ୟ ସାଇ</item>
+        <item>ଶ୍ରୀକାକୁଲମ</item>
+        <item>ତିରୁପତି</item>
+        <item>ବିଶାଖାପାଟଣା</item>
+        <item>ବିଜୟନଗରମ</item>
+        <item>ପଶ୍ଚିମ ଗୋଦାବରୀ</item>
+        <item>ୱାଇଏସଆର କାଡାପା</item>
+    </string-array>
+
+    <string-array name="districts_odisha">
+        <item>ଜିଲ୍ଲା ବାଛନ୍ତୁ</item>
+        <item>ଅନୁଗୋଳ</item>
+        <item>ବଲାଙ୍ଗୀର</item>
+        <item>ବାଲେଶ୍ୱର</item>
+        <item>ବରଗଡ଼</item>
+        <item>ଭଦ୍ରକ</item>
+        <item>ବୌଦ୍ଧ</item>
+        <item>କଟକ</item>
+        <item>ଦେବଗଡ଼</item>
+        <item>ଢେଙ୍କାନାଳ</item>
+        <item>ଗଜପତି</item>
+        <item>ଗଞ୍ଜାମ</item>
+        <item>ଜଗତସିଂହପୁର</item>
+        <item>ଯାଜପୁର</item>
+        <item>ଝାରସୁଗୁଡ଼ା</item>
+        <item>କଳାହାଣ୍ଡି</item>
+        <item>କନ୍ଧମାଳ</item>
+        <item>କେନ୍ଦ୍ରପଡ଼ା</item>
+        <item>କେନ୍ଦୁଝର</item>
+        <item>ଖୋର୍ଦ୍ଧା</item>
+        <item>କୋରାପୁଟ</item>
+        <item>ମାଲକାନଗିରି</item>
+        <item>ମୟୂରଭଞ୍ଜ</item>
+        <item>ନବରଙ୍ଗପୁର</item>
+        <item>ନୟାଗଡ଼</item>
+        <item>ନୁଆପଡ଼ା</item>
+        <item>ପୁରୀ</item>
+        <item>ରାୟଗଡ଼ା</item>
+        <item>ସମ୍ବଲପୁର</item>
+        <item>ସୁବର୍ଣ୍ଣପୁର</item>
+        <item>ସୁନ୍ଦରଗଡ଼</item>
+    </string-array>
+</resources>
