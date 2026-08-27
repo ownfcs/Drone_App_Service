@@ -50,6 +50,17 @@ public class Payment {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
+    // Settlement between the company and the DSP for this transaction's
+    // commission split. For "Online" payments the company holds the money
+    // and owes the DSP their share; for "Cash" payments the DSP holds the
+    // money and owes the company its commission. PENDING until someone
+    // marks it settled from the admin dashboard.
+    @Column(name = "settlement_status")
+    private String settlementStatus = "PENDING";
+
+    @Column(name = "settled_at")
+    private LocalDateTime settledAt;
+
     public Payment() {}
 
     // Getters and Setters
@@ -104,5 +115,16 @@ public class Payment {
     public void setCreatedAt(Long createdAtMillis) {
         this.createdAt = createdAtMillis == null ? null
                 : LocalDateTime.ofInstant(Instant.ofEpochMilli(createdAtMillis), ZoneOffset.UTC);
+    }
+
+    public String getSettlementStatus() { return settlementStatus; }
+    public void setSettlementStatus(String settlementStatus) { this.settlementStatus = settlementStatus; }
+
+    public Long getSettledAt() {
+        return settledAt == null ? null : settledAt.toInstant(ZoneOffset.UTC).toEpochMilli();
+    }
+    public void setSettledAt(Long settledAtMillis) {
+        this.settledAt = settledAtMillis == null ? null
+                : LocalDateTime.ofInstant(Instant.ofEpochMilli(settledAtMillis), ZoneOffset.UTC);
     }
 }

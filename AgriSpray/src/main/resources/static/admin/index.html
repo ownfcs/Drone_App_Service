@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AgriSpray — Transactions & Settlements</title>
+<style>
+  :root {
+    --bg: #f4f6f5;
+    --surface: #ffffff;
+    --border: #e2e6e4;
+    --text: #1c231f;
+    --text-muted: #616b64;
+    --accent: #2f7d4f;
+    --accent-weak: #e6f2ea;
+    --online: #2f6fed;
+    --online-weak: #e8effe;
+    --cash: #b8791f;
+    --cash-weak: #fbf0dd;
+    --danger: #c1422f;
+    --danger-weak: #fbeae7;
+    --shadow: 0 1px 2px rgba(20, 30, 24, 0.06), 0 1px 8px rgba(20, 30, 24, 0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #141815;
+      --surface: #1c211d;
+      --border: #2b322c;
+      --text: #eef1ee;
+      --text-muted: #9aa39c;
+      --accent: #57b884;
+      --accent-weak: #1c2f24;
+      --online: #7aa2ff;
+      --online-weak: #1c2440;
+      --cash: #e0ac52;
+      --cash-weak: #332612;
+      --danger: #e58978;
+      --danger-weak: #3a2019;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 10px rgba(0, 0, 0, 0.25);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  #login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  #login .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 32px;
+    width: 100%;
+    max-width: 360px;
+  }
+  #login h1 { font-size: 18px; margin: 0 0 4px; }
+  #login p { color: var(--text-muted); font-size: 13px; margin: 0 0 20px; }
+  input[type="password"], input[type="text"], select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    font-size: 14px;
+  }
+  button {
+    cursor: pointer;
+    font-size: 14px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    padding: 10px 16px;
+    font-weight: 600;
+  }
+  button.primary { background: var(--accent); color: white; margin-top: 14px; width: 100%; }
+  button.ghost { background: transparent; border-color: var(--border); color: var(--text); }
+  button.small { padding: 6px 10px; font-size: 12px; }
+  #login .error { color: var(--danger); font-size: 13px; margin-top: 10px; min-height: 16px; }
+
+  #app { display: none; max-width: 1180px; margin: 0 auto; padding: 24px 20px 60px; }
+  header.top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  header.top h1 { font-size: 20px; margin: 0; }
+  header.top .sub { color: var(--text-muted); font-size: 13px; }
+  header.top .actions { display: flex; gap: 8px; align-items: center; }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow);
+  }
+  .card .label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .04em; }
+  .card .value { font-size: 24px; font-weight: 700; margin-top: 6px; }
+  .card .hint { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+  .card.accent .value { color: var(--accent); }
+  .card.cash .value { color: var(--cash); }
+  .card.online .value { color: var(--online); }
+
+  section { margin-bottom: 32px; }
+  section h2 { font-size: 15px; margin: 0 0 12px; }
+
+  .table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow-x: auto;
+    box-shadow: var(--shadow);
+  }
+  table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 13px; }
+  th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th { color: var(--text-muted); font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: .03em; }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--accent-weak); }
+
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .badge.online { background: var(--online-weak); color: var(--online); }
+  .badge.cash { background: var(--cash-weak); color: var(--cash); }
+  .badge.pending { background: var(--danger-weak); color: var(--danger); }
+  .badge.settled { background: var(--accent-weak); color: var(--accent); }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .filters select, .filters input { width: auto; min-width: 140px; }
+
+  .empty { padding: 30px; text-align: center; color: var(--text-muted); font-size: 13px; }
+  .muted { color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<div id="login">
+  <div class="card">
+    <h1>Admin access</h1>
+    <p>Enter the dashboard token to view DSP transactions and settlements.</p>
+    <input type="password" id="tokenInput" placeholder="Admin token" autocomplete="off" />
+    <button class="primary" id="loginBtn">Unlock dashboard</button>
+    <div class="error" id="loginError"></div>
+  </div>
+</div>
+
+<div id="app">
+  <header class="top">
+    <div>
+      <h1>Transactions & Settlements</h1>
+      <div class="sub" id="todayLabel"></div>
+    </div>
+    <div class="actions">
+      <button class="ghost small" id="refreshBtn">Refresh</button>
+      <button class="ghost small" id="logoutBtn">Log out</button>
+    </div>
+  </header>
+
+  <div class="cards" id="summaryCards"></div>
+
+  <section>
+    <h2>Per-DSP settlement</h2>
+    <div class="table-wrap">
+      <table id="dspTable">
+        <thead>
+          <tr>
+            <th>DSP</th><th>Orders</th><th>Online total</th><th>Cash total</th>
+            <th>DSP owes company (cash)</th><th>Company owes DSP (online)</th><th>Pending</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty" id="dspEmpty" style="display:none;">No settlement data yet.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Transactions</h2>
+    <div class="filters">
+      <select id="fMethod">
+        <option value="">All methods</option>
+        <option value="Online">Online</option>
+        <option value="Cash">Cash</option>
+      </select>
+      <select id="fStatus">
+        <option value="">All settlement states</option>
+        <option value="PENDING">Pending</option>
+        <option value="SETTLED">Settled</option>
+      </select>
+      <select id="fDsp"><option value="">All DSPs</option></select>
+      <input type="text" id="fSearch" placeholder="Search farmer / DSP / phone" />
+    </div>
+    <div class="table-wrap">
+      <table id="txTable">
+        <thead>
+          <tr>
+            <th>Date</th><th>DSP</th><th>Farmer</th><th>Amount</th><th>Method</th>
+            <th>Company share</th><th>DSP share</th><th>Owed by</th><th>Settlement</th><th></th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="empty" id="txEmpty" style="display:none;">No transactions match these filters.</div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  const TOKEN_KEY = "agrispray_admin_token";
+  const money = (n) => "₹" + (Number(n) || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
+  const fmtDate = (ms) => ms ? new Date(ms).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }) : "—";
+
+  let allTransactions = [];
+
+  function getToken() { return localStorage.getItem(TOKEN_KEY) || ""; }
+
+  async function api(path) {
+    const res = await fetch(path, { headers: { "X-Admin-Token": getToken() } });
+    if (res.status === 401) throw new Error("unauthorized");
+    if (!res.ok) throw new Error("request failed: " + res.status);
+    return res.json();
+  }
+
+  async function patchApi(path) {
+    const res = await fetch(path, { method: "PATCH", headers: { "X-Admin-Token": getToken() } });
+    if (!res.ok) throw new Error("request failed: " + res.status);
+    return res.json();
+  }
+
+  function showApp() {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("app").style.display = "block";
+    document.getElementById("todayLabel").textContent =
+      new Date().toLocaleDateString("en-IN", { weekday: "long", year: "numeric", month: "long", day: "numeric" });
+    loadAll();
+  }
+
+  function showLogin(message) {
+    document.getElementById("app").style.display = "none";
+    document.getElementById("login").style.display = "flex";
+    document.getElementById("loginError").textContent = message || "";
+  }
+
+  document.getElementById("loginBtn").addEventListener("click", () => {
+    const val = document.getElementById("tokenInput").value.trim();
+    if (!val) return;
+    localStorage.setItem(TOKEN_KEY, val);
+    showApp();
+  });
+  document.getElementById("tokenInput").addEventListener("keydown", (e) => {
+    if (e.key === "Enter") document.getElementById("loginBtn").click();
+  });
+  document.getElementById("logoutBtn").addEventListener("click", () => {
+    localStorage.removeItem(TOKEN_KEY);
+    showLogin();
+  });
+  document.getElementById("refreshBtn").addEventListener("click", loadAll);
+  ["fMethod", "fStatus", "fDsp", "fSearch"].forEach((id) =>
+    document.getElementById(id).addEventListener("input", renderTransactions)
+  );
+
+  function renderSummary(s) {
+    const cards = [
+      { label: "Orders today", value: s.todayOrders, cls: "accent" },
+      { label: "Revenue today", value: money(s.todayRevenue), cls: "accent" },
+      { label: "DSPs owe company (cash, pending)", value: money(s.pendingCompanyShareFromCash), cls: "cash" },
+      { label: "Company owes DSPs (online, pending)", value: money(s.pendingDspPayoutOnline), cls: "online" },
+      { label: "Pending settlements", value: s.pendingSettlementsCount },
+      { label: "Cash awaiting DSP confirmation", value: s.unconfirmedCashCount },
+      { label: "Total online collected (all time)", value: money(s.totalOnlineAmount), cls: "online" },
+      { label: "Total cash collected (all time)", value: money(s.totalCashAmount), cls: "cash" },
+    ];
+    document.getElementById("summaryCards").innerHTML = cards.map(c => `
+      <div class="card ${c.cls || ""}">
+        <div class="label">${c.label}</div>
+        <div class="value">${c.value}</div>
+      </div>`).join("");
+  }
+
+  function renderDspTable(list) {
+    const tbody = document.querySelector("#dspTable tbody");
+    const empty = document.getElementById("dspEmpty");
+    const dspFilter = document.getElementById("fDsp");
+    dspFilter.innerHTML = '<option value="">All DSPs</option>' +
+      list.map(d => `<option value="${d.dspId || ""}">${d.dspName || "Unknown DSP"}</option>`).join("");
+
+    if (!list.length) { tbody.innerHTML = ""; empty.style.display = "block"; return; }
+    empty.style.display = "none";
+    tbody.innerHTML = list.map(d => `
+      <tr>
+        <td>${d.dspName || "Unknown DSP"}</td>
+        <td>${d.totalOrders}</td>
+        <td>${money(d.totalOnlineAmount)}</td>
+        <td>${money(d.totalCashAmount)}</td>
+        <td>${money(d.companyShareOwedByDsp)}</td>
+        <td>${money(d.dspShareOwedByCompany)}</td>
+        <td>${d.pendingCount}</td>
+      </tr>`).join("");
+  }
+
+  function renderTransactions() {
+    const method = document.getElementById("fMethod").value;
+    const status = document.getElementById("fStatus").value;
+    const dspId = document.getElementById("fDsp").value;
+    const search = document.getElementById("fSearch").value.trim().toLowerCase();
+
+    const filtered = allTransactions.filter(t => {
+      if (method && t.method !== method) return false;
+      if (status && t.settlementStatus !== status) return false;
+      if (dspId && t.dspId !== dspId) return false;
+      if (search) {
+        const hay = [t.farmerName, t.dspName, t.farmerPhone].join(" ").toLowerCase();
+        if (!hay.includes(search)) return false;
+      }
+      return true;
+    });
+
+    const tbody = document.querySelector("#txTable tbody");
+    const empty = document.getElementById("txEmpty");
+    if (!filtered.length) { tbody.innerHTML = ""; empty.style.display = "block"; return; }
+    empty.style.display = "none";
+
+    tbody.innerHTML = filtered.map(t => {
+      const methodBadge = t.method === "Online"
+        ? '<span class="badge online">Online</span>'
+        : '<span class="badge cash">Cash</span>';
+      const settleBadge = t.settlementStatus === "SETTLED"
+        ? '<span class="badge settled">Settled</span>'
+        : '<span class="badge pending">Pending</span>';
+      const owedLabel = t.owedBy === "DSP" ? "DSP → Company" : "Company → DSP";
+      const action = t.settlementStatus === "PENDING"
+        ? `<button class="ghost small" data-settle="${t.paymentId}">Mark settled</button>`
+        : `<span class="muted">${fmtDate(t.settledAt)}</span>`;
+      return `<tr>
+        <td>${fmtDate(t.createdAt)}</td>
+        <td>${t.dspName || "—"}</td>
+        <td>${t.farmerName || "—"}</td>
+        <td>${money(t.amount)}</td>
+        <td>${methodBadge}</td>
+        <td>${money(t.companyShare)}</td>
+        <td>${money(t.dspShare)}</td>
+        <td>${owedLabel}</td>
+        <td>${settleBadge}</td>
+        <td>${action}</td>
+      </tr>`;
+    }).join("");
+
+    tbody.querySelectorAll("[data-settle]").forEach(btn => {
+      btn.addEventListener("click", async () => {
+        btn.disabled = true;
+        btn.textContent = "Saving…";
+        try {
+          await patchApi(`/api/v1/admin/transactions/${encodeURIComponent(btn.dataset.settle)}/settle`);
+          await loadAll();
+        } catch (e) {
+          btn.disabled = false;
+          btn.textContent = "Mark settled";
+          alert("Could not mark as settled: " + e.message);
+        }
+      });
+    });
+  }
+
+  async function loadAll() {
+    try {
+      const [summary, dsps, transactions] = await Promise.all([
+        api("/api/v1/admin/summary"),
+        api("/api/v1/admin/dsps/summary"),
+        api("/api/v1/admin/transactions"),
+      ]);
+      renderSummary(summary);
+      renderDspTable(dsps);
+      allTransactions = transactions;
+      renderTransactions();
+    } catch (e) {
+      if (e.message === "unauthorized") {
+        localStorage.removeItem(TOKEN_KEY);
+        showLogin("Invalid token — please try again.");
+      } else {
+        console.error(e);
+      }
+    }
+  }
+
+  if (getToken()) showApp(); else showLogin();
+})();
+</script>
+</body>
+</html>

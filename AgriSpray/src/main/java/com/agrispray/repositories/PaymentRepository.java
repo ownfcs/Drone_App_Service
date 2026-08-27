@@ -12,6 +12,8 @@ public interface PaymentRepository extends JpaRepository<Payment, String> {
 
     java.util.Optional<Payment> findFirstByBookingIdAndStatusOrderByCreatedAtDesc(String bookingId, String status);
 
+    List<Payment> findAllByOrderByCreatedAtDesc();
+
 
     @Modifying
     @Transactional

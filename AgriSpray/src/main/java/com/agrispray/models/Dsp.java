@@ -42,6 +42,11 @@ public class Dsp {
     @Column(name = "photo_url")
     private String photoUrl;
 
+    // Percentage of each order's amount that belongs to the company. Null
+    // means "use the platform default" (see company.default-commission-percent).
+    @Column(name = "commission_percent")
+    private Double commissionPercent;
+
     // Getters and Setters
     public String getId() { return id; }
     public void setId(String id) { this.id = id; }
@@ -71,4 +76,6 @@ public class Dsp {
     public void setPhotoUrl(String photoUrl) { this.photoUrl = photoUrl; }
     public boolean getIsAvailable() { return isAvailable; }
     public void setIsAvailable(boolean isAvailable) { this.isAvailable = isAvailable; }
+    public Double getCommissionPercent() { return commissionPercent; }
+    public void setCommissionPercent(Double commissionPercent) { this.commissionPercent = commissionPercent; }
 }
